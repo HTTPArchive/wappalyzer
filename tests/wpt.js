@@ -64,21 +64,59 @@ ${JSON.stringify(technologies, null, 4)}
   });
 }
 
-if (isDirectRun) {
-  const urls = argv.slice(2).filter(Boolean);
-  if (urls.length === 0) {
-    console.error('Usage: node tests/wpt.js <url> [url...]');
-    process.exit(1);
+const MAX_TEST_URLS = 10;
+
+/**
+ * Extracts up to MAX_TEST_URLS https:// URLs following "**Test websites**:"
+ * in a PR body.
+ *
+ * @param {string} prBody - The pull request description body.
+ * @returns {string[]} Extracted URLs.
+ */
+function getTestWebsites(prBody) {
+  if (!prBody) {
+    return [];
   }
 
-  Promise.all(
-    urls.map((url) => {
-      console.log(`Starting WPT test for ${url}`);
-      return runWPTTest(url);
-    })
-  ).catch(() => {
-    process.exit(1);
-  });
+  const lines = prBody.split(/\r?\n/);
+  const startIndex = lines.findIndex((line) =>
+    line.includes('**Test websites**:')
+  );
+  if (startIndex === -1) {
+    return [];
+  }
+
+  const urlPattern = /(https:\/\/[^\s]+)/;
+  const urls = [];
+  for (let i = startIndex + 1; i < lines.length; i++) {
+    const match = lines[i].match(urlPattern);
+    if (match) {
+      urls.push(match[1]);
+      if (urls.length >= MAX_TEST_URLS) {
+        break;
+      }
+    }
+  }
+  return urls;
 }
 
-module.exports = { runWPTTest };
+if (isDirectRun) {
+  const cliUrls = argv.slice(2).filter(Boolean);
+  const urls =
+    cliUrls.length > 0 ? cliUrls : getTestWebsites(process.env.PR_BODY || '');
+
+  if (urls.length === 0) {
+    console.log('No test websites found.');
+  } else {
+    Promise.all(
+      urls.map((url) => {
+        console.log(`Starting WPT test for ${url}`);
+        return runWPTTest(url);
+      })
+    ).catch(() => {
+      process.exit(1);
+    });
+  }
+}
+
+module.exports = { runWPTTest, getTestWebsites };

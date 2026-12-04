@@ -1,96 +1,55 @@
 name: WPT Run & Comment
 
 on:
-  workflow_run:
-    workflows: ["Lint, validate & Dependabot auto-merge"]
-    types: [completed]
+  pull_request_target:
+    branches:
+      - main
+    paths:
+      - 'src/technologies/*.json'
+      - 'src/categories.json'
+      - 'src/groups.json'
+      - 'tests/*.js'
+      - '.github/workflows/wpt.yml'
+  workflow_dispatch:
 
 jobs:
   wpt:
     name: Run WebPageTest
     runs-on: ubuntu-latest
     timeout-minutes: 30 # up to 6 hours for ubuntu-latest runner, up to 15 min for ubuntu-slim
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     permissions:
       contents: read
       pull-requests: write
-      actions: read
     steps:
       - name: Checkout Trusted Code
         uses: actions/checkout@v7
 
-      - name: Download PR Metadata
-        uses: actions/download-artifact@v8
-        id: download-artifact
-        continue-on-error: true
-        with:
-          name: pr-metadata
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/pr-metadata
-
-      - name: Check if WPT run is needed
-        id: check-run
-        run: |
-          if [ "${{ steps.download-artifact.outcome }}" = "success" ] && [ -f "${{ runner.temp }}/pr-metadata/pr_number" ]; then
-            PR_NUMBER_RAW="$(cat "${{ runner.temp }}/pr-metadata/pr_number")"
-            if ! printf '%s' "$PR_NUMBER_RAW" | grep -Eq '^[0-9]+$'; then
-              echo "run_wpt=false" >> "$GITHUB_OUTPUT"
-              echo "Invalid PR number metadata."
-              exit 0
-            fi
-
-            WPT_URLS_RAW=""
-            if [ -f "${{ runner.temp }}/pr-metadata/urls" ]; then
-              WPT_URLS_RAW="$(cat "${{ runner.temp }}/pr-metadata/urls")"
-            fi
-
-            # Prevent output/env-file injection by stripping CR/LF from untrusted artifact content.
-            WPT_URLS_SAFE="$(printf '%s' "$WPT_URLS_RAW" | tr '\r\n' '  ')"
-
-            echo "run_wpt=true" >> "$GITHUB_OUTPUT"
-            printf 'pr_number=%s\n' "$PR_NUMBER_RAW" >> "$GITHUB_OUTPUT"
-            printf 'wpt_urls=%s\n' "$WPT_URLS_SAFE" >> "$GITHUB_OUTPUT"
-            echo "Starting WPT run."
-          else
-            echo "run_wpt=false" >> "$GITHUB_OUTPUT"
-            echo "No WPT run needed."
-          fi
-
       - name: Install dependencies
-        if: steps.check-run.outputs.run_wpt == 'true'
-        run: npm install
+        run: npm ci --ignore-scripts
 
       - name: Run WebPageTest with unit tests
-        if: steps.check-run.outputs.run_wpt == 'true'
+        if: github.event_name == 'pull_request_target'
         id: unit-test
         env:
           WPT_SERVER: "webpagetest.httparchive.org"
           WPT_API_KEY: ${{ secrets.HA_API_KEY }}
-          PR_NUMBER: ${{ steps.check-run.outputs.pr_number }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: npm run test
 
       - name: Run WebPageTest for more websites
-        if: steps.check-run.outputs.run_wpt == 'true'
+        if: github.event_name == 'pull_request_target'
         id: wpt-test
         env:
           WPT_SERVER: "webpagetest.httparchive.org"
           WPT_API_KEY: ${{ secrets.HA_API_KEY }}
-          PR_NUMBER: ${{ steps.check-run.outputs.pr_number }}
-          WPT_URLS: ${{ steps.check-run.outputs.wpt_urls }}
-        run: |
-          if [ -n "$WPT_URLS" ]; then
-            echo "::group::Running WPT tests in parallel for: $WPT_URLS"
-            node tests/wpt.js $WPT_URLS
-            echo "::endgroup::"
-          else
-            echo "No websites found."
-          fi
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node tests/wpt.js
 
       - name: Add comment with results
-        if: steps.check-run.outputs.run_wpt == 'true' && (steps.unit-test.outcome == 'success' || steps.wpt-test.outcome == 'success')
+        if: always() && hashFiles('test-results.md') != ''
         uses: mshick/add-pr-comment@v3
         with:
           refresh-message-position: true
           message-path: test-results.md
-          issue: ${{ steps.check-run.outputs.pr_number }}
+          issue: ${{ github.event.pull_request.number }}

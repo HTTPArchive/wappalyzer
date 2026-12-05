@@ -312,12 +312,14 @@
     ],
     "cpe": "cpe:2.3:a:odoo:odoo:*:*:*:*:*:*:*:*",
     "description": "Odoo is business management software which includes CRM, ecommerce, billing, accounting, manufacturing, warehouse, project management, and inventory management.",
-    "html": "<link[^>]* href=[^>]+/web/css/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25",
+    "html": [
+      "<link[^>]* href=[^>]+/web/css/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25",
+      "<link[^>]* href=[^>]+/web/(?:assets|content)/(?:[\\w-]+/){1,3}web\\.assets_frontend\\;confidence:25"
+    ],
     "icon": "Odoo.svg",
     "implies": [
       "Python",
-      "PostgreSQL",
-      "Less"
+      "PostgreSQL"
     ],
     "js": {
       "odoo.session_info": ""
@@ -326,8 +328,22 @@
       "generator": "Odoo"
     },
     "oss": true,
-    "scriptSrc": "/web/js/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25",
+    "scriptSrc": [
+      "/web/js/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25",
+      "/web/(?:assets|content)/(?:[\\w-]+/){1,3}web\\.assets_frontend\\;confidence:25"
+    ],
     "website": "https://odoo.com"
+  },
+  "Odoo eCommerce": {
+    "cats": [
+      6
+    ],
+    "description": "Odoo eCommerce is the online store app of Odoo, fully integrated with its inventory, sales and accounting apps.",
+    "dom": ".o_wsale_my_cart, .oe_website_sale, .o_wsale_products_page",
+    "icon": "Odoo.svg",
+    "implies": "Odoo",
+    "oss": true,
+    "website": "https://www.odoo.com/app/ecommerce"
   },
   "Oh Dear": {
     "cats": [

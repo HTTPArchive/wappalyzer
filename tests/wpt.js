@@ -64,7 +64,7 @@ ${JSON.stringify(technologies, null, 4)}
   });
 }
 
-const MAX_TEST_URLS = 10;
+const MAX_TEST_URLS = 5;
 
 /**
  * Extracts up to MAX_TEST_URLS https:// URLs following "**Test websites**:"

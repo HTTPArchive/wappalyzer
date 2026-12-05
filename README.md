@@ -276,10 +276,13 @@ Plus any of:
 
 ### Patterns (optional)
 
+The monthly HTTP Archive crawl runs Wappalyzer via [`wptagent`](https://github.com/HTTPArchive/wptagent), which evaluates a subset of the pattern fields in [`schema.json`](https://github.com/HTTPArchive/wappalyzer/blob/main/schema.json). Fields marked **Not used** are accepted by `schema.json` (and may be used by standalone Wappalyzer or downstream consumers) but have no effect in the HTTP Archive crawl.
+
 <table>
   <thead>
     <tr>
       <th>Field</th>
+      <th>HTTP Archive</th>
       <th>Type</th>
       <th>Description</th>
       <th>Example</th>
@@ -288,12 +291,14 @@ Plus any of:
   <tbody>
     <tr>
       <td><code>cookies</code></td>
+      <td>Supported</td>
       <td>Object</td>
-      <td>Cookies.</td>
+      <td>Cookies (via CDP <code>Storage.getCookies</code>).</td>
       <td><code>{ "cookie_name": "Cookie value" }</code></td>
     </tr>
     <tr>
       <td><code>dom</code></td>
+      <td>Supported</td>
       <td>String | Array | Object</td>
       <td>
         Uses a
@@ -303,20 +308,21 @@ Plus any of:
           noopener
           >query selector</a
         >
-        to inspect element properties, attributes and text content.
+        to inspect element <code>exists</code>, <code>text</code>, <code>properties</code>, and <code>attributes</code>.
       </td>
       <td>
         <code
-          >{ "#example-id": { "property": { "example-prop": "" } }
+          >{ "#example-id": { "properties": { "example-prop": "" } }
           }</code
         >
       </td>
     </tr>
     <tr>
       <td><code>dns</code></td>
+      <td>Supported</td>
       <td>Object</td>
       <td>
-        DNS records: supports MX, TXT, SOA and NS.
+        DNS records: supports <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>NS</code>, <code>MX</code>, <code>TXT</code>, <code>SOA</code>, <code>HTTPS</code>, and <code>SVCB</code>.
       </td>
       <td>
         <code>{ "MX": "example\\.com" }</code>
@@ -324,39 +330,79 @@ Plus any of:
     </tr>
     <tr>
       <td><code>js</code></td>
+      <td>Supported</td>
       <td>Object</td>
       <td>
-        JavaScript properties (case sensitive). Avoid short property
-        names to prevent matching minified code.
+        JavaScript properties on <code>window</code> (case sensitive). Avoid short property
+        names to prevent matching minified code. Module-scoped variables (<code>&lt;script type="module"&gt;</code>) are not visible on <code>window</code>.
       </td>
       <td><code>{ "jQuery.fn.jquery": "" }</code></td>
     </tr>
     <tr>
       <td><code>headers</code></td>
+      <td>Supported</td>
       <td>Object</td>
-      <td>HTTP response headers.</td>
+      <td>Main document HTTP response headers.</td>
       <td><code>{ "X-Powered-By": "^WordPress$" }</code></td>
     </tr>
     <tr>
       <td><code>text</code></td>
+      <td>Supported</td>
       <td>String | Array</td>
       <td>
-        Matches plain text. Should only be used in very specific cases where other methods can't be used.
+        Matches plain text (<code>document.body.innerText</code>). Should only be used in very specific cases where other methods can't be used.
       </td>
       <td><code>\bexample\b</code></td>
     </tr>
     <tr>
       <td><code>css</code></td>
+      <td>Supported</td>
       <td>String | Array</td>
       <td>
-        CSS rules. Unavailable when a website enforces a same-origin
+        CSS rules from same-origin <code>document.styleSheets</code> <code>cssRules</code>. Unavailable when a stylesheet enforces a same-origin
         policy. For performance reasons, only a portion of the available
         CSS rules are used to find matches.
       </td>
       <td><code>"\\.example-class"</code></td>
     </tr>
     <tr>
-      <td><code>probe</code><br>(not used in HTTP Archive)</td>
+      <td><code>url</code></td>
+      <td>Supported</td>
+      <td>String | Array</td>
+      <td>Full URL of the page (<code>window.top.location.href</code>).</td>
+      <td><code>"^https?//.+\\.wordpress\\.com"</code></td>
+    </tr>
+    <tr>
+      <td><code>meta</code></td>
+      <td>Supported</td>
+      <td>Object</td>
+      <td>HTML <code>&lt;meta&gt;</code> tags (<code>name</code> or <code>property</code>), e.g. generator.</td>
+      <td><code>{ "generator": "^WordPress$" }</code></td>
+    </tr>
+    <tr>
+      <td><code>scriptSrc</code></td>
+      <td>Supported</td>
+      <td>String | Array</td>
+      <td>
+        <code>&lt;script src&gt;</code> URLs included on the page (excluding <code>data:text/javascript;</code>).
+      </td>
+      <td><code>"jquery\\.js"</code></td>
+    </tr>
+    <tr>
+      <td><code>html</code></td>
+      <td>Supported (deprecated)</td>
+      <td>String | Array</td>
+      <td>
+        HTML source code (serialized via <code>XMLSerializer().serializeToString(document)</code>). Still evaluated in the HTTP Archive crawl, though deprecated. Patterns must include an HTML opening tag to
+        avoid matching plain text. <strong>For performance reasons, avoid
+        <code>html</code> where possible and use
+        <code>dom</code> instead.</strong>
+      </td>
+      <td><code>"&lt;a [^&gt;]*href=\"index.html"</code></td>
+    </tr>
+    <tr>
+      <td><code>probe</code></td>
+      <td>Not used</td>
       <td>Object</td>
       <td>
         Request a URL to test for its existence or match text content.
@@ -364,59 +410,38 @@ Plus any of:
       <td><code>{ "/path": "Example text" }</code></td>
     </tr>
     <tr>
-      <td><code>robots</code><br>(not used in HTTP Archive)</td>
+      <td><code>robots</code></td>
+      <td>Not used</td>
       <td>String | Array</td>
       <td>
-        Robots.txt contents.
+        <code>robots.txt</code> contents.
       </td>
       <td><code>"Disallow: /unique-path/"</code></td>
     </tr>
     <tr>
-      <td><code>url</code></td>
-      <td>String | Array</td>
-      <td>Full URL of the page.</td>
-      <td><code>"^https?//.+\\.wordpress\\.com"</code></td>
-    </tr>
-    <tr>
-      <td><code>xhr</code><br>(not used in HTTP Archive)</td>
+      <td><code>xhr</code></td>
+      <td>Not used</td>
       <td>String | Array</td>
       <td>Hostnames of XHR requests.</td>
       <td><code>"cdn\\.netlify\\.com"</code></td>
     </tr>
     <tr>
-      <td><code>meta</code></td>
-      <td>Object</td>
-      <td>HTML meta tags, e.g. generator.</td>
-      <td><code>{ "generator": "^WordPress$" }</code></td>
-    </tr>
-    <tr>
-      <td><code>scriptSrc</code></td>
+      <td><code>scripts</code></td>
+      <td>Not used</td>
       <td>String | Array</td>
       <td>
-        URLs of JavaScript files included on the page.
-      </td>
-      <td><code>"jquery\\.js"</code></td>
-    </tr>
-    <tr>
-      <td><code>scripts</code><br>(not used in HTTP Archive)</td>
-      <td>String | Array</td>
-      <td>
-        JavaScript source code. Inspects inline and external scripts. For performance reasons, avoid
+        Inline and external JavaScript source code. For performance reasons, avoid
         <code>scripts</code> where possible and use
-        <code>js</code> instead.
+        <code>js</code>, <code>scriptSrc</code>, or <code>dom</code> instead.
       </td>
       <td><code>"function webpackJsonpCallback\\(data\\) {"</code></td>
     </tr>
     <tr>
-      <td><code>html</code> (deprecated)</td>
+      <td><code>certIssuer</code></td>
+      <td>Not used</td>
       <td>String | Array</td>
-      <td>
-        HTML source code. Patterns must include an HTML opening tag to
-        avoid matching plain text. <strong>For performance reasons, avoid
-        <code>html</code> where possible and use
-        <code>dom</code> instead.</strong>
-      </td>
-      <td><code>"&lt;a [^&gt;]*href=\"index.html"</code></td>
+      <td>TLS certificate issuer.</td>
+      <td><code>"Let's Encrypt"</code></td>
     </tr>
   </tbody>
 </table>
@@ -430,6 +455,7 @@ Patterns are essentially JavaScript regular expressions written as strings, but 
 - Because of the string format, the escape character itself must be escaped when using special characters such as the dot (`\\.`). Double quotes must be escaped only once (`\"`). Slashes do not need to be escaped (`/`).
 - Flags are not supported. Regular expressions are treated as case-insensitive.
 - Capture groups (`()`) are used for version detection. In other cases, use non-capturing groups (`(?:)`).
+- `parsePattern` rewrites unescaped `+` to `{1,250}` and `*` to `{0,250}` to prevent catastrophic backtracking on long strings; use an explicit bounded quantifier (e.g. `{0,1000}`) if a longer span is needed.
 - Use start and end of string anchors (`^` and `$`) where possible for optimal performance.
 - Short or generic patterns can cause applications to be identified incorrectly. Try to find unique strings to match.
 

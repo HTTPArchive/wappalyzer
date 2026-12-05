@@ -30,7 +30,7 @@
       "pdfjsDistBuildPdf.version": "^(.+)$\\;version:\\1",
       "pdfjsLib.version": "^(.+)$\\;version:\\1"
     },
-    "url": "/web/viewer\\.html?file=[^&]\\.pdf",
+    "url": "/web/viewer\\.html\\?file=[^&]*\\.pdf",
     "website": "https://mozilla.github.io/pdf.js/"
   },
   "PHP": {

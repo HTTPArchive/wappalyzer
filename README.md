@@ -366,41 +366,6 @@ The monthly HTTP Archive crawl runs Wappalyzer via [`wptagent`](https://github.c
       <td><code>"\\.example-class"</code></td>
     </tr>
     <tr>
-      <td><code>url</code></td>
-      <td>Supported</td>
-      <td>String | Array</td>
-      <td>Full URL of the page (<code>window.top.location.href</code>).</td>
-      <td><code>"^https?//.+\\.wordpress\\.com"</code></td>
-    </tr>
-    <tr>
-      <td><code>meta</code></td>
-      <td>Supported</td>
-      <td>Object</td>
-      <td>HTML <code>&lt;meta&gt;</code> tags (<code>name</code> or <code>property</code>), e.g. generator.</td>
-      <td><code>{ "generator": "^WordPress$" }</code></td>
-    </tr>
-    <tr>
-      <td><code>scriptSrc</code></td>
-      <td>Supported</td>
-      <td>String | Array</td>
-      <td>
-        <code>&lt;script src&gt;</code> URLs included on the page (excluding <code>data:text/javascript;</code>).
-      </td>
-      <td><code>"jquery\\.js"</code></td>
-    </tr>
-    <tr>
-      <td><code>html</code></td>
-      <td>Supported (deprecated)</td>
-      <td>String | Array</td>
-      <td>
-        HTML source code (serialized via <code>XMLSerializer().serializeToString(document)</code>). Still evaluated in the HTTP Archive crawl, though deprecated. Patterns must include an HTML opening tag to
-        avoid matching plain text. <strong>For performance reasons, avoid
-        <code>html</code> where possible and use
-        <code>dom</code> instead.</strong>
-      </td>
-      <td><code>"&lt;a [^&gt;]*href=\"index.html"</code></td>
-    </tr>
-    <tr>
       <td><code>probe</code></td>
       <td>Not used</td>
       <td>Object</td>
@@ -419,11 +384,34 @@ The monthly HTTP Archive crawl runs Wappalyzer via [`wptagent`](https://github.c
       <td><code>"Disallow: /unique-path/"</code></td>
     </tr>
     <tr>
+      <td><code>url</code></td>
+      <td>Supported</td>
+      <td>String | Array</td>
+      <td>Full URL of the page (<code>window.top.location.href</code>).</td>
+      <td><code>"^https?//.+\\.wordpress\\.com"</code></td>
+    </tr>
+    <tr>
       <td><code>xhr</code></td>
       <td>Not used</td>
       <td>String | Array</td>
       <td>Hostnames of XHR requests.</td>
       <td><code>"cdn\\.netlify\\.com"</code></td>
+    </tr>
+    <tr>
+      <td><code>meta</code></td>
+      <td>Supported</td>
+      <td>Object</td>
+      <td>HTML <code>&lt;meta&gt;</code> tags (<code>name</code> or <code>property</code>), e.g. generator.</td>
+      <td><code>{ "generator": "^WordPress$" }</code></td>
+    </tr>
+    <tr>
+      <td><code>scriptSrc</code></td>
+      <td>Supported</td>
+      <td>String | Array</td>
+      <td>
+        <code>&lt;script src&gt;</code> URLs included on the page (excluding <code>data:text/javascript;</code>).
+      </td>
+      <td><code>"jquery\\.js"</code></td>
     </tr>
     <tr>
       <td><code>scripts</code></td>
@@ -435,6 +423,18 @@ The monthly HTTP Archive crawl runs Wappalyzer via [`wptagent`](https://github.c
         <code>js</code>, <code>scriptSrc</code>, or <code>dom</code> instead.
       </td>
       <td><code>"function webpackJsonpCallback\\(data\\) {"</code></td>
+    </tr>
+    <tr>
+      <td><code>html</code></td>
+      <td>Supported (deprecated)</td>
+      <td>String | Array</td>
+      <td>
+        HTML source code (serialized via <code>XMLSerializer().serializeToString(document)</code>). Still evaluated in the HTTP Archive crawl, though deprecated. Patterns must include an HTML opening tag to
+        avoid matching plain text. <strong>For performance reasons, avoid
+        <code>html</code> where possible and use
+        <code>dom</code> instead.</strong>
+      </td>
+      <td><code>"&lt;a [^&gt;]*href=\"index.html"</code></td>
     </tr>
     <tr>
       <td><code>certIssuer</code></td>

@@ -306,6 +306,71 @@
     "scriptSrc": "\\.barilliance\\.net/",
     "website": "https://www.barilliance.com"
   },
+  "Barn2 Document Library": {
+    "cats": [
+      87
+    ],
+    "description": "Barn2 Document Library is a WordPress plugin, with free (Lite) and Pro editions, that lists documents in searchable tables, grids or folders.",
+    "dom": "link[href*='/wp-content/plugins/document-library-lite/'], link[href*='/wp-content/plugins/document-library-pro/']",
+    "icon": "Barn2.svg",
+    "pricing": [
+      "freemium",
+      "low",
+      "recurring"
+    ],
+    "requires": "WordPress",
+    "scriptSrc": "/wp-content/plugins/document-library-(?:lite|pro)/",
+    "website": "https://barn2.com/wordpress-plugins/document-library-pro/"
+  },
+  "Barn2 Posts Table": {
+    "cats": [
+      87
+    ],
+    "description": "Barn2 Posts Table is a WordPress plugin, with free and Pro editions, that lists posts, pages or custom post types in a searchable, sortable table.",
+    "dom": "link[href*='/wp-content/plugins/posts-data-table/'], link[href*='/wp-content/plugins/posts-table-pro/']",
+    "icon": "Barn2.svg",
+    "pricing": [
+      "freemium",
+      "low",
+      "recurring"
+    ],
+    "requires": "WordPress",
+    "scriptSrc": "/wp-content/plugins/posts-(?:data-table|table-pro)/",
+    "website": "https://barn2.com/wordpress-plugins/posts-table-pro/"
+  },
+  "Barn2 WooCommerce Product Table": {
+    "cats": [
+      87
+    ],
+    "description": "Barn2 WooCommerce Product Table is a WordPress plugin that lists products in a searchable, sortable order form table with variations, quantity boxes and add to cart buttons.",
+    "dom": "link[href*='/wp-content/plugins/woocommerce-product-table/']",
+    "icon": "Barn2.svg",
+    "implies": "WooCommerce",
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "requires": "WordPress",
+    "scriptSrc": "/wp-content/plugins/woocommerce-product-table/",
+    "website": "https://barn2.com/wordpress-plugins/woocommerce-product-table/"
+  },
+  "Barn2 WooCommerce Product Tabs": {
+    "cats": [
+      87
+    ],
+    "description": "Barn2 WooCommerce Product Tabs is a WordPress plugin, with free and Pro editions, that adds custom tabs to product pages, either globally or per product.",
+    "dom": "link[href*='/wp-content/plugins/woocommerce-product-tabs/'], link[href*='/wp-content/plugins/woocommerce-product-tabs-pro/']",
+    "icon": "Barn2.svg",
+    "implies": "WooCommerce",
+    "pricing": [
+      "freemium",
+      "low",
+      "recurring"
+    ],
+    "requires": "WordPress",
+    "scriptSrc": "/wp-content/plugins/woocommerce-product-tabs(?:-pro)?/",
+    "website": "https://barn2.com/wordpress-plugins/woocommerce-product-tabs/"
+  },
   "Base": {
     "cats": [
       6

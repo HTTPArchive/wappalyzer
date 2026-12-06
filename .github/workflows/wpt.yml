@@ -2,6 +2,7 @@ name: WPT Run & Comment
 
 on:
   pull_request_target:
+    types: [opened, synchronize, reopened, edited]
     branches:
       - main
     paths:
@@ -16,6 +17,7 @@ jobs:
   wpt:
     name: Run WebPageTest
     runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request_target' || github.event.action != 'edited' || github.event.changes.body != null
     timeout-minutes: 30 # up to 6 hours for ubuntu-latest runner, up to 15 min for ubuntu-slim
     permissions:
       contents: read
@@ -24,11 +26,20 @@ jobs:
       - name: Checkout Trusted Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Determine whether to run WPT
+        id: decide
+        env:
+          EVENT_ACTION: ${{ github.event.action }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BODY_PREV: ${{ github.event.changes.body.from }}
+        run: node tests/wpt.js --check
+
       - name: Install dependencies
+        if: steps.decide.outputs.should_run == 'true'
         run: npm ci --ignore-scripts
 
       - name: Run WebPageTest with unit tests
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request_target' && steps.decide.outputs.should_run == 'true'
         id: unit-test
         env:
           WPT_SERVER: "webpagetest.httparchive.org"
@@ -37,7 +48,7 @@ jobs:
         run: npm run test
 
       - name: Run WebPageTest for more websites
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request_target' && steps.decide.outputs.should_run == 'true'
         id: wpt-test
         env:
           WPT_SERVER: "webpagetest.httparchive.org"

@@ -57,6 +57,20 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: node tests/wpt.js
 
+      - name: Upload full WPT results
+        id: upload-results
+        if: always() && hashFiles('test-results-full.md') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wpt-results-full
+          path: test-results-full.md
+
+      - name: Append full results link to comment
+        if: always() && hashFiles('test-results.md') != '' && steps.upload-results.outputs.artifact-url != ''
+        env:
+          ARTIFACT_URL: ${{ steps.upload-results.outputs.artifact-url }}
+        run: printf '[Download full WPT results](%s)\n' "$ARTIFACT_URL" >> test-results.md
+
       - name: Add comment with results
         if: always() && hashFiles('test-results.md') != ''
         uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3

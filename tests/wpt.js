@@ -55,25 +55,27 @@ function runWPTTest(url) {
         console.error(error || response);
         reject(error || response);
       } else {
-        const technologies = {
-          detected: response.data.runs['1'].firstView.detected,
-          detected_apps: response.data.runs['1'].firstView.detected_apps,
-          detected_technologies:
-            response.data.runs['1'].firstView.detected_technologies
+        const firstView = response.data.runs['1'].firstView;
+        const summary = {
+          detected: firstView.detected,
+          detected_apps: firstView.detected_apps
         };
-
-        fs.appendFileSync(
-          'test-results.md',
-          `<details>
+        const full = {
+          ...summary,
+          detected_technologies: firstView.detected_technologies
+        };
+        const formatResult = (data) => `<details>
 <summary><strong>WPT test run for ${url}</strong></summary>
 
 WPT test run results: ${response.data.summary}
 Detected technologies:
 \`\`\`json
-${JSON.stringify(technologies, null, 4)}
+${JSON.stringify(data, null, 4)}
 \`\`\`
-</details>\n\n`
-        );
+</details>\n\n`;
+
+        fs.appendFileSync('test-results.md', formatResult(summary));
+        fs.appendFileSync('test-results-full.md', formatResult(full));
 
         resolve(response.data);
       }

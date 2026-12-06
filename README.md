@@ -14,7 +14,7 @@
 [Wappalyzer](https://www.wappalyzer.com) identifies technologies on websites, such as CMS, web frameworks, ecommerce platforms, JavaScript libraries, analytics tools and [more](https://www.wappalyzer.com/technologies).
 
 > [!IMPORTANT]
-> Wappalyzer is now closed source. This is a fork from the last open-source version and is used for the monthly HTTP Archive crawl. This repo is **not** used for the Wappalyzer website, nor the Wappalyzer browser extension, which is now also closed source.
+> Wappalyzer is now closed source. This fork is maintained **solely for the monthly [HTTP Archive](https://httparchive.org/) crawl** (public root and secondary pages via `wptagent`). It is **not** a general-purpose Wappalyzer database or browser extension—for general detection updates, consider community forks such as [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer) or [s0md3v/wappalyzer-next](https://github.com/s0md3v/wappalyzer-next). See [CONTRIBUTING.md](CONTRIBUTING.md#scope) before opening a PR.
 
 ## Prerequisites
 

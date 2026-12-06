@@ -1681,7 +1681,7 @@
     "js": {
       "gaplugins.EC": ""
     },
-    "scriptSrc": "google-analytics\\.com\\/plugins\\/ua\\/(?:ec|ecommerce)\\.js",
+    "scriptSrc": "google-analytics\\.com/plugins/ua/(?:ec|ecommerce)\\.js",
     "website": "https://developers.google.com/analytics/devguides/collection/analyticsjs/enhanced-ecommerce"
   },
   "Google Analytics for WooCommerce": {

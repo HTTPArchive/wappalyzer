@@ -2534,7 +2534,7 @@
       "CoinHive": ""
     },
     "scriptSrc": [
-      "\\/(?:coinhive|(authedmine))(?:\\.min)?\\.js\\;version:\\1?opt-in:",
+      "/(?:coinhive|(authedmine))(?:\\.min)?\\.js\\;version:\\1?opt-in:",
       "coinhive\\.com/lib"
     ],
     "url": "https?://cnhv\\.co/",

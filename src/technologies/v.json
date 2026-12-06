@@ -646,7 +646,7 @@
     },
     "scriptSrc": [
       "zencdn\\.net/c/video\\.js",
-      "cdnjs\\.cloudflare\\.com\\/ajax\\/libs\\/video\\.js\\/([\\d\\.]+)\\/\\;version:\\1"
+      "cdnjs\\.cloudflare\\.com/ajax/libs/video\\.js/([\\d\\.]+)/\\;version:\\1"
     ],
     "website": "https://videojs.com"
   },

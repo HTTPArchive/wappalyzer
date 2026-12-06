@@ -1683,7 +1683,7 @@
     ],
     "headers": {
       "Server": "Winstone Servlet (?:Container|Engine) v?([\\d.]+)?\\;version:\\1",
-      "X-Powered-By": "Winstone(?:\\/([\\d.]+))?\\;version:\\1"
+      "X-Powered-By": "Winstone(?:/([\\d.]+))?\\;version:\\1"
     },
     "website": "https://winstone.sourceforge.net"
   },

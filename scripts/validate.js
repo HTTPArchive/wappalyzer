@@ -219,4 +219,66 @@ fs.readdirSync(iconPath).forEach((file) => {
   }
 });
 
+// Slashes in patterns must not be escaped: parsePattern() already escapes every
+// "/", so "\/" becomes "\\\/" and no longer matches a plain "/".
+const patternFields = [
+  'certIssuer',
+  'cookies',
+  'css',
+  'dns',
+  'dom',
+  'headers',
+  'html',
+  'js',
+  'meta',
+  'probe',
+  'robots',
+  'scriptSrc',
+  'scripts',
+  'text',
+  'url',
+  'xhr'
+];
+
+const getPatterns = (value, key = '') => {
+  if (typeof value === 'string' || typeof value === 'number') {
+    return [{ key, pattern: String(value) }];
+  }
+
+  if (Array.isArray(value)) {
+    return value.flatMap((item) => getPatterns(item, key));
+  }
+
+  if (value && typeof value === 'object') {
+    return Object.keys(value).flatMap((_key) =>
+      getPatterns(value[_key], key ? `${key}.${_key}` : _key)
+    );
+  }
+
+  return [];
+};
+
+Object.keys(technologies).forEach((name) => {
+  patternFields.forEach((type) => {
+    const value = technologies[name][type];
+
+    // A dom string or array holds CSS selectors, not patterns
+    if (
+      !value ||
+      (type === 'dom' && (typeof value === 'string' || Array.isArray(value)))
+    ) {
+      return;
+    }
+
+    getPatterns(value).forEach(({ key, pattern }) => {
+      const [regex] = pattern.split('\;');
+
+      if (/(?:^|[^\\])(?:\\\\)*\\\//.test(regex)) {
+        throw new Error(
+          `Slashes must not be escaped, use / instead of \\/: ${regex} (${name}: ${type}${key ? `[${key}]` : ''})`
+        );
+      }
+    });
+  });
+});
 console.log('Validation completed successfully.');

@@ -1,24 +1,40 @@
 const fs = require('fs');
 const { argv } = require('node:process');
-const WebPageTest = require('webpagetest');
 
 const isDirectRun = require.main === module;
 
-const wptServer = process.env.WPT_SERVER;
-const wptApiKey = process.env.WPT_API_KEY;
-const prNumber = parseInt(process.env.PR_NUMBER);
+let cachedWPTConfig;
 
-if (!wptServer || !wptApiKey || isNaN(prNumber)) {
-  const error =
-    'Missing required environment variables: WPT_SERVER, WPT_API_KEY, and PR_NUMBER';
-  if (isDirectRun) {
-    console.error(error);
-    process.exit(1);
+/**
+ * Lazily initializes and returns the WebPageTest client and configuration.
+ *
+ * @returns {{ wpt: object, wptApiKey: string, prNumber: number }}
+ * @throws {Error} If required environment variables are missing.
+ */
+function getWPTConfig() {
+  if (cachedWPTConfig) {
+    return cachedWPTConfig;
   }
-  throw new Error(error);
-}
 
-const wpt = new WebPageTest(wptServer, wptApiKey);
+  const wptServer = process.env.WPT_SERVER;
+  const wptApiKey = process.env.WPT_API_KEY;
+  const prNumber = parseInt(process.env.PR_NUMBER);
+
+  if (!wptServer || !wptApiKey || isNaN(prNumber)) {
+    throw new Error(
+      'Missing required environment variables: WPT_SERVER, WPT_API_KEY, and PR_NUMBER'
+    );
+  }
+
+  const WebPageTest = require('webpagetest');
+  cachedWPTConfig = {
+    wpt: new WebPageTest(wptServer, wptApiKey),
+    wptApiKey,
+    prNumber
+  };
+
+  return cachedWPTConfig;
+}
 
 /**
  * Runs a WebPageTest (WPT) test for a given URL.
@@ -28,6 +44,7 @@ const wpt = new WebPageTest(wptServer, wptApiKey);
  * @throws {Error} If the test run fails or the response status code is not 200.
  */
 function runWPTTest(url) {
+  const { wpt, wptApiKey, prNumber } = getWPTConfig();
   const options = { key: wptApiKey, wappalyzerPR: prNumber };
 
   return new Promise((resolve, reject) => {
@@ -100,23 +117,55 @@ function getTestWebsites(prBody) {
   return urls;
 }
 
-if (isDirectRun) {
-  const cliUrls = argv.slice(2).filter(Boolean);
-  const urls =
-    cliUrls.length > 0 ? cliUrls : getTestWebsites(process.env.PR_BODY || '');
+/**
+ * Returns whether the extracted test websites list changed and is non-empty.
+ *
+ * @param {string} prevBody - The previous pull request description body.
+ * @param {string} currBody - The current pull request description body.
+ * @returns {boolean} True if currBody has test URLs that differ from prevBody.
+ */
+function hasTestWebsitesChanged(prevBody, currBody) {
+  const prevUrls = getTestWebsites(prevBody);
+  const currUrls = getTestWebsites(currBody);
+  return (
+    currUrls.length > 0 && JSON.stringify(prevUrls) !== JSON.stringify(currUrls)
+  );
+}
 
-  if (urls.length === 0) {
-    console.log('No test websites found.');
+if (isDirectRun) {
+  if (argv.includes('--check')) {
+    const shouldRun =
+      process.env.EVENT_ACTION !== 'edited' ||
+      hasTestWebsitesChanged(process.env.PR_BODY_PREV, process.env.PR_BODY);
+    if (process.env.GITHUB_OUTPUT) {
+      fs.appendFileSync(process.env.GITHUB_OUTPUT, `should_run=${shouldRun}\n`);
+    }
+    console.log(`should_run=${shouldRun}`);
   } else {
-    Promise.all(
-      urls.map((url) => {
-        console.log(`Starting WPT test for ${url}`);
-        return runWPTTest(url);
-      })
-    ).catch(() => {
-      process.exit(1);
-    });
+    const cliUrls = argv.slice(2).filter(Boolean);
+    const urls =
+      cliUrls.length > 0 ? cliUrls : getTestWebsites(process.env.PR_BODY || '');
+
+    if (urls.length === 0) {
+      console.log('No test websites found.');
+    } else {
+      try {
+        getWPTConfig();
+      } catch (error) {
+        console.error(error.message);
+        process.exit(1);
+      }
+
+      Promise.all(
+        urls.map((url) => {
+          console.log(`Starting WPT test for ${url}`);
+          return runWPTTest(url);
+        })
+      ).catch(() => {
+        process.exit(1);
+      });
+    }
   }
 }
 
-module.exports = { runWPTTest, getTestWebsites };
+module.exports = { runWPTTest, getTestWebsites, hasTestWebsitesChanged };

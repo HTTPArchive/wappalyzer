@@ -1,4 +1,4 @@
-// A script to upload technologies and their categories to BigQuery.
+// A script to upload technologies, categories, and groups to BigQuery.
 
 const fs = require('fs');
 const path = require('path');
@@ -97,8 +97,17 @@ const schemas = {
   },
   categories: {
     fields: [
+      { name: 'id', type: 'INT64' },
       { name: 'name', type: 'STRING' },
-      { name: 'description', type: 'STRING' }
+      { name: 'description', type: 'STRING' },
+      { name: 'priority', type: 'INT64' },
+      { name: 'groups', type: 'STRING', mode: 'REPEATED' }
+    ]
+  },
+  groups: {
+    fields: [
+      { name: 'id', type: 'INT64' },
+      { name: 'name', type: 'STRING' }
     ]
   }
 };
@@ -179,6 +188,7 @@ const main = async () => {
   const categories = JSON.parse(
     fs.readFileSync('./src/categories.json', 'utf8')
   );
+  const groups = JSON.parse(fs.readFileSync('./src/groups.json', 'utf8'));
 
   const transformedTechnologies = Object.keys(technologies).map((key) => {
     const app = {
@@ -230,11 +240,18 @@ const main = async () => {
   await loadToBigQuery(technologiesFilePath, 'technologies');
   fs.unlinkSync(technologiesFilePath);
 
-  const transformedCategoriesJsonL = Object.values(categories)
-    .map((value) =>
+  const transformedCategoriesJsonL = Object.entries(categories)
+    .map(([id, value]) =>
       JSON.stringify({
+        id: Number(id),
         name: value.name,
-        description: value.description
+        description: value.description,
+        priority: value.priority ?? null,
+        groups: Array.isArray(value.groups)
+          ? value.groups
+              .map((groupId) => groups[String(groupId)]?.name)
+              .filter(Boolean)
+          : []
       })
     )
     .join('\n');
@@ -242,6 +259,19 @@ const main = async () => {
   fs.writeFileSync(categoriesFilePath, transformedCategoriesJsonL);
   await loadToBigQuery(categoriesFilePath, 'categories');
   fs.unlinkSync(categoriesFilePath);
+
+  const transformedGroupsJsonL = Object.entries(groups)
+    .map(([id, value]) =>
+      JSON.stringify({
+        id: Number(id),
+        name: value.name
+      })
+    )
+    .join('\n');
+  const groupsFilePath = './transformedGroups.jsonl';
+  fs.writeFileSync(groupsFilePath, transformedGroupsJsonL);
+  await loadToBigQuery(groupsFilePath, 'groups');
+  fs.unlinkSync(groupsFilePath);
 };
 
 if (require.main === module) {
@@ -251,4 +281,8 @@ if (require.main === module) {
   });
 }
 
-module.exports = { getArray, getRuleObject, schemas };
+module.exports = {
+  getArray,
+  getRuleObject,
+  schemas
+};

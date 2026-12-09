@@ -1909,7 +1909,7 @@
       1,
       51
     ],
-    "description": "Duda Vibe is an AI website builder from Duda that generates and hosts custom-coded websites from natural language prompts.",
+    "description": "Duda Vibe is an AI-powered platform that lets users build and host websites and web apps from natural language prompts.",
     "icon": "Duda.svg",
     "implies": "Duda",
     "js": {

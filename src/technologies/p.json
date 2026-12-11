@@ -480,6 +480,22 @@
     "saas": true,
     "website": "https://www.paradox.ai"
   },
+  "Paraglide JS": {
+    "cats": [
+      89,
+      59
+    ],
+    "cookies": {
+      "PARAGLIDE_LOCALE": ""
+    },
+    "description": "Paraglide JS is a compiler-based internationalization library that turns messages into type-safe, tree-shakable functions.",
+    "icon": "ParaglideJS.svg",
+    "js": {
+      "__paraglide": ""
+    },
+    "oss": true,
+    "website": "https://paraglidejs.com"
+  },
   "Parcelforce": {
     "cats": [
       99

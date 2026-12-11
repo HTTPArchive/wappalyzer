@@ -4594,6 +4594,25 @@
     "website": "https://commercetools.com",
     "xhr": "\\.commercetools\\.com/"
   },
+  "consentmanager": {
+    "cats": [
+      67
+    ],
+    "description": "consentmanager is a consent management platform (CMP) for GDPR, CCPA and other privacy regulations.",
+    "icon": "consentmanager.svg",
+    "js": {
+      "cmpmngr.host": "",
+      "cmpmngr_queryfile": ""
+    },
+    "pricing": [
+      "freemium",
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "consentmanager\\.net/delivery/",
+    "website": "https://www.consentmanager.net"
+  },
   "core-js": {
     "cats": [
       59

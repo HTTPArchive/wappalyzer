@@ -538,7 +538,7 @@
       "ledeEngagementReset": ""
     },
     "meta": {
-      "og:image": "https?\\:\\/\\/lede-admin"
+      "og:image": "https?\\://lede-admin"
     },
     "saas": true,
     "website": "https://joinlede.com/"

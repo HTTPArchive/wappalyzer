@@ -21,7 +21,7 @@
     "cats": [
       19
     ],
-    "html": "<\\/div>\\s*<!-- outerContainer -->\\s*<div\\s*id=\"printContainer\"><\\/div>",
+    "html": "</div>\\s*<!-- outerContainer -->\\s*<div\\s*id=\"printContainer\"></div>",
     "icon": "PDF.js.svg",
     "js": {
       "PDFJS": "",
@@ -3851,7 +3851,7 @@
     },
     "html": [
       "!\\[CDATA\\[[^<]*PMA_VERSION:\\\"([\\d.]+)\\;version:\\1",
-      "(?: \\| phpMyAdmin ([\\d.]+)<\\/title>|PMA_sendHeaderLocation\\(|<link [^>]*href=\"[^\"]*phpmyadmin\\.css\\.php)\\;version:\\1"
+      "(?: \\| phpMyAdmin ([\\d.]+)</title>|PMA_sendHeaderLocation\\(|<link [^>]*href=\"[^\"]*phpmyadmin\\.css\\.php)\\;version:\\1"
     ],
     "icon": "phpMyAdmin.png",
     "implies": [

@@ -12,12 +12,15 @@ Resolves \#1
 Description of the changes...
 
 ---
-<!-- Provide 1–5 public URLs (homepages or public content pages—not login/admin URLs) to be automatically tested. -->
+<!--
+  Provide public URLs (homepages or public content pages—not login/admin or WAF/bot-challenge pages).
+  Test websites MUST be provided for any detection changes or PRs will be closed.
+  IMPORTANT: Do NOT change the `**Test websites**:` bold heading (e.g., don't convert it to `###`) or bullet format—the WPT CI workflow parses it verbatim.
+-->
 **Test websites**:
 
 - https://example.com/
 
 <!-- Did you include test websites? With one bullet per site? -->
-<!-- Test websites MUST be provided for any detection changes or PRs will be closed. -->
 
 _Note: Please only provide a maximum of 5 websites._

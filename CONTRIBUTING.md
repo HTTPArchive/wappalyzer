@@ -23,10 +23,11 @@ To get started, see the [README](https://github.com/HTTPArchive/wappalyzer/blob/
 
 ## Submitting changes
 
-- First, run `npm run validate` to identify any issues.
+- First, run `npm run build` (runs `npm run lint` and `npm run validate`) to catch schema, sorting, and regex issues.
+- Smoke-test your detection locally with `node cli.js <url>` on both matching sites and a few non-matching sites. (Note: `npm test` requires CI WebPageTest credentials and is not meant to be run locally.)
 - Use descriptive commit messages, e.g. 'Add WordPress detection'.
 - Push your commits to a new branch on your own fork.
-- Finally, submit a [pull request](https://help.github.com/articles/about-pull-requests/) and describe your changes.
+- Submit a [pull request](https://help.github.com/articles/about-pull-requests/) using the PR template verbatim—keep the exact `**Test websites**:` bold heading and 1–5 bulleted public URLs—so the WPT workflow picks them up.
 
 ## Adding a new technology
 
@@ -37,7 +38,13 @@ Wappalyzer uses [regular expressions](https://developer.mozilla.org/en-US/docs/W
   - **macOS**: Install via Homebrew: `brew install librsvg`
   - **Linux**: Install via apt: `sudo apt-get install librsvg2-bin`
 
-Only widely used technologies are accepted. When creating a pull request, include ten or more links to websites that use the application, a GitHub page with at least 1,000 stars or anything that will help establish the size of the user base.
+**Detection guidelines:**
+- **Fresh, zero-interaction crawl:** `wptagent` loads pages in a clean, unauthenticated browser without clicking banners. Do not add post-interaction cookies (e.g., CMP consent cookies) or empty-value `""` matches on generic cookie/JS/header names at 100% confidence.
+- **Prefer fast, structured signals:** Use `js`, `scriptSrc`, `headers`, `meta`, or `dom` over deprecated `html` or `text`.
+- **Scope sub-technologies with `requires`:** Use `requires` (not `implies`) for plugins and sub-frameworks so checks only run when the parent tech is present. `wptagent` runs a single `requires` pass, so require a root technology (e.g., `Next.js`), not one that itself has `requires`.
+- **`dom` quirks:** Inside `dom` objects, `text`, `attributes`, and `properties` values must be a single string with `(?:a|b)` alternation rather than an array, and selectors are capped at 50 nodes per page (prefer `script:not([src])` over `script`).
+
+Only widely used technologies are accepted. Keep each PR to **one technology** (or a small group where every entry is covered by the 1–5 WPT test URLs), and include ten or more **independent live websites** (not just vendor demo subdomains), a GitHub page with at least 1,000 stars, or similar evidence of adoption. Use the vendor's canonical, distinct brand name (avoid generic labels in BigQuery/Almanac charts), and clearly distinguish sibling or legacy products in `description`.
 
 ## Adding a new category
 

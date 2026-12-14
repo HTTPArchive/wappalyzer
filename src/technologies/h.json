@@ -1205,7 +1205,7 @@
     },
     "icon": "Hostinger.svg",
     "meta": {
-      "generator": "^Hostinger (?:AI|Website) Builder$"
+      "generator": "^Hostinger (?:AI Builder|Horizons|Website Builder)$"
     },
     "pricing": [
       "low",

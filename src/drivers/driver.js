@@ -58,6 +58,8 @@ function sleep(ms) {
 
 function getJs(page, technologies = Wappalyzer.technologies) {
   return page.evaluate((technologies) => {
+    let canEval = true;
+
     return technologies
       .filter(({ js }) => Object.keys(js).length)
       .map(({ name, js }) => ({ name, chains: Object.keys(js) }))
@@ -67,13 +69,28 @@ function getJs(page, technologies = Wappalyzer.technologies) {
 
           const parts = chain.split('.');
 
-          const root = /^[a-z_$][a-z0-9_$]*$/i.test(parts[0])
-            ? new Function(
-                `return typeof ${
-                  parts[0]
-                } === 'undefined' ? undefined : ${parts.shift()}`
-              )()
-            : window;
+          let root = window;
+
+          if (/^[a-z_$][a-z0-9_$]*$/i.test(parts[0])) {
+            if (parts[0] in window) {
+              root = window[parts.shift()];
+            } else if (canEval) {
+              try {
+                root = new Function(
+                  `return typeof ${
+                    parts[0]
+                  } === 'undefined' ? undefined : ${parts[0]}`
+                )();
+                parts.shift();
+              } catch (error) {
+                if (error instanceof EvalError) {
+                  canEval = false;
+                }
+
+                root = window;
+              }
+            }
+          }
 
           const value = parts.reduce(
             (value, method) =>
@@ -1092,6 +1109,7 @@ class Site {
     });
 
     await page.setUserAgent(this.options.userAgent);
+    await page.setBypassCSP(true);
 
     if (this.options.noScripts) {
       await page.setJavaScriptEnabled(false);

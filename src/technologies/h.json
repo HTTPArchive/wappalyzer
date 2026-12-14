@@ -1195,6 +1195,22 @@
     ],
     "website": "https://www.hostinger.com"
   },
+  "Hostinger AI Builder": {
+    "cats": [
+      51
+    ],
+    "description": "Hostinger AI Builder is an AI-powered platform that generates and hosts websites and web apps from a text prompt.",
+    "headers": {
+      "X-Powered-By": "^Hostinger (?:AI Builder|Horizons)$"
+    },
+    "icon": "Hostinger.svg",
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "website": "https://www.hostinger.com/ai-builder"
+  },
   "Hostinger CDN": {
     "cats": [
       31

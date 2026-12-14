@@ -1199,11 +1199,14 @@
     "cats": [
       51
     ],
-    "description": "Hostinger AI Builder is an AI-powered platform that generates and hosts websites and web apps from a text prompt.",
+    "description": "Hostinger AI Builder is an AI-powered platform for creating and hosting websites and web apps, either from a text prompt or in a visual editor.",
     "headers": {
       "X-Powered-By": "^Hostinger (?:AI Builder|Horizons)$"
     },
     "icon": "Hostinger.svg",
+    "meta": {
+      "generator": "^Hostinger AI Builder$"
+    },
     "pricing": [
       "low",
       "recurring"

@@ -2116,9 +2116,6 @@
     "cats": [
       31
     ],
-    "cookies": {
-      "__cfduid": ""
-    },
     "description": "Cloudflare is a web-infrastructure and website-security company, providing content-delivery-network services, DDoS mitigation, Internet security, and distributed domain-name-server services.",
     "dns": {
       "NS": "\\.cloudflare\\.com",
@@ -2148,7 +2145,6 @@
     },
     "description": "Cloudflare bot management solution identifies and mitigates automated traffic to protect websites from bad bots.",
     "icon": "CloudFlare.svg",
-    "implies": "Cloudflare",
     "saas": true,
     "website": "https://www.cloudflare.com/en-gb/products/bot-management/"
   },
@@ -4523,7 +4519,6 @@
     "description": "cdnjs is a free distributed JS library delivery service.",
     "dom": "link[href*='cdnjs.cloudflare.com/']",
     "icon": "cdnjs.svg",
-    "implies": "Cloudflare",
     "oss": true,
     "scriptSrc": "cdnjs\\.cloudflare\\.com",
     "website": "https://cdnjs.com"

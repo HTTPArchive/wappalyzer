@@ -3793,8 +3793,7 @@
     "description": "petite-vue is an alternative distribution of Vue optimised for progressive enhancement.",
     "icon": "vue.svg",
     "oss": true,
-    "scriptSrc": "/petite-vue",
-    "scripts": "/petite-vue@([\\d\\.]+)/\\;version:\\1",
+    "scriptSrc": "/petite-vue(?:@([\\d.]+))?\\;version:\\1",
     "website": "https://github.com/vuejs/petite-vue"
   },
   "phpAlbum": {

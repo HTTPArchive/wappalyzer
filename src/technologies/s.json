@@ -2626,9 +2626,10 @@
       100
     ],
     "description": "Shopify Chat is Shopify's native live chat function that allows you to have real-time conversations with customers visiting your Shopify store.",
-    "dom": "div#shopify-chat",
+    "dom": "div#shopify-chat, script#shopify-chat-app-embed-data, script#shopify-chat-page-data",
     "icon": "Shopify.svg",
     "implies": "Shopify",
+    "scriptSrc": "cdn\\.shopify\\.com/storefront/web-components/chat\\.js",
     "website": "https://www.shopify.com/inbox"
   },
   "Shopify Consent Management": {

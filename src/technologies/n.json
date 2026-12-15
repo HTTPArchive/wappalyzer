@@ -691,9 +691,9 @@
       "Next.js"
     ],
     "js": {
-      ".__NEXT_DATA__.autoExport": "true",
-      ".__NEXT_DATA__.gsp": "true",
-      ".__NEXT_DATA__.nextExport": "true"
+      "__NEXT_DATA__.autoExport": "true",
+      "__NEXT_DATA__.gsp": "true",
+      "__NEXT_DATA__.nextExport": "true"
     },
     "requires": "Next.js",
     "website": "https://nextjs.org/docs/pages/building-your-application/rendering/static-site-generation"
@@ -708,8 +708,8 @@
       "Next.js"
     ],
     "js": {
-      ".__NEXT_DATA__.gip": "true",
-      ".__NEXT_DATA__.gssp": "true"
+      "__NEXT_DATA__.gip": "true",
+      "__NEXT_DATA__.gssp": "true"
     },
     "requires": "Next.js",
     "website": "https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering"

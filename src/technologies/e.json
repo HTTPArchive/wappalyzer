@@ -1058,9 +1058,21 @@
     "cats": [
       1
     ],
+    "cookies": {
+      "__emg_sid": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
     "description": "Emergent is an AI-powered, no-code platform that lets users build functional web apps from natural language prompts instead of writing code.",
+    "dom": "a#emergent-badge, link[href*='customer-assets.emergentagent.com/'], link[href*='.preview.emergentagent.com/']",
     "icon": "Emergent.png",
-    "scriptSrc": "assets\\.emergent\\.sh",
+    "meta": {
+      "og:image": "(?:customer-assets|\\.preview)\\.emergentagent\\.com/",
+      "og:url": "\\.preview\\.emergentagent\\.com(?:/|$)"
+    },
+    "scriptSrc": [
+      "assets\\.emergent\\.sh",
+      "\\.emergentagent\\.com/"
+    ],
+    "url": "^https?://[^/]+\\.emergent\\.host(?:/|$)",
     "website": "https://app.emergent.sh/"
   },
   "Emotion": {

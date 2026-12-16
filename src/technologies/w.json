@@ -2483,8 +2483,10 @@
       "webVitals": ""
     },
     "oss": true,
-    "scriptSrc": "web-vitals@([\\d.]+)/dist/web-vitals.*\\.js\\;version:\\1",
-    "scripts": "(8999999999999[\\s\\S]+1e12[\\s\\S]+(largest-contentful-paint|first-input|layout-shift)|(largest-contentful-paint|first-input|layout-shift)[\\s\\S]+8999999999999[\\s\\S]+1e12)",
+    "scriptSrc": [
+      "web-vitals@([\\d.]+)/dist/web-vitals.*\\.js\\;version:\\1",
+      "/web-vitals(?:-(\\d+\\.\\d+(?:\\.\\d+)?))?(?:[-.](?:with-)?attribution|\\.(?:iife|umd|esm|es5|min)|\\.[a-f0-9]{8,20}){0,4}\\.js(?:\\?|$)\\;version:\\1"
+    ],
     "website": "https://github.com/GoogleChrome/web-vitals"
   },
   "webEdition": {

@@ -2043,7 +2043,7 @@
     "cats": [
       78
     ],
-    "description": "Dynatrace RUM is a AI powered, full stack, automated real user monitoring platform built by Dynatrace.",
+    "description": "Dynatrace RUM is a AI-powered, full stack, automated real user monitoring platform built by Dynatrace.",
     "headers": {
       "server-timing": "\\bdt(?:SInfo|Rpid|TrId)\\b"
     },

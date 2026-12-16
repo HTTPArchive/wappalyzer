@@ -648,7 +648,11 @@
     },
     "description": "Salesforce Commerce Cloud is a cloud-based software-as-a-service (SaaS) ecommerce solution.",
     "headers": {
-      "Server": "Demandware eCommerce Server"
+      "Server": "Demandware eCommerce Server",
+      "content-security-policy": "(?:demandware\\.net|commercecloud\\.salesforce\\.com)",
+      "x-mobify-request-class": "",
+      "x-sf-cc-brd-action": "",
+      "x-sf-cc-siteid": ""
     },
     "icon": "Salesforce.svg",
     "implies": "Salesforce",

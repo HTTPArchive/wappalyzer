@@ -2500,8 +2500,10 @@
     "description": "Rumvision is a front-end performance monitoring service",
     "icon": "Rumvision.png",
     "js": {
+      "rumv.storage": "",
       "rumv_config": ""
     },
+    "scriptSrc": "d5yoctgpv4cpx\\.cloudfront\\.net/RUM-[A-Z0-9]+/",
     "website": "https://www.rumvision.com/"
   },
   "Rust": {

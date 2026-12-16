@@ -1,14 +1,16 @@
 const fs = require('fs');
 const { argv } = require('node:process');
+const timers = require('node:timers/promises');
 
 const isDirectRun = require.main === module;
+const POLL_INTERVAL_MS = 13000;
 
 let cachedWPTConfig;
 
 /**
- * Lazily initializes and returns the WebPageTest client and configuration.
+ * Lazily initializes and returns the WebPageTest API configuration.
  *
- * @returns {{ wpt: object, wptApiKey: string, prNumber: number }}
+ * @returns {{ serverUrl: string, wptApiKey: string, prNumber: number }}
  * @throws {Error} If required environment variables are missing.
  */
 function getWPTConfig() {
@@ -26,14 +28,43 @@ function getWPTConfig() {
     );
   }
 
-  const WebPageTest = require('webpagetest');
+  const normalized = /^https?:\/\//i.test(wptServer)
+    ? wptServer
+    : `https://${wptServer}`;
   cachedWPTConfig = {
-    wpt: new WebPageTest(wptServer, wptApiKey),
+    serverUrl: normalized.endsWith('/') ? normalized : `${normalized}/`,
     wptApiKey,
     prNumber
   };
 
   return cachedWPTConfig;
+}
+
+/**
+ * Sends a JSON GET request to the WebPageTest API.
+ *
+ * @param {string} serverUrl - Base URL of the WebPageTest server.
+ * @param {string} endpoint - API endpoint path (e.g. 'runtest.php').
+ * @param {Record<string, string | number>} params - Query parameters.
+ * @param {string} apiKey - WebPageTest API key.
+ * @returns {Promise<object>} Parsed JSON response body.
+ */
+async function fetchWPTJson(serverUrl, endpoint, params, apiKey) {
+  const endpointUrl = new URL(endpoint, serverUrl);
+  for (const [key, value] of Object.entries(params)) {
+    endpointUrl.searchParams.set(key, String(value));
+  }
+
+  const response = await fetch(endpointUrl, {
+    headers: { 'X-WPT-API-KEY': apiKey }
+  });
+  if (!response.ok) {
+    throw new Error(
+      `WPT API error (${endpoint}): ${response.status} ${response.statusText}`
+    );
+  }
+
+  return response.json();
 }
 
 /**
@@ -43,28 +74,62 @@ function getWPTConfig() {
  * @returns {Promise<object>} A promise that resolves with a test result JSON.
  * @throws {Error} If the test run fails or the response status code is not 200.
  */
-function runWPTTest(url) {
-  const { wpt, wptApiKey, prNumber } = getWPTConfig();
-  const options = { key: wptApiKey, wappalyzerPR: prNumber };
+async function runWPTTest(url) {
+  const { serverUrl, wptApiKey, prNumber } = getWPTConfig();
 
-  return new Promise((resolve, reject) => {
-    wpt.runTestAndWait(url, options, (error, response) => {
-      if (error || response.statusCode !== 200) {
-        console.error(`WPT test run for ${url} failed:`);
+  try {
+    const startResponse = await fetchWPTJson(
+      serverUrl,
+      'runtest.php',
+      { url, k: wptApiKey, wappalyzerPR: prNumber, f: 'json' },
+      wptApiKey
+    );
 
-        console.error(error || response);
-        reject(error || response);
-      } else {
-        const firstView = response.data.runs['1'].firstView;
-        const summary = {
-          detected: firstView.detected,
-          detected_apps: firstView.detected_apps
-        };
-        const full = {
-          ...summary,
-          detected_technologies: firstView.detected_technologies
-        };
-        const formatResult = (data) => `<details>
+    const testId = startResponse?.data?.testId;
+    if (startResponse?.statusCode !== 200 || !testId) {
+      throw new Error(
+        `Failed to start WPT test: ${startResponse?.statusCode} ${startResponse?.statusText || ''}`.trim()
+      );
+    }
+
+    let response;
+    while (true) {
+      console.log(
+        response?.data?.statusText ||
+          response?.statusText ||
+          'Testing is in progress, please be patient'
+      );
+      await timers.setTimeout(POLL_INTERVAL_MS);
+
+      response = await fetchWPTJson(
+        serverUrl,
+        'jsonResult.php',
+        { test: testId },
+        wptApiKey
+      );
+
+      const statusCode = response?.statusCode;
+      if (!(statusCode >= 100 && statusCode < 200)) {
+        break;
+      }
+    }
+
+    if (response?.statusCode !== 200) {
+      throw new Error(
+        `WPT test ${testId} failed: ${response?.statusCode} ${response?.statusText || ''}`.trim()
+      );
+    }
+
+    const firstView = response.data.runs['1'].firstView;
+    const summary = {
+      detected: firstView.detected,
+      detected_apps: firstView.detected_apps
+    };
+    const full = {
+      ...summary,
+      detected_technologies: firstView.detected_technologies
+    };
+    const formatResult = (data) => `<details>
 <summary><strong>WPT test run for ${url}</strong></summary>
 
 WPT test run results: ${response.data.summary}
@@ -74,13 +139,15 @@ ${JSON.stringify(data, null, 4)}
 \`\`\`
 </details>\n\n`;
 
-        fs.appendFileSync('test-results.md', formatResult(summary));
-        fs.appendFileSync('test-results-full.md', formatResult(full));
+    fs.appendFileSync('test-results.md', formatResult(summary));
+    fs.appendFileSync('test-results-full.md', formatResult(full));
 
-        resolve(response.data);
-      }
-    });
-  });
+    return response.data;
+  } catch (error) {
+    console.error(`WPT test run for ${url} failed:`);
+    console.error(error);
+    throw error;
+  }
 }
 
 const MAX_TEST_URLS = 5;

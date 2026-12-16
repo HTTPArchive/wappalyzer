@@ -87,7 +87,7 @@
       "vtex_session": ""
     },
     "description": "VTEX is an ecommerce software that manages multiple online stores.",
-    "dom": "link[href*='.vteximg.com.br'], source[srcset*='.vteximg.com.br']",
+    "dom": "link[href*='.vteximg.com.br'], source[srcset*='.vteximg.com.br'], img[src*='.vtexassets.com/'], link[href*='.vtexassets.com/'], source[srcset*='.vtexassets.com/']",
     "headers": {
       "Server": "^VTEX IO$",
       "powered": "vtex"
@@ -100,6 +100,7 @@
       "payg"
     ],
     "saas": true,
+    "scriptSrc": "\\.vtexassets\\.com/",
     "website": "https://vtex.com/"
   },
   "VWO": {

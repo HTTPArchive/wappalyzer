@@ -2,6 +2,21 @@
 
 Wappalyzer is an [GPLv3 licensed](https://github.com/HTTPArchive/wappalyzer/blob/main/LICENSE), open source project written in JavaScript. Anyone is welcome to contribute.
 
+## Scope
+
+This fork exists **solely for the monthly [HTTP Archive](https://httparchive.org/) crawl** (via `wptagent`), not as a general-purpose Wappalyzer database or browser extension.
+
+**In scope**
+- Detections that fire on **publicly crawled pages** (CrUX root pages and public secondary pages) for widely used web technologies.
+- Fixing false positives or missed detections observed in HTTP Archive crawl data.
+
+**Out of scope** *(PRs will be closed)*
+- Admin, login, or authenticated-only URL/page patterns (e.g. `/admin/login.php`) that HTTP Archive does not crawl.
+- Detection fields not evaluated by HTTP Archive's `wptagent` runner: `probe`, `robots`, `xhr`, `certIssuer`, and inline `scripts` (only `url`, `html`, `text`, `css`, `headers`, `meta`, `cookies`, `scriptSrc`, `dns`, `dom`, and `js` are run).
+- General upstream/browser-extension cleanups or cross-posts from other Wappalyzer forks without demonstrated impact on public pages.
+
+For general-purpose Wappalyzer detection updates (browser extensions, CLI scanners, admin/login pages, or `probe`/`xhr`/`robots` rules), please contribute to community forks such as [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer) or [s0md3v/wappalyzer-next](https://github.com/s0md3v/wappalyzer-next) instead.
+
 ## Getting started
 
 To get started, see the [README](https://github.com/HTTPArchive/wappalyzer/blob/main/README.md).

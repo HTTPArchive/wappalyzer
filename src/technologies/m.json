@@ -373,6 +373,7 @@
       "/magento_version": "magento"
     },
     "scriptSrc": [
+      "/static/version\\d+/frontend/\\;version:2",
       "js/mage",
       "skin/frontend/(?:default|(enterprise))\\;version:\\1?1 (Enterprise):1 (Community)",
       "skin/frontend/\\;confidence:50\\;version:\\1",

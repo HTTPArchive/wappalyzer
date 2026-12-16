@@ -1932,7 +1932,17 @@
       41
     ],
     "description": "Google Pay is a digital wallet platform and online payment system developed by Google to power in-app and tap-to-pay purchases on mobile devices, enabling users to make payments with Android phones, tablets or watches.",
-    "dom": "[aria-labelledby='pi-google_pay'], ul[data-shopify-buttoncontainer] li",
+    "dom": {
+      "[aria-labelledby='pi-google_pay']": {
+        "exists": ""
+      },
+      "ul[data-shopify-buttoncontainer] [data-testid='GooglePay-button']": {
+        "exists": ""
+      },
+      "ul[data-shopify-buttoncontainer] li": {
+        "text": "Google\\s?Pay"
+      }
+    },
     "icon": "Google.svg",
     "scriptSrc": [
       "pay\\.google\\.com/[a-z/]+/pay\\.js"

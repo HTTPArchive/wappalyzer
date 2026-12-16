@@ -1741,6 +1741,10 @@
     "js": {
       "adyen.encrypt.version": "^(.+)$\\;version:\\1"
     },
+    "scriptSrc": [
+      "checkoutshopper-[a-z0-9-]+\\.(?:cdn\\.)?adyen\\.com/checkoutshopper/sdk/([\\d.]+)/adyen\\.js\\;version:\\1",
+      "checkoutshopper-[a-z0-9-]+\\.(?:cdn\\.)?adyen\\.com/checkoutshopper/"
+    ],
     "website": "https://www.adyen.com"
   },
   "Aegea": {

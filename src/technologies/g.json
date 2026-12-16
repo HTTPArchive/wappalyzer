@@ -1784,7 +1784,7 @@
     ],
     "description": "Cloud CDN uses Google's global edge network to serve content closer to users.",
     "headers": {
-      "Via": "^1\\.1 google$"
+      "Via": "(?:^|,\\s*)1\\.1 google(?:,|$)"
     },
     "icon": "google-cloud-cdn.svg",
     "implies": "Google Cloud",

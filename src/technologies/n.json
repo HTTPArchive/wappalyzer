@@ -1054,12 +1054,14 @@
     "description": "Noibu helps ecommerce websites detect revenue-impacting errors on their websites and provides them with the information needed to resolve them.",
     "icon": "noibu.svg",
     "js": {
+      "NOIBUJS": "",
       "NOIBUJS_CONFIG": ""
     },
     "pricing": [
       "poa"
     ],
     "saas": true,
+    "scriptSrc": "cdn\\.noibu\\.com/(?:core-)?collect(?:-[a-z]+)?\\.js",
     "website": "https://noibu.com"
   },
   "Norton Shopping Guarantee": {

@@ -1356,10 +1356,14 @@
     "dom": "script[data-src*='/dist/htmx.min.js']",
     "icon": "Htmx.svg",
     "js": {
-      "htmx": ""
+      "htmx": "",
+      "htmx.version": "^([\\d\\.]+)$\\;version:\\1"
     },
     "oss": true,
-    "scriptSrc": "/htmx\\.org@([\\d\\.]+)\\;version:\\1",
+    "scriptSrc": [
+      "/htmx\\.org@([\\d\\.]+)\\;version:\\1",
+      "/htmx(?:\\.min)?\\.js(?:\\?|$)"
+    ],
     "website": "https://htmx.org"
   },
   "HubSpot": {

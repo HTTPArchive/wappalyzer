@@ -70,7 +70,7 @@ Object.keys(technologies).forEach((name) => {
   const technology = technologies[name];
 
   // Validate regular expressions
-  ['url', 'html', 'meta', 'headers', 'cookies', 'script', 'js'].forEach(
+  ['url', 'html', 'meta', 'headers', 'cookies', 'script', 'js', 'xhr'].forEach(
     (type) => {
       if (technology[type]) {
         const keyed =
@@ -140,6 +140,12 @@ Object.keys(technologies).forEach((name) => {
             if (type === 'html' && !/[<>]/.test(regex)) {
               throw new Error(
                 `HTML pattern must include < or >: ${regex} (${id})`
+              );
+            }
+
+            if (type === 'xhr' && regex.includes('\\/')) {
+              throw new Error(
+                `XHR pattern must use unescaped '/': ${regex} (${id})`
               );
             }
           });

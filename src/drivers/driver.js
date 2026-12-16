@@ -948,32 +948,66 @@ class Site {
 
     page.on('request', async (request) => {
       try {
-        if (request.resourceType() === 'xhr') {
-          let hostname;
+        if (['xhr', 'fetch', 'ping'].includes(request.resourceType())) {
+          let parsed;
 
           try {
-            ({ hostname } = new URL(request.url()));
+            parsed = new URL(request.url());
           } catch (error) {
             request.abort('blockedbyclient');
 
             return;
           }
 
-          if (!xhrDebounce.includes(hostname)) {
-            xhrDebounce.push(hostname);
+          if (
+            (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+            parsed.hostname
+          ) {
+            const { hostname, pathname } = parsed;
+            const target = `${hostname.toLowerCase()}${pathname || '/'}`;
 
-            setTimeout(async () => {
-              xhrDebounce.splice(xhrDebounce.indexOf(hostname), 1);
+            if (!xhrDebounce.includes(target)) {
+              xhrDebounce.push(target);
 
-              this.analyzedXhr[url.hostname] =
-                this.analyzedXhr[url.hostname] || [];
+              setTimeout(async () => {
+                xhrDebounce.splice(xhrDebounce.indexOf(target), 1);
 
-              if (!this.analyzedXhr[url.hostname].includes(hostname)) {
-                this.analyzedXhr[url.hostname].push(hostname);
+                this.analyzedXhr[url.hostname] =
+                  this.analyzedXhr[url.hostname] || [];
 
-                await this.onDetect(url, analyze({ xhr: hostname }));
-              }
-            }, 1000);
+                if (
+                  !this.analyzedXhr[url.hostname].includes(target) &&
+                  this.analyzedXhr[url.hostname].length < 1000
+                ) {
+                  this.analyzedXhr[url.hostname].push(target);
+
+                  const detections = [];
+
+                  for (const detection of analyze({ xhr: target })) {
+                    const existingIndex = this.detections.findIndex(
+                      (existing) =>
+                        existing.technology === detection.technology &&
+                        existing.pattern.type === 'xhr' &&
+                        String(existing.pattern.regex) ===
+                          String(detection.pattern.regex)
+                    );
+
+                    if (existingIndex === -1) {
+                      detections.push(detection);
+                    } else if (
+                      (detection.version || '').length >
+                      (this.detections[existingIndex].version || '').length
+                    ) {
+                      detection.rootPath =
+                        this.detections[existingIndex].rootPath;
+                      this.detections[existingIndex] = detection;
+                    }
+                  }
+
+                  await this.onDetect(url, detections);
+                }
+              }, 1000);
+            }
           }
         }
 

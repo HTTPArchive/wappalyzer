@@ -381,9 +381,11 @@ Plus any of:
       <td><code>"^https?//.+\\.wordpress\\.com"</code></td>
     </tr>
     <tr>
-      <td><code>xhr</code><br>(not used in HTTP Archive)</td>
+      <td><code>xhr</code></td>
       <td>String | Array</td>
-      <td>Hostnames of XHR requests.</td>
+      <td>
+        XHR, fetch, and ping (<code>sendBeacon</code>) request hostnames and paths across all frames (scheme, query string, and fragment are stripped). Patterns without <code>/</code> match the hostname only; patterns starting with <code>/</code> or <code>^/</code> match the pathname only; other patterns containing <code>/</code> match <code>hostname + pathname</code> (use unescaped <code>/</code>).
+      </td>
       <td><code>"cdn\\.netlify\\.com"</code></td>
     </tr>
     <tr>

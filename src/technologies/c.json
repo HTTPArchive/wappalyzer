@@ -4584,6 +4584,9 @@
     ],
     "description": "commercetools is a headless commerce platform.",
     "dom": "link[href*='.commercetools.com/'], body[data-commerce-tools-host*='.commercetools.com']",
+    "headers": {
+      "content-security-policy": "(?:^|[\\s.*:/])commercetools\\.com"
+    },
     "icon": "commercetools.svg",
     "implies": "GraphQL",
     "js": {

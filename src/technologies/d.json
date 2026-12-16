@@ -2043,15 +2043,24 @@
     "cats": [
       78
     ],
-    "description": "Dynatrace RUM is a AI powered, full stack, automated real user monutoring platform built by Dynatrace.",
+    "description": "Dynatrace RUM is a AI powered, full stack, automated real user monitoring platform built by Dynatrace.",
+    "headers": {
+      "server-timing": "\\bdt(?:SInfo|Rpid|TrId)\\b"
+    },
     "icon": "Dynatrace.svg",
     "implies": "Dynatrace",
+    "js": {
+      "dtrum": ""
+    },
     "pricing": [
       "recurring",
       "low"
     ],
     "saas": true,
-    "scriptSrc": "/ruxitagentjs_(?:.+)_(?:.+)\\.js",
+    "scriptSrc": [
+      "/ruxitagent(?:js)?_[^/]+\\.js",
+      "js-cdn\\.dynatrace\\.com/jstag/"
+    ],
     "website": "https://www.dynatrace.com/platform/real-user-monitoring"
   },
   "Dyte": {

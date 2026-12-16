@@ -751,6 +751,25 @@
     "requires": "PHP",
     "website": "https://www.mantisbt.org"
   },
+  "Manus": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Manus is an AI agent platform that builds and hosts web applications and websites.",
+    "dom": "script#manus-runtime",
+    "icon": "Manus.png",
+    "js": {
+      "__MANUS_HOST_DEV__": ""
+    },
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "url": "^https?://[^/]+\\.manus\\.space(?:[:/?#]|$)",
+    "website": "https://manus.im"
+  },
   "ManyChat": {
     "cats": [
       32,

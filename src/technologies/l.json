@@ -1850,7 +1850,8 @@
   },
   "Lovable": {
     "cats": [
-      1
+      18,
+      112
     ],
     "description": "Lovable is an AI-powered, no-code platform that lets users build functional web apps from natural language prompts instead of writing code.",
     "dom": "link[href*='/lovable-uploads/'], a#lovable-badge, script[src*='~flock.js'][data-proxy-url='/~api/analytics']",

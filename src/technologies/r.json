@@ -1408,7 +1408,9 @@
   },
   "Replit": {
     "cats": [
-      47
+      18,
+      47,
+      112
     ],
     "description": "Replit is a platform for creating and sharing software.",
     "headers": {

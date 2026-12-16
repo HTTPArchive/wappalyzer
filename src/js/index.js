@@ -651,7 +651,7 @@ const Driver = {
   },
 
   /**
-   * Analyse XHR request hostnames
+   * Analyse XHR, fetch, and ping request URLs (hostname and pathname)
    * @param {Object} request
    */
   async onXhrRequestComplete(request) {
@@ -659,26 +659,38 @@ const Driver = {
       return;
     }
 
-    let hostname;
+    let target;
     let originHostname;
 
     try {
-      ({ hostname } = new URL(request.url));
+      const parsed = new URL(request.url);
+
+      if (
+        (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') ||
+        !parsed.hostname
+      ) {
+        return;
+      }
+
+      target = `${parsed.hostname.toLowerCase()}${parsed.pathname || '/'}`;
       ({ hostname: originHostname } = new URL(request.originUrl));
     } catch (error) {
       return;
     }
 
-    if (!xhrDebounce.includes(hostname)) {
-      xhrDebounce.push(hostname);
+    if (!xhrDebounce.includes(target)) {
+      xhrDebounce.push(target);
 
       setTimeout(() => {
-        xhrDebounce.splice(xhrDebounce.indexOf(hostname), 1);
+        xhrDebounce.splice(xhrDebounce.indexOf(target), 1);
 
         xhrAnalyzed[originHostname] = xhrAnalyzed[originHostname] || [];
 
-        if (!xhrAnalyzed[originHostname].includes(hostname)) {
-          xhrAnalyzed[originHostname].push(hostname);
+        if (
+          !xhrAnalyzed[originHostname].includes(target) &&
+          xhrAnalyzed[originHostname].length < 1000
+        ) {
+          xhrAnalyzed[originHostname].push(target);
 
           if (Object.keys(xhrAnalyzed).length > 500) {
             xhrAnalyzed = {};
@@ -686,7 +698,7 @@ const Driver = {
 
           Driver.onDetect(
             request.originUrl || request.initiator,
-            analyze({ xhr: hostname })
+            analyze({ xhr: target })
           ).catch(Driver.error);
         }
       }, 1000);
@@ -1110,7 +1122,7 @@ chrome.webRequest.onCompleted.addListener(Driver.onScriptRequestComplete, {
 
 chrome.webRequest.onCompleted.addListener(Driver.onXhrRequestComplete, {
   urls: ['http://*/*', 'https://*/*'],
-  types: ['xmlhttprequest']
+  types: ['xmlhttprequest', 'ping']
 });
 
 chrome.tabs.onUpdated.addListener(async (id, { status, url }) => {

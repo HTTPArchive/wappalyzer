@@ -1232,6 +1232,7 @@
       57
     ],
     "description": "Nuxt is a Vue framework for developing modern web applications.",
+    "dom": "script#__NUXT_DATA__",
     "html": [
       "<div [^>]*id=\"__nuxt\"",
       "<script [^>]*>window\\.__NUXT__"

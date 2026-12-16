@@ -361,7 +361,10 @@
       "high",
       "recurring"
     ],
-    "scriptSrc": "^https://ct\\.datadome\\.co/[a-z]\\.js$",
+    "scriptSrc": [
+      "^https://ct\\.datadome\\.co/[a-z]\\.js$",
+      "js\\.datadome\\.co/"
+    ],
     "website": "https://datadome.co"
   },
   "DataLife Engine": {

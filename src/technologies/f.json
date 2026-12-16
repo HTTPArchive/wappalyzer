@@ -2142,6 +2142,7 @@
       "frontastic-request-id": ""
     },
     "icon": "Frontastic.png",
+    "implies": "commercetools",
     "saas": true,
     "website": "https://www.frontastic.cloud/"
   },

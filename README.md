@@ -299,7 +299,11 @@ Plus any of:
           noopener
           >query selector</a
         >
-        to inspect element properties, attributes and text content.
+        to inspect element properties, attributes and text content. Property
+        keys in <code>properties</code> may end with a single trailing
+        <code>*</code> (with a prefix of at least 3 characters) to
+        prefix-match enumerable own properties (zero or more trailing
+        characters).
       </td>
       <td>
         <code
@@ -323,7 +327,10 @@ Plus any of:
       <td>Object</td>
       <td>
         JavaScript properties (case sensitive). Avoid short property
-        names to prevent matching minified code.
+        names to prevent matching minified code. The final segment may end
+        with a single trailing <code>*</code> (with a prefix of at least 3
+        characters) to prefix-match enumerable own properties (zero or more
+        trailing characters).
       </td>
       <td><code>{ "jQuery.fn.jquery": "" }</code></td>
     </tr>

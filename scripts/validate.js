@@ -1,6 +1,32 @@
 const fs = require('fs');
 
 const iconPath = './src/images/icons';
+const MIN_WILDCARD_PREFIX_LENGTH = 3;
+
+function validateWildcardKey(key, id, allowChain) {
+  const idx = key.indexOf('*');
+
+  if (idx === -1) {
+    return;
+  }
+
+  if (idx !== key.length - 1) {
+    throw new Error(
+      `Wildcard '*' is only allowed once at the end: ${key} (${id})`
+    );
+  }
+
+  const segment = allowChain ? key.split('.').pop() : key;
+  const prefix = segment.slice(0, -1);
+
+  if (prefix.length < MIN_WILDCARD_PREFIX_LENGTH) {
+    const min = MIN_WILDCARD_PREFIX_LENGTH;
+
+    throw new Error(
+      `Wildcard prefix must be at least ${min} chars: ${key} (${id})`
+    );
+  }
+}
 
 const categories = JSON.parse(fs.readFileSync('./src/categories.json'));
 
@@ -54,6 +80,10 @@ Object.keys(technologies).forEach((name) => {
             : technology[type];
 
         Object.keys(keyed).forEach((key) => {
+          if (type === 'js') {
+            validateWildcardKey(key, `${name}: js[${key}]`, true);
+          }
+
           const patterns = Array.isArray(keyed[key])
             ? keyed[key]
             : [keyed[key]];
@@ -117,6 +147,31 @@ Object.keys(technologies).forEach((name) => {
       }
     }
   );
+
+  // Validate DOM property wildcard keys
+  if (
+    technology.dom &&
+    typeof technology.dom === 'object' &&
+    !Array.isArray(technology.dom)
+  ) {
+    Object.keys(technology.dom).forEach((selector) => {
+      const entries = Array.isArray(technology.dom[selector])
+        ? technology.dom[selector]
+        : [technology.dom[selector]];
+
+      entries.forEach((entry) => {
+        if (entry && entry.properties) {
+          Object.keys(entry.properties).forEach((property) => {
+            validateWildcardKey(
+              property,
+              `${name}: dom[${selector}].properties[${property}]`,
+              false
+            );
+          });
+        }
+      });
+    });
+  }
 
   // Validate categories
   technology.cats.forEach((id) => {

@@ -558,6 +558,7 @@
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "js-agent\\.newrelic\\.com/",
     "website": "https://newrelic.com"
   },
   "NewStore": {

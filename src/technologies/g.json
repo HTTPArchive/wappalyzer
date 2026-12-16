@@ -1017,7 +1017,10 @@
       "poa"
     ],
     "saas": true,
-    "scriptSrc": "cdn\\.glassboxcdn\\.com/",
+    "scriptSrc": [
+      "cdn\\.glassboxcdn\\.com/",
+      "cdn[0-9]*\\.gbqofs\\.com/"
+    ],
     "website": "https://www.glassbox.com"
   },
   "Glassix": {

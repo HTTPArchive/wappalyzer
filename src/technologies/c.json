@@ -3668,7 +3668,7 @@
     "js": {
       "Cookiebot.version": "^(.+)$\\;version:\\1"
     },
-    "scriptSrc": "consent\\.cookiebot\\.com",
+    "scriptSrc": "consent\\.cookiebot\\.(?:com|eu)",
     "website": "https://www.cookiebot.com"
   },
   "Cooladata": {

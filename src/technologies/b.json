@@ -404,7 +404,8 @@
   },
   "Base44": {
     "cats": [
-      1
+      18,
+      112
     ],
     "description": "Base44 is an AI-powered, no-code platform that lets users build functional web apps from natural language prompts instead of writing code.",
     "dom": "script#b44-consent-listener, script#b44-visitor-tracking, link[href*='media.base44.com/'], link[href*='/base44-prod/']",

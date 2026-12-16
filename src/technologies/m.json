@@ -1809,8 +1809,8 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "js\\.monitor\\.azure\\.com/scripts/[a-z]/ai\\.(\\d+(?:\\.\\d+)*)\\..*\\.js\\;version:\\1",
-      "az416426\\.vo\\.msecnd\\.net/scripts/[a-z]/ai\\.(\\d+(?:\\.\\d+)*)\\..*\\.js\\;version:\\1"
+      "js\\.monitor\\.azure\\.com/scripts/[a-z]/ai\\.(\\d+(?:\\.\\d+)*)(?:\\.[^/]+)?\\.js\\;version:\\1",
+      "az416426\\.vo\\.msecnd\\.net/scripts/[a-z]/ai\\.(\\d+(?:\\.\\d+)*)(?:\\.[^/]+)?\\.js\\;version:\\1"
     ],
     "website": "https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview"
   },

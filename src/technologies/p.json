@@ -2504,7 +2504,10 @@
       "payg"
     ],
     "saas": true,
-    "scriptSrc": "app\\.posthog\\.com/",
+    "scriptSrc": [
+      "app\\.posthog\\.com/",
+      "(?:us|eu)(?:-assets)?\\.i\\.posthog\\.com/"
+    ],
     "website": "https://posthog.com"
   },
   "PostNL": {

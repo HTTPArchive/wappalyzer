@@ -897,7 +897,10 @@
     "description": "Instant.Page is a JavaScript library which uses just-in-time preloading technique to make websites faster.",
     "icon": "Instant.page.svg",
     "oss": true,
-    "scriptSrc": "instant\\.page",
+    "scriptSrc": [
+      "instant\\.page",
+      "/instantpage(?:\\.min)?\\.js(?:\\?|$)"
+    ],
     "website": "https://instant.page/"
   },
   "InstantCMS": {

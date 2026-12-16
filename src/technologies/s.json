@@ -5457,12 +5457,16 @@
     "icon": "Splunk.svg",
     "js": {
       "PLUMBR._core.selfURL": "browser\\.plumbr\\.io/pa(?:-early)?\\.js",
-      "PLUMBR._core.version": "^([\\d\\.]+).+$\\;version:\\1"
+      "PLUMBR._core.version": "^([\\d\\.]+).+$\\;version:\\1",
+      "SplunkRum": ""
     },
     "pricing": [
       "payg"
     ],
-    "scriptSrc": "browser\\.plumbr\\.io/pa(?:-early)?\\.js",
+    "scriptSrc": [
+      "browser\\.plumbr\\.io/pa(?:-early)?\\.js",
+      "cdn\\.signalfx\\.com/o11y-gdi-rum/(?:v([\\d.]+)|latest)/splunk-otel-web(?:-[a-z-]+)?\\.js\\;version:\\1"
+    ],
     "website": "https://www.splunk.com/en_us/observability/real-user-monitoring.html"
   },
   "Splunkd": {

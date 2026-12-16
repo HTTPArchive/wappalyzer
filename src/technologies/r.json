@@ -1446,6 +1446,21 @@
     "scriptSrc": "\\.reputon\\.com/",
     "website": "https://reputon.com"
   },
+  "Request Metrics": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "Request Metrics is a real user monitoring service that tracks Core Web Vitals, page load timings, and JavaScript performance.",
+    "icon": "Request Metrics.svg",
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "cdn\\.requestmetrics\\.com/agent/",
+    "website": "https://requestmetrics.com"
+  },
   "RequireJS": {
     "cats": [
       12

@@ -3076,11 +3076,12 @@
       92
     ],
     "description": "Turbolinks is a Rails feature, available as a gem and enabled by default in new Rails apps. It is intended to speed up navigating between pages of your application.",
+    "dom": "[data-turbolinks-track]",
     "js": {
       "Turbolinks": ""
     },
     "oss": true,
-    "scriptSrc": "turolinks\\.js",
+    "scriptSrc": "turbolinks(?:\\.min)?\\.js",
     "website": "https://github.com/turbolinks/turbolinks"
   },
   "Turbopack": {

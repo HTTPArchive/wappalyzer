@@ -127,6 +127,19 @@
     "website": "https://www.rtbhouse.com",
     "xhr": "\\.creativecdn\\.com"
   },
+  "RUMvision": {
+    "cats": [
+      78
+    ],
+    "description": "RUMvision is a front-end performance monitoring service",
+    "icon": "Rumvision.png",
+    "js": {
+      "rumv.storage": "",
+      "rumv_config": ""
+    },
+    "scriptSrc": "d5yoctgpv4cpx\\.cloudfront\\.net/RUM-[A-Z0-9]+/",
+    "website": "https://www.rumvision.com/"
+  },
   "RX Web Server": {
     "cats": [
       22
@@ -2492,19 +2505,6 @@
       "Rumble.resize": ""
     },
     "website": "https://rumble.com"
-  },
-  "Rumvision": {
-    "cats": [
-      78
-    ],
-    "description": "Rumvision is a front-end performance monitoring service",
-    "icon": "Rumvision.png",
-    "js": {
-      "rumv.storage": "",
-      "rumv_config": ""
-    },
-    "scriptSrc": "d5yoctgpv4cpx\\.cloudfront\\.net/RUM-[A-Z0-9]+/",
-    "website": "https://www.rumvision.com/"
   },
   "Rust": {
     "cats": [

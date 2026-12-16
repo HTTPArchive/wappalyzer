@@ -453,6 +453,9 @@
     ],
     "description": "Headless UI is an unstyled component library for either React.js or Vue.js from the same people that created Tailwind CSS.",
     "dom": {
+      "[data-headlessui-state]": {
+        "exists": ""
+      },
       "button": {
         "attributes": {
           "id": "headlessui-"

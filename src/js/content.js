@@ -47,13 +47,71 @@ function inject(src, id, message) {
   });
 }
 
+function getPropertyWildcard(property) {
+  const idx = property.indexOf('*');
+
+  if (idx === -1) {
+    return null;
+  }
+
+  if (idx !== property.length - 1) {
+    return false;
+  }
+
+  const prefix = property.slice(0, -1);
+
+  return prefix.length ? prefix : false;
+}
+
+function getOwnKeys(obj, cache) {
+  let keys = cache.get(obj);
+
+  if (!keys) {
+    try {
+      keys = Object.keys(obj);
+    } catch (error) {
+      keys = [];
+    }
+
+    cache.set(obj, keys);
+  }
+
+  return keys;
+}
+
 function getJs(technologies) {
   return inject('js/js.js', 'js', {
     technologies: technologies
       .filter(
         ({ js }) => js && typeof js === 'object' && Object.keys(js).length
       )
-      .map(({ name, js }) => ({ name, chains: Object.keys(js) }))
+      .map(({ name, js }) => {
+        const chains = Object.keys(js);
+        const wildcardExistence = chains.filter((chain) => {
+          const idx = chain.indexOf('*');
+          const patterns = js[chain];
+
+          if (idx === -1 || idx !== chain.length - 1) {
+            return false;
+          }
+
+          const prefix = chain.split('.').pop().slice(0, -1);
+
+          return (
+            prefix.length > 0 &&
+            Array.isArray(patterns) &&
+            patterns.length > 0 &&
+            patterns.every((pattern) => pattern && pattern.value === '')
+          );
+        });
+        const entry = { name, chains };
+
+        if (wildcardExistence.length) {
+          entry.wildcardExistence = wildcardExistence;
+        }
+
+        return entry;
+      })
   });
 }
 
@@ -61,6 +119,8 @@ async function getDom(technologies) {
   const _technologies = technologies
     .filter(({ dom }) => dom && dom.constructor === Object)
     .map(({ name, dom }) => ({ name, dom }));
+
+  let keysCache = null;
 
   return [
     ...(await inject('js/dom.js', 'dom', {
@@ -90,12 +150,34 @@ async function getDom(technologies) {
         }
 
         dom[selector].forEach(({ exists, text, properties, attributes }) => {
-          nodes.forEach((node) => {
+          const propKeys = properties ? Object.keys(properties) : null;
+          const matchedWildcard = new Set();
+          const seenWildcard = new Map();
+          const wildcardOnly =
+            !exists &&
+            !text &&
+            !attributes &&
+            propKeys &&
+            propKeys.length > 0 &&
+            propKeys.every((property) => {
+              const pattern = properties[property];
+
+              return (
+                Boolean(getPropertyWildcard(property)) &&
+                Boolean(pattern && pattern.value === '')
+              );
+            });
+
+          for (const node of nodes) {
+            if (wildcardOnly && matchedWildcard.size === propKeys.length) {
+              break;
+            }
+
             if (
               technologies.filter(({ name: _name }) => _name === name).length >=
               50
             ) {
-              return;
+              break;
             }
 
             if (
@@ -133,7 +215,78 @@ async function getDom(technologies) {
             }
 
             if (properties) {
-              Object.keys(properties).forEach((property) => {
+              propKeys.forEach((property) => {
+                const wildcard = getPropertyWildcard(property);
+
+                if (wildcard === false) {
+                  return;
+                }
+
+                if (wildcard) {
+                  if (matchedWildcard.has(property)) {
+                    return;
+                  }
+
+                  if (!keysCache) {
+                    keysCache = new WeakMap();
+                  }
+
+                  const pattern = properties[property];
+                  const existenceOnly = Boolean(
+                    pattern && pattern.value === ''
+                  );
+
+                  for (const key of getOwnKeys(node, keysCache)) {
+                    if (!key.startsWith(wildcard)) {
+                      continue;
+                    }
+
+                    let value;
+
+                    try {
+                      value = node[key];
+                    } catch (error) {
+                      continue;
+                    }
+
+                    if (typeof value === 'undefined') {
+                      continue;
+                    }
+
+                    const scalar = toScalar(value);
+
+                    if (existenceOnly) {
+                      matchedWildcard.add(property);
+                      technologies.push({
+                        name,
+                        selector,
+                        property,
+                        value: scalar
+                      });
+                      break;
+                    }
+
+                    let seen = seenWildcard.get(property);
+
+                    if (!seen) {
+                      seen = new Set();
+                      seenWildcard.set(property, seen);
+                    }
+
+                    if (!seen.has(scalar)) {
+                      seen.add(scalar);
+                      technologies.push({
+                        name,
+                        selector,
+                        property,
+                        value: scalar
+                      });
+                    }
+                  }
+
+                  return;
+                }
+
                 if (
                   Object.prototype.hasOwnProperty.call(node, property) &&
                   technologies.findIndex(
@@ -191,7 +344,7 @@ async function getDom(technologies) {
                 }
               });
             }
-          });
+          }
         });
       });
 

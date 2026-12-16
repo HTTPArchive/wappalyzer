@@ -56,16 +56,202 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function getPropertyWildcard(property) {
+  const idx = property.indexOf('*');
+
+  if (idx === -1) {
+    return null;
+  }
+
+  if (idx !== property.length - 1) {
+    return false;
+  }
+
+  const prefix = property.slice(0, -1);
+
+  return prefix.length ? prefix : false;
+}
+
+function getChainWildcard(chain) {
+  const idx = chain.indexOf('*');
+
+  if (idx === -1) {
+    return null;
+  }
+
+  if (idx !== chain.length - 1) {
+    return false;
+  }
+
+  const parts = chain.split('.');
+  const prefix = parts.pop().slice(0, -1);
+
+  return prefix.length ? { parentParts: parts, prefix } : false;
+}
+
+function recordBestWildcard(wildcardBest, key, detections) {
+  for (const detection of detections) {
+    const prev = wildcardBest.get(key);
+    const conf = detection.pattern.confidence;
+    const prevConf = prev ? prev.pattern.confidence : -1;
+    const sameConf = prev && conf === prevConf;
+    const higherConf = prev && conf > prevConf;
+    const longerVer =
+      prev && (detection.version || '').length > (prev.version || '').length;
+
+    if (!prev || higherConf || (sameConf && longerVer)) {
+      wildcardBest.set(key, detection);
+    }
+  }
+}
+
 function getJs(page, technologies = Wappalyzer.technologies) {
   return page.evaluate((technologies) => {
+    const toScalar = (value) =>
+      typeof value === 'string' || typeof value === 'number' ? value : !!value;
+
+    const getWildcard = (chain) => {
+      const idx = chain.indexOf('*');
+
+      if (idx === -1) {
+        return null;
+      }
+
+      if (idx !== chain.length - 1) {
+        return false;
+      }
+
+      const parts = chain.split('.');
+      const prefix = parts.pop().slice(0, -1);
+
+      return prefix.length ? { parentParts: parts, prefix } : false;
+    };
+
+    const isObjectLike = (value) =>
+      Boolean(value) &&
+      (typeof value === 'object' || typeof value === 'function');
+
+    const getOwnKeys = (obj, cache) => {
+      let keys = cache.get(obj);
+
+      if (!keys) {
+        try {
+          keys = Object.keys(obj);
+        } catch (error) {
+          keys = [];
+        }
+
+        cache.set(obj, keys);
+      }
+
+      return keys;
+    };
+
     let canEval = true;
+    let keysCache = null;
 
     return technologies
       .filter(({ js }) => Object.keys(js).length)
-      .map(({ name, js }) => ({ name, chains: Object.keys(js) }))
-      .reduce((technologies, { name, chains }) => {
-        chains.forEach((chain) => {
-          chain = chain.replace(/\[([^\]]+)\]/g, '.$1');
+      .map(({ name, js }) => ({ name, js, chains: Object.keys(js) }))
+      .reduce((technologies, { name, js, chains }) => {
+        chains.forEach((rawChain) => {
+          const rawWildcard = getWildcard(rawChain);
+
+          if (rawWildcard === false) {
+            return;
+          }
+
+          const chain = rawChain.replace(/\[([^\]]+)\]/g, '.$1');
+          const wildcard = rawWildcard ? getWildcard(chain) : null;
+
+          if (wildcard === false) {
+            return;
+          }
+
+          if (wildcard) {
+            const parts = wildcard.parentParts;
+            let root = window;
+
+            try {
+              if (parts.length && /^[a-z_$][a-z0-9_$]*$/i.test(parts[0])) {
+                if (parts[0] in window) {
+                  root = window[parts.shift()];
+                } else if (canEval) {
+                  try {
+                    const name = parts[0];
+                    const expr =
+                      `return typeof ${name} === 'undefined' ` +
+                      `? undefined : ${name}`;
+                    root = new Function(expr)();
+                    parts.shift();
+                  } catch (error) {
+                    if (error instanceof EvalError) {
+                      canEval = false;
+                    }
+
+                    root = window;
+                  }
+                }
+              }
+
+              for (const method of parts) {
+                if (
+                  isObjectLike(root) &&
+                  Object.prototype.hasOwnProperty.call(root, method)
+                ) {
+                  root = root[method];
+                } else {
+                  root = '__UNDEFINED__';
+                  break;
+                }
+              }
+            } catch (error) {
+              root = '__UNDEFINED__';
+            }
+
+            if (root === '__UNDEFINED__' || !isObjectLike(root)) {
+              return;
+            }
+
+            if (!keysCache) {
+              keysCache = new WeakMap();
+            }
+
+            const patterns = js[rawChain];
+            const existenceOnly =
+              Array.isArray(patterns) &&
+              patterns.length > 0 &&
+              patterns.every((pattern) => pattern && pattern.value === '');
+            const seen = existenceOnly ? null : new Set();
+
+            for (const key of getOwnKeys(root, keysCache)) {
+              if (!key.startsWith(wildcard.prefix)) {
+                continue;
+              }
+
+              let value;
+
+              try {
+                value = root[key];
+              } catch (error) {
+                continue;
+              }
+
+              const scalar = toScalar(value);
+
+              if (existenceOnly) {
+                technologies.push({ name, chain: rawChain, value: scalar });
+                break;
+              }
+
+              if (!seen.has(scalar)) {
+                seen.add(scalar);
+                technologies.push({ name, chain: rawChain, value: scalar });
+              }
+            }
+
+            return;
+          }
 
           const parts = chain.split('.');
 
@@ -105,11 +291,8 @@ function getJs(page, technologies = Wappalyzer.technologies) {
           if (value !== '__UNDEFINED__') {
             technologies.push({
               name,
-              chain,
-              value:
-                typeof value === 'string' || typeof value === 'number'
-                  ? value
-                  : !!value
+              chain: rawChain,
+              value: toScalar(value)
             });
           }
         });
@@ -120,19 +303,66 @@ function getJs(page, technologies = Wappalyzer.technologies) {
 }
 
 function analyzeJs(js, technologies = Wappalyzer.technologies) {
-  return js
-    .map(({ name, chain, value }) => {
-      return analyzeManyToMany(
-        technologies.find(({ name: _name }) => name === _name),
-        'js',
-        { [chain]: [value] }
-      );
-    })
-    .flat();
+  const results = [];
+  const wildcardBest = new Map();
+
+  js.forEach(({ name, chain, value }) => {
+    const detections = analyzeManyToMany(
+      technologies.find(({ name: _name }) => name === _name),
+      'js',
+      { [chain]: [value] }
+    );
+
+    if (getChainWildcard(chain)) {
+      recordBestWildcard(wildcardBest, `${name}\0${chain}`, detections);
+    } else {
+      for (const detection of detections) {
+        results.push(detection);
+      }
+    }
+  });
+
+  wildcardBest.forEach((detection) => results.push(detection));
+
+  return results;
 }
 
 function getDom(page, technologies = Wappalyzer.technologies) {
   return page.evaluate((technologies) => {
+    const getWildcard = (property) => {
+      const idx = property.indexOf('*');
+
+      if (idx === -1) {
+        return null;
+      }
+
+      if (idx !== property.length - 1) {
+        return false;
+      }
+
+      const prefix = property.slice(0, -1);
+
+      return prefix.length ? prefix : false;
+    };
+
+    const getOwnKeys = (obj, cache) => {
+      let keys = cache.get(obj);
+
+      if (!keys) {
+        try {
+          keys = Object.keys(obj);
+        } catch (error) {
+          keys = [];
+        }
+
+        cache.set(obj, keys);
+      }
+
+      return keys;
+    };
+
+    let keysCache = null;
+
     return technologies
       .filter(({ dom }) => dom && dom.constructor === Object)
       .reduce((technologies, { name, dom }) => {
@@ -155,12 +385,34 @@ function getDom(page, technologies = Wappalyzer.technologies) {
           }
 
           dom[selector].forEach(({ exists, text, properties, attributes }) => {
-            nodes.forEach((node) => {
+            const propKeys = properties ? Object.keys(properties) : null;
+            const matchedWildcard = new Set();
+            const seenWildcard = new Map();
+            const wildcardOnly =
+              !exists &&
+              !text &&
+              !attributes &&
+              propKeys &&
+              propKeys.length > 0 &&
+              propKeys.every((property) => {
+                const pattern = properties[property];
+
+                return (
+                  Boolean(getWildcard(property)) &&
+                  Boolean(pattern && pattern.value === '')
+                );
+              });
+
+            for (const node of nodes) {
+              if (wildcardOnly && matchedWildcard.size === propKeys.length) {
+                break;
+              }
+
               if (
                 technologies.filter(({ name: _name }) => _name === name)
                   .length >= 50
               ) {
-                return;
+                break;
               }
 
               if (
@@ -198,7 +450,78 @@ function getDom(page, technologies = Wappalyzer.technologies) {
               }
 
               if (properties) {
-                Object.keys(properties).forEach((property) => {
+                propKeys.forEach((property) => {
+                  const wildcard = getWildcard(property);
+
+                  if (wildcard === false) {
+                    return;
+                  }
+
+                  if (wildcard) {
+                    if (matchedWildcard.has(property)) {
+                      return;
+                    }
+
+                    if (!keysCache) {
+                      keysCache = new WeakMap();
+                    }
+
+                    const pattern = properties[property];
+                    const existenceOnly = Boolean(
+                      pattern && pattern.value === ''
+                    );
+
+                    for (const key of getOwnKeys(node, keysCache)) {
+                      if (!key.startsWith(wildcard)) {
+                        continue;
+                      }
+
+                      let value;
+
+                      try {
+                        value = node[key];
+                      } catch (error) {
+                        continue;
+                      }
+
+                      if (typeof value === 'undefined') {
+                        continue;
+                      }
+
+                      const scalar = toScalar(value);
+
+                      if (existenceOnly) {
+                        matchedWildcard.add(property);
+                        technologies.push({
+                          name,
+                          selector,
+                          property,
+                          value: scalar
+                        });
+                        break;
+                      }
+
+                      let seen = seenWildcard.get(property);
+
+                      if (!seen) {
+                        seen = new Set();
+                        seenWildcard.set(property, seen);
+                      }
+
+                      if (!seen.has(scalar)) {
+                        seen.add(scalar);
+                        technologies.push({
+                          name,
+                          selector,
+                          property,
+                          value: scalar
+                        });
+                      }
+                    }
+
+                    return;
+                  }
+
                   if (
                     Object.prototype.hasOwnProperty.call(node, property) &&
                     technologies.findIndex(
@@ -256,7 +579,7 @@ function getDom(page, technologies = Wappalyzer.technologies) {
                   }
                 });
               }
-            });
+            }
           });
         });
 
@@ -266,35 +589,50 @@ function getDom(page, technologies = Wappalyzer.technologies) {
 }
 
 function analyzeDom(dom, technologies = Wappalyzer.technologies) {
-  return dom
-    .map(({ name, selector, exists, text, property, attribute, value }) => {
-      const technology = technologies.find(({ name: _name }) => name === _name);
+  const results = [];
+  const wildcardBest = new Map();
 
-      if (typeof exists !== 'undefined') {
-        return analyzeManyToMany(technology, 'dom.exists', {
-          [selector]: ['']
-        });
+  dom.forEach((item) => {
+    const { name, selector, exists, text, property, attribute, value } = item;
+    const technology = technologies.find(({ name: _name }) => name === _name);
+    let detections = [];
+
+    if (typeof exists !== 'undefined') {
+      detections = analyzeManyToMany(technology, 'dom.exists', {
+        [selector]: ['']
+      });
+    } else if (typeof text !== 'undefined') {
+      detections = analyzeManyToMany(technology, 'dom.text', {
+        [selector]: [text]
+      });
+    } else if (typeof property !== 'undefined') {
+      detections = analyzeManyToMany(technology, `dom.properties.${property}`, {
+        [selector]: [value]
+      });
+
+      if (getPropertyWildcard(property)) {
+        const key = `${name}\0${selector}\0${property}`;
+        recordBestWildcard(wildcardBest, key, detections);
+        return;
       }
-
-      if (typeof text !== 'undefined') {
-        return analyzeManyToMany(technology, 'dom.text', {
-          [selector]: [text]
-        });
-      }
-
-      if (typeof property !== 'undefined') {
-        return analyzeManyToMany(technology, `dom.properties.${property}`, {
+    } else if (typeof attribute !== 'undefined') {
+      detections = analyzeManyToMany(
+        technology,
+        `dom.attributes.${attribute}`,
+        {
           [selector]: [value]
-        });
-      }
+        }
+      );
+    }
 
-      if (typeof attribute !== 'undefined') {
-        return analyzeManyToMany(technology, `dom.attributes.${attribute}`, {
-          [selector]: [value]
-        });
-      }
-    })
-    .flat();
+    for (const detection of detections) {
+      results.push(detection);
+    }
+  });
+
+  wildcardBest.forEach((detection) => results.push(detection));
+
+  return results;
 }
 
 function get(url, options = {}) {

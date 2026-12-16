@@ -673,6 +673,21 @@
     ],
     "website": "https://element.io"
   },
+  "Element Plus": {
+    "cats": [
+      66
+    ],
+    "css": "--el-color-primary",
+    "description": "Element Plus is a Vue 3 component library for designers and developers.",
+    "icon": "ElementUI.svg",
+    "implies": "Vue.js",
+    "oss": true,
+    "scriptSrc": [
+      "/element-plus(?:@|/)([\\d.]+)/\\;version:\\1",
+      "/element-plus(?:/index(?:\\.full)?(?:\\.min)?|\\.[a-f0-9]+)?\\.js"
+    ],
+    "website": "https://element-plus.org"
+  },
   "Element UI": {
     "cats": [
       66

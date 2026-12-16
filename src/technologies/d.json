@@ -419,11 +419,14 @@
       78,
       10
     ],
+    "cookies": {
+      "_dd_s": "(?:^|&)(?:rum|logs)=[012](?:&|$)"
+    },
     "description": "Datadog is a SaaS-based monitoring and analytics platform for large-scale applications and infrastructure.",
     "icon": "Datadog.svg",
     "js": {
-      "DD_LOGS": "\\;confidence:1",
-      "DD_RUM": "\\;confidence:99"
+      "DD_LOGS": "",
+      "DD_RUM": ""
     },
     "pricing": [
       "low",
@@ -432,7 +435,11 @@
       "freemium"
     ],
     "saas": true,
-    "scriptSrc": "www\\.datadoghq-browser-agent\\.com",
+    "scriptSrc": [
+      "datadoghq-browser-agent\\.com/(?:[a-z0-9]+/)?v(\\d+)/datadog-(?:rum|logs)\\;version:\\1",
+      "datadoghq-browser-agent\\.com/datadog-(?:rum|logs)-v(\\d+)\\;version:\\1",
+      "datadoghq-browser-agent\\.com/"
+    ],
     "website": "https://www.datadoghq.com"
   },
   "Datatrics": {

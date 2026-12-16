@@ -386,7 +386,7 @@
       "server": "Fastly",
       "x-fastly-origin": "",
       "x-fastly-request-id": "",
-      "x-served-by": "^cache-[a-z0-9-]+\\d+-[A-Z]{3}(?:,|$)",
+      "x-served-by": "^cache-[a-z]{3}(?:-[a-z]{4})?\\d{4,}-[A-Z]{3}(?:,|$)",
       "x-via-fastly": ""
     },
     "icon": "Fastly.svg",

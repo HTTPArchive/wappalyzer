@@ -180,6 +180,22 @@
     "requires": "React",
     "website": "https://www.radix-ui.com"
   },
+  "Railway": {
+    "cats": [
+      62
+    ],
+    "description": "Railway is a cloud infrastructure platform for deploying and scaling web applications and databases.",
+    "headers": {
+      "x-railway-edge": ""
+    },
+    "icon": "Railway.svg",
+    "pricing": [
+      "freemium",
+      "payg"
+    ],
+    "saas": true,
+    "website": "https://railway.com"
+  },
   "Rain": {
     "cats": [
       6

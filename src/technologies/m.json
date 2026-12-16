@@ -1794,7 +1794,11 @@
       78
     ],
     "description": "Microsoft Application Insights is a feature of Azure Monitor that provides extensible application performance management (APM) and monitoring for live web apps.",
+    "headers": {
+      "request-context": "appId=cid-v1:"
+    },
     "icon": "Microsoft.svg",
+    "implies": "Azure Monitor",
     "js": {
       "appInsights.SeverityLevel": "",
       "appInsights.addTelemetryInitializer": "",
@@ -1804,6 +1808,10 @@
       "payg"
     ],
     "saas": true,
+    "scriptSrc": [
+      "js\\.monitor\\.azure\\.com/scripts/[a-z]/ai\\.(\\d+(?:\\.\\d+)*)(?:\\.[^/]+)?\\.js\\;version:\\1",
+      "az416426\\.vo\\.msecnd\\.net/scripts/[a-z]/ai\\.(\\d+(?:\\.\\d+)*)(?:\\.[^/]+)?\\.js\\;version:\\1"
+    ],
     "website": "https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview"
   },
   "Microsoft Authentication": {

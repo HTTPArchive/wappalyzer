@@ -436,7 +436,7 @@
     ],
     "description": "Qwik is designed for the fastest possible page load time, by delivering pure HTML with near 0 JavaScript.",
     "dom": {
-      "*": {
+      "[q\\:version]": {
         "attributes": {
           "q:version": "^([\\d\\.]+(?:-\\d+)?)\\;version:\\1"
         }
@@ -444,6 +444,7 @@
     },
     "icon": "Qwik.svg",
     "oss": true,
+    "scriptSrc": "/build/q-[A-Za-z0-9_-]{8}\\.js",
     "website": "https://qwik.builder.io"
   },
   "qiankun": {

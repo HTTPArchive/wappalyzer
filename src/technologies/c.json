@@ -528,6 +528,9 @@
       51
     ],
     "description": "Canva is an online graphic design platform that allows users to create various visual content using pre-designed templates and a library of elements.",
+    "headers": {
+      "content-security-policy": "(?:csp\\.canva\\.com/_cspreport\\?app=websites|canva-iris\\.com)"
+    },
     "icon": "Canva.svg",
     "js": {
       "canva_debounceResize": "",
@@ -539,6 +542,7 @@
       "recurring"
     ],
     "saas": true,
+    "url": "^https?://[^/]+\\.my\\.canva\\.site(?:/|$)",
     "website": "https://www.canva.com"
   },
   "Canvas LMS": {

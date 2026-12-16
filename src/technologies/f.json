@@ -383,18 +383,17 @@
     "headers": {
       "Fastly-Debug-Digest": "",
       "Vary": "Fastly-SSL",
-      "X-Fastly-Request-ID": "",
       "server": "Fastly",
       "x-fastly-origin": "",
       "x-fastly-request-id": "",
-      "x-via-fastly:": ""
+      "x-served-by": "^cache-[a-z]{3}(?:-[a-z]{4})?\\d{4,}-[A-Z]{3}(?:,|$)",
+      "x-via-fastly": ""
     },
     "icon": "Fastly.svg",
     "pricing": [
       "payg"
     ],
-    "website": "https://www.fastly.com",
-    "xhr": "\\.fastly\\.net"
+    "website": "https://www.fastly.com"
   },
   "Fastspring": {
     "cats": [

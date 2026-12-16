@@ -3064,6 +3064,7 @@
       92
     ],
     "description": "Turbo is a JavaScript framework for building fast web applications.",
+    "dom": "turbo-frame, [data-turbo-track], meta[name='turbo-visit-control'], meta[name='turbo-cache-control']",
     "icon": "Turbo.svg",
     "js": {
       "Turbo": ""

@@ -1798,12 +1798,12 @@
   },
   "Sentry": {
     "cats": [
-      13
+      13,
+      78
     ],
     "description": "Sentry is an open-source platform for workflow productivity, aggregating errors from across the stack in real time.",
     "html": [
-      "<script[^>]*>\\s*Raven\\.config\\('[^']*', \\{\\s+release: '([0-9\\.]+)'\\;version:\\1",
-      "<script[^>]*src=\"[^\"]*browser\\.sentry\\-cdn\\.com/([0-9.]+)/bundle(?:\\.tracing)?(?:\\.min)?\\.js\\;version:\\1"
+      "<script[^>]*>\\s*Raven\\.config\\('[^']*', \\{\\s+release: '([0-9\\.]+)'\\;version:\\1"
     ],
     "icon": "Sentry.svg",
     "js": {
@@ -1813,8 +1813,12 @@
       "__SENTRY__": "",
       "ravenOptions.whitelistUrls": ""
     },
+    "meta": {
+      "sentry-trace": ""
+    },
     "scriptSrc": [
-      "browser\\.sentry\\-cdn\\.com/([0-9.]+)/bundle(?:\\.tracing)?(?:\\.min)?\\.js\\;version:\\1"
+      "browser\\.sentry-cdn\\.com/([0-9.]+)/[a-z0-9.-]+\\.js\\;version:\\1",
+      "js\\.sentry-cdn\\.com/[a-f0-9]+(?:\\.min)?\\.js"
     ],
     "website": "https://sentry.io/"
   },

@@ -1115,17 +1115,20 @@
       66
     ],
     "description": "Flutter is an open source framework by Google for building beautiful, natively compiled, multi-platform applications from a single codebase.",
+    "dom": "flutter-view, flt-glass-pane, meta#flutterweb-theme",
     "icon": "Flutter.svg",
     "implies": "Dart",
     "js": {
+      "_flutter.buildConfig": "",
       "_flutter.loader": "",
       "_flutter_web_set_location_strategy": "",
       "flutterCanvasKit": ""
     },
-    "meta": {
-      "id": "^flutterweb-theme$"
-    },
     "oss": true,
+    "scriptSrc": [
+      "(?:^|/)flutter_bootstrap\\.js(?:\\?|$)",
+      "(?:^|/)flutter\\.js(?:\\?|$)"
+    ],
     "website": "https://flutter.dev"
   },
   "FluxBB": {

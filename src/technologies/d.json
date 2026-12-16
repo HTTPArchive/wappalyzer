@@ -517,6 +517,24 @@
     "icon": "Debian.png",
     "website": "https://debian.org"
   },
+  "DebugBear RUM": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "DebugBear RUM is a real user monitoring service that tracks Core Web Vitals and front-end performance from real page visits.",
+    "icon": "DebugBear.png",
+    "pricing": [
+      "mid",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.debugbear\\.com/rum-([\\d.]+)\\.js\\;version:\\1",
+      "cdn\\.debugbear\\.com/"
+    ],
+    "website": "https://www.debugbear.com/real-user-monitoring"
+  },
   "Decibel": {
     "cats": [
       10,

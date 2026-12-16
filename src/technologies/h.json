@@ -1721,7 +1721,8 @@
   },
   "Hydrogen": {
     "cats": [
-      12
+      12,
+      108
     ],
     "description": "Hydrogen is a front-end web development framework used for building Shopify custom storefronts.",
     "headers": {

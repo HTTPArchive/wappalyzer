@@ -2226,6 +2226,7 @@
       "payg"
     ],
     "saas": true,
+    "url": "^https?://[^/]+\\.workers\\.dev(?:[:/?#]|$)",
     "website": "https://workers.cloudflare.com",
     "xhr": "\\.workers\\.dev"
   },

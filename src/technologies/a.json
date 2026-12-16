@@ -1442,12 +1442,19 @@
       "aam_uuid": ""
     },
     "description": "Adobe Audience Manager is a versatile audience data management platform.",
+    "dom": "iframe[src*='.demdex.net/dest']",
     "icon": "Adobe.svg",
+    "js": {
+      "DIL.create": "",
+      "DIL.dexGetQSVars": "",
+      "DIL.version": "^([\\d.]+)$\\;version:\\1"
+    },
     "pricing": [
       "high",
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "Adobe-Marketing-Cloud/dil@([\\d.]+)/[^/]+/dil(?:\\.min)?\\.js\\;version:\\1",
     "website": "https://business.adobe.com/products/audience-manager/adobe-audience-manager.html"
   },
   "Adobe Client Data Layer": {

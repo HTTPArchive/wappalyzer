@@ -1282,7 +1282,7 @@
     ],
     "css": "\\.vue-notification-group",
     "description": "Vue.js is an open-source model–view–viewmodel JavaScript framework for building user interfaces and single-page applications.",
-    "dom": ".vue-app",
+    "dom": ".vue-app, [data-v-app]",
     "html": "<[^>]+\\sdata-v(?:ue)?-",
     "icon": "vue.svg",
     "js": {
@@ -1294,8 +1294,9 @@
       "vueDLL": ""
     },
     "scriptSrc": [
-      "vue[.-]([\\d.]*\\d)[^/]*\\.js\\;version:\\1",
-      "(?:/([\\d.]+))?/vue(?:\\.min)?\\.js\\;version:\\1"
+      "vue[.-](\\d+\\.\\d+(?:\\.\\d+)?)[^/]*\\.js\\;version:\\1",
+      "(?:/(\\d+\\.\\d+(?:\\.\\d+)?))?/vue(?:\\.(?:global|runtime|esm-browser)(?:\\.prod)?)?(?:\\.min)?\\.js\\;version:\\1",
+      "/vue@(\\d+\\.\\d+(?:\\.\\d+)?)(?:/|\\?|$)\\;version:\\1"
     ],
     "website": "https://vuejs.org"
   },

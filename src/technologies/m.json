@@ -2444,10 +2444,7 @@
     "implies": [
       "Webpack"
     ],
-    "scripts": [
-      "data-webpack\\;confidence:50",
-      "Container initialization failed as it has already been initialized with a different share scope"
-    ],
+    "scriptSrc": "/remoteEntry\\.js(?:\\?|$)",
     "website": "https://webpack.js.org/concepts/module-federation/"
   },
   "Moguta.CMS": {

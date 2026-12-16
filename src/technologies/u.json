@@ -485,6 +485,22 @@
     "scriptSrc": "unpkg\\.com/",
     "website": "https://unpkg.com"
   },
+  "Unpoly": {
+    "cats": [
+      59
+    ],
+    "description": "Unpoly is an unobtrusive JavaScript framework for server-rendered web applications that updates page fragments without full reloads.",
+    "icon": "Unpoly.png",
+    "js": {
+      "up.version": "^([\\d.]+)$\\;version:\\1"
+    },
+    "oss": true,
+    "scriptSrc": [
+      "/unpoly@([\\d.]+)/\\;version:\\1",
+      "/unpoly(?:-bootstrap\\d+)?(?:\\.min)?\\.js(?:\\?|$)"
+    ],
+    "website": "https://unpoly.com"
+  },
   "Unruly": {
     "cats": [
       36

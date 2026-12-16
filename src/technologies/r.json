@@ -1412,7 +1412,6 @@
     ],
     "description": "Replit is a platform for creating and sharing software.",
     "headers": {
-      "expect-ct": "\\.repl\\.it/",
       "replit-cluster": ""
     },
     "icon": "Replit.svg",
@@ -1421,6 +1420,11 @@
       "low",
       "recurring"
     ],
+    "scriptSrc": [
+      "replit\\.com/public/js/replit-(?:dev-banner|badge(?:-v\\d+)?)\\.js",
+      "^https?://i\\.replit\\.com/script\\.js"
+    ],
+    "url": "^https?://[^/]+\\.replit\\.app(?:/|$)",
     "website": "https://replit.com"
   },
   "Reputon": {

@@ -1217,7 +1217,7 @@
     "description": "Webpack is an open-source JavaScript module bundler.",
     "icon": "Webpack.svg",
     "js": {
-      "webpackChunk": "",
+      "webpackChunk*": "",
       "webpackJsonp": ""
     },
     "website": "https://webpack.js.org/"

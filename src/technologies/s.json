@@ -2601,8 +2601,12 @@
       "recurring"
     ],
     "saas": true,
-    "scripts": "shopifyTag",
-    "url": "^https?//.+\\.myshopify\\.com",
+    "scriptSrc": [
+      "/cdn/shop/t/\\d+/",
+      "/cdn/wpm/",
+      "cdn\\.shopify\\.com/shopifycloud/(?:boomerang|consent-tracking-api|perf-kit|shop-js|shopify|storefront|web-pixels-manager)/"
+    ],
+    "url": "^https?://.+\\.myshopify\\.com",
     "website": "https://shopify.com",
     "xhr": "\\.myshopify\\.com"
   },

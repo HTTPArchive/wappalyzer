@@ -932,6 +932,17 @@
     "saas": true,
     "website": "https://www.open-xchange.com/"
   },
+  "OpenAI Measurement Pixel": {
+    "cats": [
+      10,
+      36
+    ],
+    "description": "OpenAI Measurement Pixel is an advertising conversion and audience measurement tag provided by OpenAI.",
+    "icon": "OpenAI.svg",
+    "saas": true,
+    "scriptSrc": "(?:bzrcdn|ads)\\.openai\\.com/(?:sdk|static)/oaiq(?:\\.min)?\\.js",
+    "website": "https://openai.com"
+  },
   "OpenBSD httpd": {
     "cats": [
       22

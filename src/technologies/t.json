@@ -623,6 +623,18 @@
     "scriptSrc": "cdn\\.tamara\\.co",
     "website": "https://tamara.co/"
   },
+  "TanStack Router": {
+    "cats": [
+      12
+    ],
+    "description": "TanStack Router is a type-safe client-side and full-stack router for React and Solid applications.",
+    "icon": "TanStack.svg",
+    "js": {
+      "__TSR_ROUTER__": ""
+    },
+    "oss": true,
+    "website": "https://tanstack.com/router"
+  },
   "TanStack Start": {
     "cats": [
       12,

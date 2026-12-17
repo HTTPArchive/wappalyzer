@@ -1346,7 +1346,10 @@
       "k_track": "",
       "kampyle": ""
     },
-    "scriptSrc": "cf\\.kampyle\\.com/k_button\\.js",
+    "scriptSrc": [
+      "cf\\.kampyle\\.com/k_button\\.js",
+      "resources\\.digital-cloud[^.]*\\.medallia\\.(?:com|eu)/"
+    ],
     "website": "https://www.medallia.com"
   },
   "Media.net": {

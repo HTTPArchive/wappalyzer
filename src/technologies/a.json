@@ -3175,10 +3175,10 @@
     "cats": [
       66
     ],
-    "description": "Angular Material is a UI component library for Angular JS developers. Angular Material components assist in constructing attractive, consistent, and functional web pages and web applications.",
+    "description": "Angular Material is a UI component library for Angular and AngularJS applications implementing Material Design.",
+    "dom": "[class*='mat-mdc-']",
     "excludes": "Material Design Lite",
     "icon": "AngularJS.svg",
-    "implies": "AngularJS",
     "js": {
       "ngMaterial": ""
     },

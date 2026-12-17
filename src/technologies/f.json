@@ -744,6 +744,10 @@
       "/firebasejs/([\\d.]+)/firebase\\;version:\\1",
       "gstatic\\.com/firebasejs/([\\d.]+)/\\;version:\\1"
     ],
+    "scripts": [
+      "\\.gstatic\\.com/firebasejs/([\\d\\.]+)/\\;version:\\1",
+      "firebase(?:Config|io\\.com)"
+    ],
     "website": "https://firebase.google.com"
   },
   "Fireblade": {

@@ -1736,6 +1736,22 @@
     "website": "https://www.bolt.com/",
     "xhr": "connect\\.bolt\\.com"
   },
+  "Bolt.new": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Bolt.new is an AI-powered full-stack web development platform by StackBlitz for building and deploying websites in the browser.",
+    "icon": "Bolt.new.png",
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "(?:^|//)bolt\\.new/badge\\.js",
+    "url": "^https?://[^/]+\\.bolt\\.host(?:[:/?#]|$)",
+    "website": "https://bolt.new"
+  },
   "Bonfire": {
     "cats": [
       18

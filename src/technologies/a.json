@@ -1578,6 +1578,7 @@
     "js": {
       "_satellite.buildInfo": ""
     },
+    "scriptSrc": "assets\\.adobedtm\\.com/.+/launch-",
     "website": "https://docs.adobelaunch.com/getting-started"
   },
   "Adobe Flash": {

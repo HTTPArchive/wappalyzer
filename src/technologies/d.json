@@ -1988,6 +1988,25 @@
     "scriptSrc": "\\.beracode\\.com/",
     "website": "https://duopana.com"
   },
+  "Durable": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Durable is an AI website builder and business platform for small businesses.",
+    "dom": "img[src*='cdn.durable.co/'], link[href*='cdn.durable.co/']",
+    "headers": {
+      "content-security-policy": "cdn\\.durable\\.co"
+    },
+    "icon": "Durable.png",
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "cdn\\.durable\\.co/",
+    "website": "https://durable.co"
+  },
   "Dynamic Yield": {
     "cats": [
       74,

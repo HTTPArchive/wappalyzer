@@ -2848,7 +2848,7 @@
     "dom": "[data-projection-id]",
     "icon": "Motion.svg",
     "oss": true,
-    "scriptSrc": "[/._@-](?:framer-motion|motion-dom)(?:[@.-]([\\d.]+))?\\;version:\\1",
+    "scriptSrc": "[/._@-](?:framer-motion|motion-dom)(?:[@.-](\\d+\\.\\d+(?:\\.\\d+)?))?\\;version:\\1",
     "website": "https://motion.dev"
   },
   "MotoCMS": {

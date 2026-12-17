@@ -2297,6 +2297,17 @@
     ],
     "website": "https://rollbar.com/"
   },
+  "Rolldown": {
+    "cats": [
+      19
+    ],
+    "description": "Rolldown is a Rust-based JavaScript and TypeScript module bundler designed for Rollup compatibility and Vite.",
+    "dom": "link[rel='modulepreload'][href*='rolldown-runtime-']",
+    "icon": "Rolldown.svg",
+    "oss": true,
+    "scriptSrc": "/rolldown-runtime-[A-Za-z0-9_-]+\\.js",
+    "website": "https://rolldown.rs"
+  },
   "Rosti": {
     "cats": [
       88

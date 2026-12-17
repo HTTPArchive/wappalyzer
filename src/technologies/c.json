@@ -589,7 +589,7 @@
       "Capacitor.isNativePlatform": ""
     },
     "oss": true,
-    "scriptSrc": "/@capacitor/[a-z0-9-]+(?:@([\\d.]+))?/\\;version:\\1",
+    "scriptSrc": "/@capacitor/[a-z0-9-]+(?:@(\\d+\\.\\d+(?:\\.\\d+)?))?/\\;version:\\1",
     "website": "https://capacitorjs.com"
   },
   "Captch Me": {

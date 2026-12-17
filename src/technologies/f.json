@@ -749,6 +749,22 @@
     ],
     "website": "https://firebase.google.com"
   },
+  "Firebase Performance Monitoring": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "Firebase Performance Monitoring is a service that collects real user performance data for web and mobile applications.",
+    "icon": "Firebase.svg",
+    "implies": "Firebase",
+    "pricing": [
+      "freemium",
+      "payg"
+    ],
+    "saas": true,
+    "scriptSrc": "gstatic\\.com/firebasejs/([\\d.]+)/firebase-performance(?:-compat)?\\.js\\;version:\\1",
+    "website": "https://firebase.google.com/products/performance"
+  },
   "Fireblade": {
     "cats": [
       31

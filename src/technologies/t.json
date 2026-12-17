@@ -2029,7 +2029,7 @@
       8
     ],
     "description": "TiddlyWiki is an open-source notebook for capturing, organising and sharing complex information.",
-    "html": "<[^>]*type=[^>]text\\/vnd\\.tiddlywiki",
+    "html": "<[^>]*type=[^>]text/vnd\\.tiddlywiki",
     "icon": "TiddlyWiki.png",
     "js": {
       "tiddler": ""

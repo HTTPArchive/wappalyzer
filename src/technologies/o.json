@@ -1083,6 +1083,25 @@
     "scriptSrc": "openpay\\.com.\\au",
     "website": "https://www.openpay.com.au/"
   },
+  "OpenReplay": {
+    "cats": [
+      10,
+      78
+    ],
+    "description": "OpenReplay is an open-source session replay and front-end observability platform.",
+    "icon": "OpenReplay.svg",
+    "oss": true,
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "static\\.openreplay\\.com/([\\d.]+)/\\;version:\\1",
+      "static\\.openreplay\\.com/"
+    ],
+    "website": "https://openreplay.com"
+  },
   "OpenResty": {
     "cats": [
       22

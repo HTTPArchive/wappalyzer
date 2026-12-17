@@ -1045,6 +1045,7 @@
       12
     ],
     "cpe": "cpe:2.3:a:emberjs:ember.js:*:*:*:*:*:*:*:*",
+    "dom": "meta[name$='/config/environment'][content^='%7B'], body.ember-application",
     "icon": "Ember.js.png",
     "js": {
       "Ember": "",

@@ -134,10 +134,10 @@
     "description": "RUMvision is a front-end performance monitoring service",
     "icon": "Rumvision.png",
     "js": {
-      "rumv.storage": "",
-      "rumv_config": ""
+      "rumv_config": "",
+      "rumv_running": ""
     },
-    "scriptSrc": "d5yoctgpv4cpx\\.cloudfront\\.net/RUM-[A-Z0-9]+/",
+    "scriptSrc": "d5yoctgpv4cpx\\.cloudfront\\.net/(?:RUM-){0,2}[A-Z0-9]{10,}/",
     "website": "https://www.rumvision.com/"
   },
   "RX Web Server": {

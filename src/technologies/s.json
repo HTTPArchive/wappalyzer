@@ -5249,6 +5249,9 @@
       92
     ],
     "description": "Speed Kit develops a performance add-on that uses caching algorithms to minimize loading times of ecommerce websites.",
+    "headers": {
+      "baqend-tags": ""
+    },
     "icon": "Speed Kit.svg",
     "js": {
       "speedKit": ""

@@ -2444,6 +2444,7 @@
     "implies": [
       "Webpack"
     ],
+    "scriptSrc": "/remoteEntry\\.js(?:\\?|$)",
     "scripts": [
       "data-webpack\\;confidence:50",
       "Container initialization failed as it has already been initialized with a different share scope"

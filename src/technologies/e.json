@@ -683,7 +683,7 @@
     "implies": "Vue.js",
     "oss": true,
     "scriptSrc": [
-      "/element-plus(?:@|/)([\\d.]+)/\\;version:\\1",
+      "/element-plus(?:@|/)(\\d+\\.\\d+(?:\\.\\d+)?)/\\;version:\\1",
       "/element-plus(?:/index(?:\\.full)?(?:\\.min)?|\\.[a-f0-9]+)?\\.js"
     ],
     "website": "https://element-plus.org"

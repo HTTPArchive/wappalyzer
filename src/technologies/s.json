@@ -4843,13 +4843,6 @@
       12
     ],
     "description": "SolidJS is a purely reactive library. It was designed from the ground up with a reactive core. It's influenced by reactive principles developed by previous libraries.",
-    "dom": {
-      "[data-hk]": {
-        "attributes": {
-          "data-hk": "^\\d+-"
-        }
-      }
-    },
     "icon": "SolidJS.svg",
     "js": {
       "Solid$$": "",

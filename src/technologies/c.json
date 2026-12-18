@@ -900,14 +900,14 @@
     "description": "Catchpoint RUM is a real user monitoring service that measures page load performance and user experience across websites.",
     "icon": "Catchpoint.png",
     "js": {
-      "RProfiler": ""
+      "RProfiler.restUrl": "3gl\\.net/(?:jp/\\d+/v(\\d+\\.\\d+(?:\\.\\d+)?))?\\;version:\\1"
     },
     "pricing": [
       "poa"
     ],
     "saas": true,
     "scriptSrc": [
-      "g\\.3gl\\.net/jp/\\d+/v([\\d.]+)/\\;version:\\1",
+      "g\\.3gl\\.net/jp/\\d+/v(\\d+\\.\\d+(?:\\.\\d+)?)/\\;version:\\1",
       "g\\.3gl\\.net/"
     ],
     "website": "https://www.catchpoint.com/real-user-monitoring"

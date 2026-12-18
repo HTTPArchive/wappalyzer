@@ -588,6 +588,19 @@
     ],
     "website": "https://reactjs.org"
   },
+  "React Aria": {
+    "cats": [
+      59,
+      66,
+      68
+    ],
+    "description": "React Aria is a library of accessible, unstyled UI primitives and hooks for React applications developed by Adobe.",
+    "dom": "[data-react-aria-pressable]",
+    "icon": "React.svg",
+    "implies": "React",
+    "oss": true,
+    "website": "https://react-spectrum.adobe.com/react-aria/"
+  },
   "React Bricks": {
     "cats": [
       1

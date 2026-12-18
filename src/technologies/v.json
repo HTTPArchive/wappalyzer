@@ -1044,19 +1044,7 @@
       19
     ],
     "description": "Vite is a rapid development tool for modern web projects.",
-    "dom": {
-      "script#vite-legacy-entry": {
-        "exists": ""
-      },
-      "script#vite-legacy-polyfill": {
-        "exists": ""
-      },
-      "script[type='module'][crossorigin][src*='/assets/']": {
-        "attributes": {
-          "src": "/assets/index-[A-Za-z0-9_-]{8}\\.js"
-        }
-      }
-    },
+    "dom": "script#vite-legacy-polyfill, script#vite-legacy-entry, link[rel='modulepreload'][href*='/__vite'], link[rel='modulepreload'][href*='/vite-plugin-']",
     "icon": "vite.svg",
     "js": {
       "__vite_is_modern_browser": ""
@@ -1064,8 +1052,7 @@
     "oss": true,
     "scriptSrc": [
       "/__vite",
-      "/vite-plugin-",
-      "/build/assets/app-[A-Za-z0-9_-]{8}\\.js"
+      "/vite-plugin-"
     ],
     "website": "https://vitejs.dev"
   },

@@ -489,7 +489,7 @@
     ],
     "css": [
       "--tw-(?:rotate|translate|space-x|text-opacity|border-opacity)",
-      "--tw-(?:border-style|font-weight|shadow-alpha|outline-style|leading|tracking)"
+      "@property\\s+--tw-"
     ],
     "description": "Tailwind is a utility-first CSS framework.",
     "dom": {

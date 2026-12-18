@@ -595,7 +595,7 @@
       68
     ],
     "description": "React Aria is a library of accessible, unstyled UI primitives and hooks for React applications developed by Adobe.",
-    "dom": "[data-rac]",
+    "dom": "[data-react-aria-pressable]",
     "icon": "React.svg",
     "implies": "React",
     "oss": true,

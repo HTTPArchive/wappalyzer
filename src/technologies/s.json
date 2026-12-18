@@ -7474,10 +7474,11 @@
     ],
     "css": [
       "--destructive-foreground",
-      "--sidebar-foreground"
+      "--sidebar-foreground:[^}]+--sidebar-primary-foreground:[^}]+--sidebar-accent-foreground:",
+      "--card-foreground:[^}]+--popover-foreground:[^}]+--muted-foreground:[^}]+--accent-foreground:"
     ],
     "description": "shadcn/ui is a component system built with Radix UI and Tailwind CSS.",
-    "dom": "[data-slot='card-header'], [data-slot='card-content'], [data-slot='dropdown-menu-trigger'], [data-slot='dialog-trigger'], [data-slot='sidebar-wrapper'], [data-slot='navigation-menu-list']",
+    "dom": "[data-slot='card-header'][class*='@container/card-header'], [data-slot='sidebar-wrapper'][style*='--sidebar-width'], [data-slot='dialog-trigger'][aria-controls^='radix-'], [data-slot='popover-trigger'][aria-controls^='radix-'], [data-slot='dropdown-menu-trigger'][aria-controls^='radix-']",
     "icon": "shadcn-ui.svg",
     "implies": [
       "Radix UI",

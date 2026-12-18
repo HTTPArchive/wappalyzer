@@ -892,6 +892,26 @@
     "scriptSrc": "/wp-content/themes/fotografie(?:-pro)?/",
     "website": "https://catchthemes.com/themes/fotografie"
   },
+  "Catchpoint RUM": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "Catchpoint RUM is a real user monitoring service that measures page load performance and user experience across websites.",
+    "icon": "Catchpoint.png",
+    "js": {
+      "RProfiler.restUrl": "3gl\\.net/(?:jp/\\d+/v(\\d+\\.\\d+(?:\\.\\d+)?))?\\;version:\\1"
+    },
+    "pricing": [
+      "poa"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "g\\.3gl\\.net/jp/\\d+/v(\\d+\\.\\d+(?:\\.\\d+)?)/\\;version:\\1",
+      "g\\.3gl\\.net/"
+    ],
+    "website": "https://www.catchpoint.com/real-user-monitoring"
+  },
   "Cecil": {
     "cats": [
       57

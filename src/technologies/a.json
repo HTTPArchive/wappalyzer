@@ -1588,14 +1588,14 @@
     "description": "Adobe Experience Platform Web SDK (Alloy) is a JavaScript library that sends web analytics, personalisation, and audience data to the Adobe Experience Platform Edge Network.",
     "icon": "Adobe Experience Platform.svg",
     "js": {
-      "alloy": ""
+      "__alloyNS": ""
     },
     "pricing": [
       "poa"
     ],
     "saas": true,
     "scriptSrc": [
-      "cdn1\\.adoberesources\\.net/alloy/([\\d.]+)/\\;version:\\1",
+      "cdn1\\.adoberesources\\.net/alloy/(\\d+\\.\\d+(?:\\.\\d+)?)/\\;version:\\1",
       "cdn1\\.adoberesources\\.net/alloy/"
     ],
     "website": "https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/home"

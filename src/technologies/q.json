@@ -444,7 +444,6 @@
     },
     "icon": "Qwik.svg",
     "oss": true,
-    "scriptSrc": "/build/q-[A-Za-z0-9_-]{8}\\.js",
     "website": "https://qwik.builder.io"
   },
   "qiankun": {

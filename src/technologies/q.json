@@ -362,7 +362,10 @@
       "drupalSettings.quicklink": "",
       "quicklink": ""
     },
-    "scriptSrc": "quicklink@([\\d.]+)/dist/quicklink.*\\.js\\;version:\\1",
+    "scriptSrc": [
+      "quicklink@([\\d.]+)/dist/quicklink.*\\.js\\;version:\\1",
+      "/quicklink(?:\\.umd)?(?:\\.min)?\\.js(?:\\?|$)"
+    ],
     "website": "https://getquick.link/"
   },
   "Quicq": {

@@ -361,7 +361,10 @@
       "high",
       "recurring"
     ],
-    "scriptSrc": "^https://ct\\.datadome\\.co/[a-z]\\.js$",
+    "scriptSrc": [
+      "^https://ct\\.datadome\\.co/[a-z]\\.js$",
+      "js\\.datadome\\.co/"
+    ],
     "website": "https://datadome.co"
   },
   "DataLife Engine": {
@@ -516,6 +519,24 @@
     },
     "icon": "Debian.png",
     "website": "https://debian.org"
+  },
+  "DebugBear RUM": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "DebugBear RUM is a real user monitoring service that tracks Core Web Vitals and front-end performance from real page visits.",
+    "icon": "DebugBear.png",
+    "pricing": [
+      "mid",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.debugbear\\.com/rum-([\\d.]+)\\.js\\;version:\\1",
+      "cdn\\.debugbear\\.com/"
+    ],
+    "website": "https://www.debugbear.com/real-user-monitoring"
   },
   "Decibel": {
     "cats": [
@@ -1987,6 +2008,25 @@
     "saas": true,
     "scriptSrc": "\\.beracode\\.com/",
     "website": "https://duopana.com"
+  },
+  "Durable": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Durable is an AI website builder and business platform for small businesses.",
+    "dom": "img[src*='cdn.durable.co/'], link[href*='cdn.durable.co/']",
+    "headers": {
+      "content-security-policy": "cdn\\.durable\\.co"
+    },
+    "icon": "Durable.png",
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "cdn\\.durable\\.co/",
+    "website": "https://durable.co"
   },
   "Dynamic Yield": {
     "cats": [

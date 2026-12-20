@@ -1217,7 +1217,7 @@
     "description": "Webpack is an open-source JavaScript module bundler.",
     "icon": "Webpack.svg",
     "js": {
-      "webpackChunk": "",
+      "webpackChunk*": "",
       "webpackJsonp": ""
     },
     "website": "https://webpack.js.org/"
@@ -2133,6 +2133,17 @@
     "requires": "WordPress",
     "scriptSrc": "/wp-content/themes/default/",
     "website": "https://wordpress.org/themes/default"
+  },
+  "WordPress Interactivity API": {
+    "cats": [
+      59
+    ],
+    "description": "WordPress Interactivity API is a declarative front-end framework built into WordPress for adding reactive behaviour to blocks.",
+    "dom": "[data-wp-interactive]",
+    "icon": "WordPress.svg",
+    "implies": "WordPress",
+    "oss": true,
+    "website": "https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/"
   },
   "WordPress Multisite": {
     "cats": [

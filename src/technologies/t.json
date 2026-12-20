@@ -487,7 +487,10 @@
     "cats": [
       66
     ],
-    "css": "--tw-(?:rotate|translate|space-x|text-opacity|border-opacity)",
+    "css": [
+      "--tw-(?:rotate|translate|space-x|text-opacity|border-opacity)",
+      "@property\\s+--tw-"
+    ],
     "description": "Tailwind is a utility-first CSS framework.",
     "dom": {
       "link[rel='stylesheet'][href*='tailwind']": {
@@ -500,7 +503,10 @@
     "js": {
       "tailwind": ""
     },
-    "scriptSrc": "\\.tailwindcss(?:tailwind-config-cdn)?\\.(?:com|js)",
+    "scriptSrc": [
+      "\\.tailwindcss(?:tailwind-config-cdn)?\\.(?:com|js)",
+      "@tailwindcss/browser"
+    ],
     "website": "https://tailwindcss.com/"
   },
   "TakeDrop": {
@@ -623,14 +629,28 @@
     "scriptSrc": "cdn\\.tamara\\.co",
     "website": "https://tamara.co/"
   },
+  "TanStack Router": {
+    "cats": [
+      12
+    ],
+    "description": "TanStack Router is a type-safe client-side and full-stack router for React and Solid applications.",
+    "icon": "TanStack.svg",
+    "js": {
+      "__TSR_ROUTER__": ""
+    },
+    "oss": true,
+    "website": "https://tanstack.com/router"
+  },
   "TanStack Start": {
     "cats": [
       12,
       18
     ],
     "description": "TanStack Start takes TanStack Router's typed route tree, URL state, loaders, and prefetching, then adds the server pieces: full-document SSR, streaming, server functions, server routes, and build output for the runtime you choose.",
+    "dom": "script[data-tsr-stream-part]",
     "icon": "TanStack.svg",
     "js": {
+      "$_TSR": "",
       "__TSS_START_OPTIONS__": ""
     },
     "oss": true,
@@ -2105,6 +2125,7 @@
     "js": {
       "TiktokAnalyticsObject": ""
     },
+    "scriptSrc": "analytics\\.tiktok\\.com/i18n/pixel/",
     "website": "https://ads.tiktok.com",
     "xhr": "analytics\\.tiktok\\.com"
   },
@@ -3064,6 +3085,7 @@
       92
     ],
     "description": "Turbo is a JavaScript framework for building fast web applications.",
+    "dom": "turbo-frame, [data-turbo-track], meta[name='turbo-visit-control'], meta[name='turbo-cache-control']",
     "icon": "Turbo.svg",
     "js": {
       "Turbo": ""

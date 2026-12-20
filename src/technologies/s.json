@@ -5411,6 +5411,7 @@
       59
     ],
     "description": "Splide.js is a lightweight, responsive, and customizable slider and carousel library for JavaScript.",
+    "dom": ".splide__track",
     "icon": "Splide.svg",
     "js": {
       "Splide.STATES": "",

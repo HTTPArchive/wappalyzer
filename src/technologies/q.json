@@ -439,7 +439,7 @@
     ],
     "description": "Qwik is designed for the fastest possible page load time, by delivering pure HTML with near 0 JavaScript.",
     "dom": {
-      "*": {
+      "[q\\:version]": {
         "attributes": {
           "q:version": "^([\\d\\.]+(?:-\\d+)?)\\;version:\\1"
         }

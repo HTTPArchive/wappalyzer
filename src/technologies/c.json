@@ -579,6 +579,19 @@
     },
     "website": "https://canvasjs.com"
   },
+  "Capacitor": {
+    "cats": [
+      26
+    ],
+    "description": "Capacitor is an open-source cross-platform native runtime for building web-based iOS, Android, and progressive web applications.",
+    "icon": "Capacitor.svg",
+    "js": {
+      "Capacitor.isNativePlatform": ""
+    },
+    "oss": true,
+    "scriptSrc": "/@capacitor/[a-z0-9-]+(?:@(\\d+\\.\\d+(?:\\.\\d+)?))?/\\;version:\\1",
+    "website": "https://capacitorjs.com"
+  },
   "Captch Me": {
     "cats": [
       16,

@@ -337,7 +337,7 @@
     ],
     "description": "AWS WAF Captcha helps block unwanted bot traffic by requiring users to successfully complete challenges before their web request are allowed to reach AWS WAF protected resources.",
     "headers": {
-      "x-amzn-waf-action": "^captcha$"
+      "x-amzn-waf-action": "^(?:captcha|challenge)$"
     },
     "icon": "AWS WAF Captcha.svg",
     "implies": "Amazon Web Services",
@@ -346,7 +346,10 @@
       "payg"
     ],
     "saas": true,
-    "scriptSrc": "captcha\\.awswaf\\.com/",
+    "scriptSrc": [
+      "captcha\\.awswaf\\.com/",
+      "(?:token|edge\\.sdk)\\.awswaf\\.com/"
+    ],
     "website": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha.html"
   },
   "AWStats": {

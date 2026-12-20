@@ -903,13 +903,7 @@
       25
     ],
     "description": "Recharts is a component-based charting library, which is exclusively built for React applications.",
-    "dom": {
-      "div > div > svg.recharts-surface": {
-        "attributes": {
-          "class": ""
-        }
-      }
-    },
+    "dom": ".recharts-wrapper, .recharts-responsive-container, svg.recharts-surface",
     "icon": "Recharts.svg",
     "implies": "React",
     "oss": true,

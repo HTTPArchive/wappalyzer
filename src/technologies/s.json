@@ -7257,6 +7257,20 @@
     "scriptSrc": "swiper(?:\\.min)?\\.js",
     "website": "https://swiperjs.com"
   },
+  "Swup": {
+    "cats": [
+      59
+    ],
+    "description": "Swup is a lightweight page transition library for server-rendered websites.",
+    "dom": "html.swup-enabled",
+    "icon": "Swup.png",
+    "oss": true,
+    "scriptSrc": [
+      "/swup@([\\d.]+)/\\;version:\\1",
+      "/swup(?:\\.umd)?(?:\\.min)?\\.js(?:\\?|$)"
+    ],
+    "website": "https://swup.js.org"
+  },
   "Swym Wishlist Plus": {
     "cats": [
       100

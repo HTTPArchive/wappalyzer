@@ -3756,6 +3756,26 @@
     "scriptSrc": "copypoison\\.com/cp\\.js",
     "website": "https://copypoison.com/"
   },
+  "Coralogix RUM": {
+    "cats": [
+      78
+    ],
+    "description": "Coralogix RUM is a real user monitoring service that captures front-end performance metrics, errors, and session traces.",
+    "icon": "Coralogix.svg",
+    "js": {
+      "CoralogixRum": ""
+    },
+    "pricing": [
+      "payg",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.rum-ingress-coralogix\\.com/coralogix/browser/([\\d.]+)/\\;version:\\1",
+      "cdn\\.rum-ingress-coralogix\\.com/"
+    ],
+    "website": "https://coralogix.com/platform/real-user-monitoring/"
+  },
   "CoreMedia Content Cloud": {
     "cats": [
       1,

@@ -667,6 +667,23 @@
     "oss": true,
     "website": "https://reactrouter.com"
   },
+  "React Router Framework Mode": {
+    "cats": [
+      12,
+      18
+    ],
+    "description": "React Router Framework Mode is a full-stack React framework supporting server-side rendering, static pre-rendering, and file-based routing.",
+    "icon": "React Router.svg",
+    "implies": [
+      "React",
+      "React Router"
+    ],
+    "js": {
+      "__reactRouterContext": ""
+    },
+    "oss": true,
+    "website": "https://reactrouter.com"
+  },
   "Reactive": {
     "cats": [
       1,

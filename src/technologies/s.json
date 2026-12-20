@@ -4164,9 +4164,14 @@
     "cats": [
       59
     ],
+    "dom": "link[href*='slick-theme.css'], link[href*='slick.css']",
     "html": "<link [^>]+(?:/([\\d.]+)/)?slick-theme\\.css\\;version:\\1",
     "icon": "Slick.svg",
     "implies": "jQuery",
+    "js": {
+      "$.fn.slick": "",
+      "jQuery.fn.slick": ""
+    },
     "scriptSrc": "(?:/([\\d.]+))?/slick(?:\\.min)?\\.js\\;version:\\1",
     "website": "https://kenwheeler.github.io/slick"
   },

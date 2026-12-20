@@ -4334,6 +4334,9 @@
           "class": "astro-[\\d\\w]{8,}"
         }
       },
+      "astro-island": {
+        "exists": ""
+      },
       "astro-root": {
         "attributes": {
           "uid": ""
@@ -4353,6 +4356,7 @@
       "generator": "^Astro\\sv([\\d\\.]+)$\\;version:\\1"
     },
     "oss": true,
+    "scriptSrc": "/_astro/[^/]+\\.js",
     "website": "https://astro.build"
   },
   "Astute Solutions": {

@@ -174,11 +174,27 @@
       "--radix-tooltip-content-transform-origin"
     ],
     "description": "Radix UI is a React-based user interface component library that offers accessible, responsive, and customisable components for building web applications.",
-    "dom": "a[data-radix-collection-item], button[data-radix-collection-item]",
+    "dom": "a[data-radix-collection-item], button[data-radix-collection-item], [data-radix-popper-content-wrapper], [data-radix-scroll-area-viewport], [data-radix-focus-guard]",
     "icon": "Radix UI.svg",
+    "implies": "React",
     "oss": true,
-    "requires": "React",
     "website": "https://www.radix-ui.com"
+  },
+  "Railway": {
+    "cats": [
+      62
+    ],
+    "description": "Railway is a cloud infrastructure platform for deploying and scaling web applications and databases.",
+    "headers": {
+      "x-railway-edge": ""
+    },
+    "icon": "Railway.svg",
+    "pricing": [
+      "freemium",
+      "payg"
+    ],
+    "saas": true,
+    "website": "https://railway.com"
   },
   "Rain": {
     "cats": [
@@ -588,6 +604,19 @@
     ],
     "website": "https://reactjs.org"
   },
+  "React Aria": {
+    "cats": [
+      59,
+      66,
+      68
+    ],
+    "description": "React Aria is a library of accessible, unstyled UI primitives and hooks for React applications developed by Adobe.",
+    "dom": "[data-react-aria-pressable]",
+    "icon": "React.svg",
+    "implies": "React",
+    "oss": true,
+    "website": "https://react-spectrum.adobe.com/react-aria/"
+  },
   "React Bricks": {
     "cats": [
       1
@@ -634,6 +663,23 @@
     "implies": "React",
     "js": {
       "__reactRouterVersion": "([\\d\\.]+)\\;version:\\1"
+    },
+    "oss": true,
+    "website": "https://reactrouter.com"
+  },
+  "React Router Framework Mode": {
+    "cats": [
+      12,
+      18
+    ],
+    "description": "React Router Framework Mode is a full-stack React framework supporting server-side rendering, static pre-rendering, and file-based routing.",
+    "icon": "React Router.svg",
+    "implies": [
+      "React",
+      "React Router"
+    ],
+    "js": {
+      "__reactRouterContext": ""
     },
     "oss": true,
     "website": "https://reactrouter.com"
@@ -857,13 +903,7 @@
       25
     ],
     "description": "Recharts is a component-based charting library, which is exclusively built for React applications.",
-    "dom": {
-      "div > div > svg.recharts-surface": {
-        "attributes": {
-          "class": ""
-        }
-      }
-    },
+    "dom": ".recharts-wrapper, .recharts-responsive-container, svg.recharts-surface",
     "icon": "Recharts.svg",
     "implies": "React",
     "oss": true,
@@ -1445,6 +1485,21 @@
     "saas": true,
     "scriptSrc": "\\.reputon\\.com/",
     "website": "https://reputon.com"
+  },
+  "Request Metrics": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "Request Metrics is a real user monitoring service that tracks Core Web Vitals, page load timings, and JavaScript performance.",
+    "icon": "Request Metrics.svg",
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "cdn\\.requestmetrics\\.com/agent/",
+    "website": "https://requestmetrics.com"
   },
   "RequireJS": {
     "cats": [
@@ -2296,6 +2351,17 @@
       "rollbar\\.js/([0-9.]+)\\;version:\\1"
     ],
     "website": "https://rollbar.com/"
+  },
+  "Rolldown": {
+    "cats": [
+      19
+    ],
+    "description": "Rolldown is a Rust-based JavaScript and TypeScript module bundler designed for Rollup compatibility and Vite.",
+    "dom": "link[rel='modulepreload'][href*='rolldown-runtime-']",
+    "icon": "Rolldown.svg",
+    "oss": true,
+    "scriptSrc": "/rolldown-runtime-[A-Za-z0-9_-]+\\.js",
+    "website": "https://rolldown.rs"
   },
   "Rosti": {
     "cats": [

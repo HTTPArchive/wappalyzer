@@ -337,7 +337,7 @@
     ],
     "description": "AWS WAF Captcha helps block unwanted bot traffic by requiring users to successfully complete challenges before their web request are allowed to reach AWS WAF protected resources.",
     "headers": {
-      "x-amzn-waf-action": "^captcha$"
+      "x-amzn-waf-action": "^(?:captcha|challenge)$"
     },
     "icon": "AWS WAF Captcha.svg",
     "implies": "Amazon Web Services",
@@ -346,7 +346,10 @@
       "payg"
     ],
     "saas": true,
-    "scriptSrc": "captcha\\.awswaf\\.com/",
+    "scriptSrc": [
+      "captcha\\.awswaf\\.com/",
+      "(?:token|edge\\.sdk)\\.awswaf\\.com/"
+    ],
     "website": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha.html"
   },
   "AWStats": {
@@ -1578,7 +1581,28 @@
     "js": {
       "_satellite.buildInfo": ""
     },
+    "scriptSrc": "assets\\.adobedtm\\.com/.+/launch-",
     "website": "https://docs.adobelaunch.com/getting-started"
+  },
+  "Adobe Experience Platform Web SDK": {
+    "cats": [
+      10,
+      97
+    ],
+    "description": "Adobe Experience Platform Web SDK (Alloy) is a JavaScript library that sends web analytics, personalisation, and audience data to the Adobe Experience Platform Edge Network.",
+    "icon": "Adobe Experience Platform.svg",
+    "js": {
+      "__alloyNS": ""
+    },
+    "pricing": [
+      "poa"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn1\\.adoberesources\\.net/alloy/(\\d+\\.\\d+(?:\\.\\d+)?)/\\;version:\\1",
+      "cdn1\\.adoberesources\\.net/alloy/"
+    ],
+    "website": "https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/home"
   },
   "Adobe Flash": {
     "cats": [
@@ -3175,10 +3199,10 @@
     "cats": [
       66
     ],
-    "description": "Angular Material is a UI component library for Angular JS developers. Angular Material components assist in constructing attractive, consistent, and functional web pages and web applications.",
+    "description": "Angular Material is a UI component library for Angular and AngularJS applications implementing Material Design.",
+    "dom": "[class*='mat-mdc-']",
     "excludes": "Material Design Lite",
     "icon": "AngularJS.svg",
-    "implies": "AngularJS",
     "js": {
       "ngMaterial": ""
     },

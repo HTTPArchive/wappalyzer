@@ -1936,6 +1936,17 @@
     "implies": "Java",
     "website": "https://lucene.apache.org/core/"
   },
+  "Lucide": {
+    "cats": [
+      17,
+      59
+    ],
+    "description": "Lucide is an open-source SVG icon library maintained by the community as a fork of Feather Icons.",
+    "dom": "svg.lucide",
+    "icon": "Lucide.svg",
+    "oss": true,
+    "website": "https://lucide.dev"
+  },
   "Lucky Orange": {
     "cats": [
       10

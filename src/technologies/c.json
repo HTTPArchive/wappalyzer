@@ -579,6 +579,19 @@
     },
     "website": "https://canvasjs.com"
   },
+  "Capacitor": {
+    "cats": [
+      26
+    ],
+    "description": "Capacitor is an open-source cross-platform native runtime for building web-based iOS, Android, and progressive web applications.",
+    "icon": "Capacitor.svg",
+    "js": {
+      "Capacitor.isNativePlatform": ""
+    },
+    "oss": true,
+    "scriptSrc": "/@capacitor/[a-z0-9-]+(?:@(\\d+\\.\\d+(?:\\.\\d+)?))?/\\;version:\\1",
+    "website": "https://capacitorjs.com"
+  },
   "Captch Me": {
     "cats": [
       16,
@@ -891,6 +904,26 @@
     "requires": "WordPress",
     "scriptSrc": "/wp-content/themes/fotografie(?:-pro)?/",
     "website": "https://catchthemes.com/themes/fotografie"
+  },
+  "Catchpoint RUM": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "Catchpoint RUM is a real user monitoring service that measures page load performance and user experience across websites.",
+    "icon": "Catchpoint.png",
+    "js": {
+      "RProfiler.restUrl": "3gl\\.net/(?:jp/\\d+/v(\\d+\\.\\d+(?:\\.\\d+)?))?\\;version:\\1"
+    },
+    "pricing": [
+      "poa"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "g\\.3gl\\.net/jp/\\d+/v(\\d+\\.\\d+(?:\\.\\d+)?)/\\;version:\\1",
+      "g\\.3gl\\.net/"
+    ],
+    "website": "https://www.catchpoint.com/real-user-monitoring"
   },
   "Cecil": {
     "cats": [
@@ -1781,6 +1814,7 @@
       69
     ],
     "description": "Clerk is a user management platform.",
+    "dom": "script[data-clerk-publishable-key]",
     "icon": "Clerk.svg",
     "js": {
       "Clerk.authenticateWithMetamask": "",
@@ -1792,6 +1826,7 @@
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "/@clerk/clerk-js@([\\d.]+)/\\;version:\\1",
     "website": "https://clerk.dev"
   },
   "Clerk.io": {
@@ -2169,6 +2204,22 @@
     },
     "scriptSrc": "static\\.cloudflareinsights\\.com/beacon(?:\\.min)?\\.js",
     "website": "https://www.cloudflare.com"
+  },
+  "Cloudflare Pages": {
+    "cats": [
+      62,
+      88
+    ],
+    "description": "Cloudflare Pages is a serverless hosting platform built on the Cloudflare global network.",
+    "icon": "CloudFlare.svg",
+    "implies": "Cloudflare",
+    "pricing": [
+      "freemium",
+      "payg"
+    ],
+    "saas": true,
+    "url": "^https?://[^/]+\\.pages\\.dev(?:[:/?#]|$)",
+    "website": "https://pages.cloudflare.com"
   },
   "Cloudflare Rocket Loader": {
     "cats": [
@@ -3668,7 +3719,7 @@
     "js": {
       "Cookiebot.version": "^(.+)$\\;version:\\1"
     },
-    "scriptSrc": "consent\\.cookiebot\\.com",
+    "scriptSrc": "consent\\.cookiebot\\.(?:com|eu)",
     "website": "https://www.cookiebot.com"
   },
   "Cooladata": {
@@ -3706,6 +3757,26 @@
     "icon": "Copypoison.png",
     "scriptSrc": "copypoison\\.com/cp\\.js",
     "website": "https://copypoison.com/"
+  },
+  "Coralogix RUM": {
+    "cats": [
+      78
+    ],
+    "description": "Coralogix RUM is a real user monitoring service that captures front-end performance metrics, errors, and session traces.",
+    "icon": "Coralogix.svg",
+    "js": {
+      "CoralogixRum": ""
+    },
+    "pricing": [
+      "payg",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.rum-ingress-coralogix\\.com/coralogix/browser/([\\d.]+)/\\;version:\\1",
+      "cdn\\.rum-ingress-coralogix\\.com/"
+    ],
+    "website": "https://coralogix.com/platform/real-user-monitoring/"
   },
   "CoreMedia Content Cloud": {
     "cats": [

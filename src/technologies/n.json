@@ -682,6 +682,22 @@
     "requires": "Next.js",
     "website": "https://nextjs.org/docs/app"
   },
+  "Next.js App Router SSG": {
+    "cats": [
+      57
+    ],
+    "description": "Static site generation and pre-rendered routes built with the Next.js App Router.",
+    "headers": {
+      "x-nextjs-prerender": "^1$"
+    },
+    "icon": "Next.js.svg",
+    "implies": [
+      "Next.js",
+      "Next.js App Router"
+    ],
+    "requires": "Next.js",
+    "website": "https://nextjs.org/docs/app/building-your-application/rendering/server-components#static-rendering-default"
+  },
   "Next.js Page Router SSG": {
     "cats": [
       57

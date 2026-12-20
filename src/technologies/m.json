@@ -230,7 +230,7 @@
     ],
     "css": "\\.MuiPaper-root",
     "description": "MUI(formerly Material UI) is a simple and customisable component library to build faster, beautiful, and more accessible React applications.",
-    "dom": "style[data-meta='MuiPaper'], div.MuiBox-root, div.MuiPaper-root, style[data-meta='MuiButton']",
+    "dom": "style[data-meta='MuiPaper'], div.MuiBox-root, div.MuiPaper-root, style[data-meta='MuiButton'], .MuiTypography-root, .MuiButton-root, .MuiContainer-root, .MuiAppBar-root",
     "icon": "MUI.svg",
     "implies": "React",
     "oss": true,
@@ -750,6 +750,25 @@
     "oss": true,
     "requires": "PHP",
     "website": "https://www.mantisbt.org"
+  },
+  "Manus": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Manus is an AI agent platform that builds and hosts web applications and websites.",
+    "dom": "script#manus-runtime",
+    "icon": "Manus.png",
+    "js": {
+      "__MANUS_HOST_DEV__": ""
+    },
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "url": "^https?://[^/]+\\.manus\\.space(?:[:/?#]|$)",
+    "website": "https://manus.im"
   },
   "ManyChat": {
     "cats": [
@@ -1346,7 +1365,10 @@
       "k_track": "",
       "kampyle": ""
     },
-    "scriptSrc": "cf\\.kampyle\\.com/k_button\\.js",
+    "scriptSrc": [
+      "cf\\.kampyle\\.com/k_button\\.js",
+      "resources\\.digital-cloud[^.]*\\.medallia\\.(?:com|eu)/"
+    ],
     "website": "https://www.medallia.com"
   },
   "Media.net": {
@@ -2839,6 +2861,19 @@
       "recurring"
     ],
     "website": "https://www.motherhost.com"
+  },
+  "Motion": {
+    "cats": [
+      59
+    ],
+    "description": "Motion (formerly Framer Motion) is an animation library for JavaScript and React web applications.",
+    "icon": "Motion.svg",
+    "js": {
+      "MotionIsMounted": ""
+    },
+    "oss": true,
+    "scriptSrc": "[/._@-](?:framer-motion|motion-dom)(?:[@.-](\\d+\\.\\d+(?:\\.\\d+)?))?\\;version:\\1",
+    "website": "https://motion.dev"
   },
   "MotoCMS": {
     "cats": [

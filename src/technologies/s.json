@@ -4991,6 +4991,18 @@
     "scriptSrc": "^/js/bundles/sonar\\.js?v=([\\d.]+)$\\;version:\\1",
     "website": "https://www.sonarqube.org/"
   },
+  "Sonner": {
+    "cats": [
+      59,
+      66
+    ],
+    "description": "Sonner is an opinionated toast notification component library for React.",
+    "dom": "[data-sonner-toaster]",
+    "icon": "Sonner.png",
+    "implies": "React",
+    "oss": true,
+    "website": "https://sonner.emilkowal.ski"
+  },
   "Sonobi": {
     "cats": [
       36

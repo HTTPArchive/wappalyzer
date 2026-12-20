@@ -2859,6 +2859,19 @@
     ],
     "website": "https://www.motherhost.com"
   },
+  "Motion": {
+    "cats": [
+      59
+    ],
+    "description": "Motion (formerly Framer Motion) is an animation library for JavaScript and React web applications.",
+    "icon": "Motion.svg",
+    "js": {
+      "MotionIsMounted": ""
+    },
+    "oss": true,
+    "scriptSrc": "[/._@-](?:framer-motion|motion-dom)(?:[@.-](\\d+\\.\\d+(?:\\.\\d+)?))?\\;version:\\1",
+    "website": "https://motion.dev"
+  },
   "MotoCMS": {
     "cats": [
       1

@@ -578,8 +578,14 @@
     "cpe": "cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*",
     "description": "React is an open-source JavaScript library for building user interfaces or UI components.",
     "dom": {
+      "#root, #app": {
+        "properties": {
+          "__reactContainer$*": ""
+        }
+      },
       "body > div": {
         "properties": {
+          "__reactContainer$*": "",
           "_reactRootContainer": ""
         }
       },

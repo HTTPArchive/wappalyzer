@@ -6927,6 +6927,10 @@
       47
     ],
     "description": "Supabase is an open-source platform that offers a Postgres database, Authentication, APIs, Edge Functions, Realtime subscriptions, Storage, and Vector embeddings for project development.",
+    "dom": "img[src*='.supabase.co/storage/'], link[href*='.supabase.co/'], source[srcset*='.supabase.co/storage/']",
+    "headers": {
+      "content-security-policy": "\\.supabase\\.co"
+    },
     "icon": "Supabase.svg",
     "implies": "PostgreSQL",
     "js": {
@@ -6940,6 +6944,7 @@
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "\\.supabase\\.co/",
     "website": "https://supabase.com"
   },
   "Super Builder": {

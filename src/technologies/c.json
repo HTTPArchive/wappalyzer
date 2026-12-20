@@ -2183,6 +2183,22 @@
     "scriptSrc": "static\\.cloudflareinsights\\.com/beacon(?:\\.min)?\\.js",
     "website": "https://www.cloudflare.com"
   },
+  "Cloudflare Pages": {
+    "cats": [
+      62,
+      88
+    ],
+    "description": "Cloudflare Pages is a serverless hosting platform built on the Cloudflare global network.",
+    "icon": "CloudFlare.svg",
+    "implies": "Cloudflare",
+    "pricing": [
+      "freemium",
+      "payg"
+    ],
+    "saas": true,
+    "url": "^https?://[^/]+\\.pages\\.dev(?:[:/?#]|$)",
+    "website": "https://pages.cloudflare.com"
+  },
   "Cloudflare Rocket Loader": {
     "cats": [
       92

@@ -4707,14 +4707,15 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "sp\\.js\\;confidence:50",
+      "(?:^|/)sp\\.js\\;confidence:50",
       "d1fc8wv8zag5ca\\.cloudfront\\.net/.+/sp\\.js",
       "cdn\\.jsdelivr\\.net/gh/snowplow/sp-js-assets@(?:.+)/sp\\.js",
       "cdnjs\\.cloudflare\\.com/ajax/libs/snowplow/(?:.+)/sp.*\\.js",
       "unpkg.com/@snowplow/javascript-tracker@(?:.+)/dist/sp.*\\.js",
       "cdn\\.jsdelivr\\.net/npm/@snowplow/javascript-tracker@(?:.+)/dist/sp\\.js"
     ],
-    "website": "https://snowplowanalytics.com"
+    "website": "https://snowplowanalytics.com",
+    "xhr": "/com\\.snowplowanalytics\\.snowplow/tp2"
   },
   "SobiPro": {
     "cats": [

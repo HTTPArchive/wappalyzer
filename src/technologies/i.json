@@ -676,6 +676,9 @@
         "attributes": {
           "data-page": "component.+props.+url"
         }
+      },
+      "script[data-page][type='application/json']": {
+        "text": "^\\s*\\{\\s*\"component\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"props\"\\s*:\\s*\\{"
       }
     },
     "headers": {

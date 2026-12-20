@@ -1814,6 +1814,7 @@
       69
     ],
     "description": "Clerk is a user management platform.",
+    "dom": "script[data-clerk-publishable-key]",
     "icon": "Clerk.svg",
     "js": {
       "Clerk.authenticateWithMetamask": "",
@@ -1825,6 +1826,7 @@
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "/@clerk/clerk-js@([\\d.]+)/\\;version:\\1",
     "website": "https://clerk.dev"
   },
   "Clerk.io": {

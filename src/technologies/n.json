@@ -677,6 +677,7 @@
       "Next.js"
     ],
     "js": {
+      "__next_f": "",
       "next.appDir": "true"
     },
     "requires": "Next.js",

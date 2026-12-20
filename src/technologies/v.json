@@ -428,6 +428,24 @@
     ],
     "website": "https://vercel.com/docs/speed-insights"
   },
+  "Vercel v0": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Vercel v0 is an AI-powered generative UI and web application builder developed by Vercel.",
+    "icon": "vercel.svg",
+    "implies": "Next.js",
+    "meta": {
+      "generator": "^v0\\.(?:app|dev)$"
+    },
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "website": "https://v0.app"
+  },
   "Verifone 2Checkout": {
     "cats": [
       41

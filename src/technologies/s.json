@@ -4991,6 +4991,18 @@
     "scriptSrc": "^/js/bundles/sonar\\.js?v=([\\d.]+)$\\;version:\\1",
     "website": "https://www.sonarqube.org/"
   },
+  "Sonner": {
+    "cats": [
+      59,
+      66
+    ],
+    "description": "Sonner is an opinionated toast notification component library for React.",
+    "dom": "[data-sonner-toaster]",
+    "icon": "Sonner.png",
+    "implies": "React",
+    "oss": true,
+    "website": "https://sonner.emilkowal.ski"
+  },
   "Sonobi": {
     "cats": [
       36
@@ -7256,6 +7268,20 @@
     "oss": true,
     "scriptSrc": "swiper(?:\\.min)?\\.js",
     "website": "https://swiperjs.com"
+  },
+  "Swup": {
+    "cats": [
+      59
+    ],
+    "description": "Swup is a lightweight page transition library for server-rendered websites.",
+    "dom": "html.swup-enabled",
+    "icon": "Swup.png",
+    "oss": true,
+    "scriptSrc": [
+      "/swup@([\\d.]+)/\\;version:\\1",
+      "/swup(?:\\.umd)?(?:\\.min)?\\.js(?:\\?|$)"
+    ],
+    "website": "https://swup.js.org"
   },
   "Swym Wishlist Plus": {
     "cats": [

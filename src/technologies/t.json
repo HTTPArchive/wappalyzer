@@ -647,8 +647,10 @@
       18
     ],
     "description": "TanStack Start takes TanStack Router's typed route tree, URL state, loaders, and prefetching, then adds the server pieces: full-document SSR, streaming, server functions, server routes, and build output for the runtime you choose.",
+    "dom": "script[data-tsr-stream-part]",
     "icon": "TanStack.svg",
     "js": {
+      "$_TSR": "",
       "__TSS_START_OPTIONS__": ""
     },
     "oss": true,

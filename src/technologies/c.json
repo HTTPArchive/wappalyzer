@@ -2175,7 +2175,7 @@
       62,
       88
     ],
-    "description": "Cloudflare Pages is a JAMstack and full-stack hosting platform built on the Cloudflare global network.",
+    "description": "Cloudflare Pages is a serverless hosting platform built on the Cloudflare global network.",
     "icon": "CloudFlare.svg",
     "implies": "Cloudflare",
     "pricing": [

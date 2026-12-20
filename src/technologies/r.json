@@ -174,10 +174,10 @@
       "--radix-tooltip-content-transform-origin"
     ],
     "description": "Radix UI is a React-based user interface component library that offers accessible, responsive, and customisable components for building web applications.",
-    "dom": "a[data-radix-collection-item], button[data-radix-collection-item]",
+    "dom": "a[data-radix-collection-item], button[data-radix-collection-item], [data-radix-popper-content-wrapper], [data-radix-scroll-area-viewport], [data-radix-focus-guard]",
     "icon": "Radix UI.svg",
+    "implies": "React",
     "oss": true,
-    "requires": "React",
     "website": "https://www.radix-ui.com"
   },
   "Railway": {

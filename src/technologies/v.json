@@ -1165,6 +1165,17 @@
     "saas": true,
     "website": "https://www.vntana.com"
   },
+  "Void": {
+    "cats": [
+      12,
+      18
+    ],
+    "description": "Void is a full-stack web framework built on Vite that supports React, Vue, Svelte and Solid.",
+    "dom": "script#__VOID_PAGE_DATA__",
+    "icon": "Void.svg",
+    "oss": true,
+    "website": "https://void.cloud"
+  },
   "Volusion": {
     "cats": [
       6

@@ -611,9 +611,9 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "https?:\\/\\/.+\\.web\\.ahdev\\.cloud"
+      "https?://.+\\.web\\.ahdev\\.cloud"
     ],
-    "url": "https:?\\/\\/.+\\.web\\.ahdev\\.cloud",
+    "url": "https:?//.+\\.web\\.ahdev\\.cloud",
     "website": "https://www.acquia.com/products/drupal-cloud/cloud-ide"
   },
   "Acquia Cloud Platform": {
@@ -661,7 +661,7 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "sites\\/g\\/files"
+      "sites/g/files"
     ],
     "website": "https://www.acquia.com/products/drupal-cloud/site-factory"
   },
@@ -684,7 +684,7 @@
     "scriptSrc": [
       "content-hub\\.acquia\\.com"
     ],
-    "url": "https?:\\/\\/.+\\.content-hub\\.acquia\\.com",
+    "url": "https?://.+\\.content-hub\\.acquia\\.com",
     "website": "https://www.acquia.com/products/drupal-cloud/content-hub"
   },
   "Acquia Customer Data Platform": {
@@ -703,8 +703,8 @@
     },
     "saas": true,
     "scriptSrc": [
-      "^https?:\\/\\/.+\\.agilone\\.com",
-      "^https?:\\/\\/scripts\\.agilone\\.com\\/latest\\/a1.js"
+      "^https?://.+\\.agilone\\.com",
+      "^https?://scripts\\.agilone\\.com/latest/a1.js"
     ],
     "website": "https://www.acquia.com/products/marketing-cloud/customer-data-platform"
   },
@@ -1173,8 +1173,8 @@
       "ct_siteunder": "",
       "ct_tag": ""
     },
-    "scriptSrc": "^[^\\/]*//(?:[^\\/]+\\.)?adcash\\.com/(?:script|ad)/",
-    "url": "^https?://(?:[^\\/]+\\.)?adcash\\.com/script/pop_",
+    "scriptSrc": "^[^/]*//(?:[^/]+\\.)?adcash\\.com/(?:script|ad)/",
+    "url": "^https?://(?:[^/]+\\.)?adcash\\.com/script/pop_",
     "website": "https://adcash.com"
   },
   "AddEvent": {
@@ -2207,7 +2207,7 @@
     },
     "description": "Akamai mPulse is a real user monitoring (RUM) solution that enables companies to monitor, find, and fix website and application performance issues.",
     "html": [
-      "<script>[\\s\\S]*?go-mpulse\\.net\\/boomerang[\\s\\S]*?</script>"
+      "<script>[\\s\\S]*?go-mpulse\\.net/boomerang[\\s\\S]*?</script>"
     ],
     "icon": "Akamai.svg",
     "implies": [

@@ -2880,7 +2880,7 @@
     "cats": [
       1
     ],
-    "html": "<link [^>]*href=\"[^>]*\\/mt-content\\/[^>]*\\.css",
+    "html": "<link [^>]*href=\"[^>]*/mt-content/[^>]*\\.css",
     "icon": "MotoCMS.svg",
     "implies": [
       "PHP",

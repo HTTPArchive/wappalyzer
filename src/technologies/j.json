@@ -222,7 +222,7 @@
       18
     ],
     "headers": {
-      "X-Powered-By": "Servlet(?:\\/([\\d.]+))?\\;version:\\1"
+      "X-Powered-By": "Servlet(?:/([\\d.]+))?\\;version:\\1"
     },
     "icon": "Java.svg",
     "implies": "Java",

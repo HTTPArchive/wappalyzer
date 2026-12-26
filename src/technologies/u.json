@@ -243,12 +243,12 @@
     "cats": [
       6
     ],
-    "html": "<form [^>]*action=\"[^\"]*\\/cgi-bin\\/UCEditor\\?(?:[^\"]*&)?merchantId=[^\"]",
+    "html": "<form [^>]*action=\"[^\"]*/cgi-bin/UCEditor\\?(?:[^\"]*&)?merchantId=[^\"]",
     "icon": "UltraCart.png",
     "js": {
       "ucCatalog": ""
     },
-    "scriptSrc": "cgi-bin\\/UCJavaScript\\?",
+    "scriptSrc": "cgi-bin/UCJavaScript\\?",
     "url": "/cgi-bin/UCEditor\\?",
     "website": "https://ultracart.com"
   },

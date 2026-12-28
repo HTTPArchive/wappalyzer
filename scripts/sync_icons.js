@@ -59,9 +59,13 @@ async function getGcsHash(gcsPath) {
  */
 function convertSvgToPng(svgPath) {
   const tmpPng = svgPath.replace(/\.svg$/i, `._tmp_${process.pid}.png`);
-  execFileSync('rsvg-convert', [svgPath, '-o', tmpPng, '-w', '128', '-h', '128'], {
-    stdio: 'inherit'
-  });
+  execFileSync(
+    'rsvg-convert',
+    [svgPath, '-o', tmpPng, '-w', '128', '-h', '128'],
+    {
+      stdio: 'inherit'
+    }
+  );
   return tmpPng;
 }
 

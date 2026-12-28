@@ -87,7 +87,7 @@
       "vtex_session": ""
     },
     "description": "VTEX is an ecommerce software that manages multiple online stores.",
-    "dom": "link[href*='.vteximg.com.br'], source[srcset*='.vteximg.com.br']",
+    "dom": "link[href*='.vteximg.com.br'], source[srcset*='.vteximg.com.br'], img[src*='.vtexassets.com/'], link[href*='.vtexassets.com/'], source[srcset*='.vtexassets.com/']",
     "headers": {
       "Server": "^VTEX IO$",
       "powered": "vtex"
@@ -100,6 +100,7 @@
       "payg"
     ],
     "saas": true,
+    "scriptSrc": "\\.vtexassets\\.com/",
     "website": "https://vtex.com/"
   },
   "VWO": {
@@ -409,27 +410,41 @@
   },
   "Vercel Speed Insights": {
     "cats": [
-      10
+      10,
+      78
     ],
     "description": "Vercel Speed Insights provides you with a detailed view of your website's performance metrics, based on Core Web Vitals.",
     "dom": {
-      "script[data-sdkn='@vercel/speed-insights/next']": {
+      "script[data-sdkn^='@vercel/speed-insights']": {
         "attributes": {
           "data-sdkv": "^(.+)$\\;version:\\1"
         }
       }
     },
     "icon": "vercel.svg",
-    "js": {
-      "si": ""
-    },
-    "requires": [
-      "Vercel"
-    ],
     "scriptSrc": [
-      "/_vercel/speed-insights/script\\.js"
+      "/_vercel/speed-insights/script\\.js",
+      "va\\.vercel-scripts\\.com/v1/speed-insights/script(?:\\.debug)?\\.js"
     ],
     "website": "https://vercel.com/docs/speed-insights"
+  },
+  "Vercel v0": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Vercel v0 is an AI-powered generative UI and web application builder developed by Vercel.",
+    "icon": "vercel.svg",
+    "implies": "Next.js",
+    "meta": {
+      "generator": "^v0\\.(?:app|dev)$"
+    },
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "website": "https://v0.app"
   },
   "Verifone 2Checkout": {
     "cats": [
@@ -1047,12 +1062,16 @@
       19
     ],
     "description": "Vite is a rapid development tool for modern web projects.",
-    "dom": "script#vite-legacy-polyfill, script#vite-legacy-entry",
+    "dom": "script#vite-legacy-polyfill, script#vite-legacy-entry, link[rel='modulepreload'][href*='/__vite'], link[rel='modulepreload'][href*='/vite-plugin-']",
     "icon": "vite.svg",
     "js": {
       "__vite_is_modern_browser": ""
     },
     "oss": true,
+    "scriptSrc": [
+      "/__vite",
+      "/vite-plugin-"
+    ],
     "website": "https://vitejs.dev"
   },
   "VitePress": {
@@ -1282,7 +1301,7 @@
     ],
     "css": "\\.vue-notification-group",
     "description": "Vue.js is an open-source model–view–viewmodel JavaScript framework for building user interfaces and single-page applications.",
-    "dom": ".vue-app",
+    "dom": ".vue-app, [data-v-app]",
     "html": "<[^>]+\\sdata-v(?:ue)?-",
     "icon": "vue.svg",
     "js": {
@@ -1294,8 +1313,9 @@
       "vueDLL": ""
     },
     "scriptSrc": [
-      "vue[.-]([\\d.]*\\d)[^/]*\\.js\\;version:\\1",
-      "(?:/([\\d.]+))?/vue(?:\\.min)?\\.js\\;version:\\1"
+      "vue[.-](\\d+\\.\\d+(?:\\.\\d+)?)[^/]*\\.js\\;version:\\1",
+      "(?:/(\\d+\\.\\d+(?:\\.\\d+)?))?/vue(?:\\.(?:global|runtime|esm-browser)(?:\\.prod)?)?(?:\\.min)?\\.js\\;version:\\1",
+      "/vue@(\\d+\\.\\d+(?:\\.\\d+)?)(?:/|\\?|$)\\;version:\\1"
     ],
     "website": "https://vuejs.org"
   },

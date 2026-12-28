@@ -1850,14 +1850,21 @@
   },
   "Lovable": {
     "cats": [
-      1
+      18,
+      112
     ],
     "description": "Lovable is an AI-powered, no-code platform that lets users build functional web apps from natural language prompts instead of writing code.",
-    "dom": "link[href*='/lovable-uploads/']",
+    "dom": "link[href*='/lovable-uploads/'], a#lovable-badge, script[src*='~flock.js'][data-proxy-url='/~api/analytics']",
     "icon": "Lovable.png",
     "meta": {
-      "author": "Lovable"
+      "author": "Lovable",
+      "og:image": "(?:lovable\\.dev/opengraph-image|storage\\.googleapis\\.com/gpt-engineer-file-uploads/)"
     },
+    "scriptSrc": [
+      "/__l5e/(?:events|maps-app-check)",
+      "cdn\\.gpteng\\.co/(?:lovable|gptengineer)\\.js"
+    ],
+    "url": "^https?://[^/]+\\.lovable\\.app(?:/|$)",
     "website": "https://lovable.dev/"
   },
   "LoyaltyLion": {
@@ -1928,6 +1935,17 @@
     "icon": "Lucene.png",
     "implies": "Java",
     "website": "https://lucene.apache.org/core/"
+  },
+  "Lucide": {
+    "cats": [
+      17,
+      59
+    ],
+    "description": "Lucide is an open-source SVG icon library maintained by the community as a fork of Feather Icons.",
+    "dom": "svg.lucide",
+    "icon": "Lucide.svg",
+    "oss": true,
+    "website": "https://lucide.dev"
   },
   "Lucky Orange": {
     "cats": [

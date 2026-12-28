@@ -480,6 +480,22 @@
     "saas": true,
     "website": "https://www.paradox.ai"
   },
+  "Paraglide JS": {
+    "cats": [
+      89,
+      59
+    ],
+    "cookies": {
+      "PARAGLIDE_LOCALE": ""
+    },
+    "description": "Paraglide JS is a compiler-based internationalization library that turns messages into type-safe, tree-shakable functions.",
+    "icon": "ParaglideJS.svg",
+    "js": {
+      "__paraglide": ""
+    },
+    "oss": true,
+    "website": "https://paraglidejs.com"
+  },
   "Parcelforce": {
     "cats": [
       99
@@ -1162,7 +1178,10 @@
       "poa"
     ],
     "saas": true,
-    "scriptSrc": "client\\.a\\.pxi\\.pub/",
+    "scriptSrc": [
+      "client\\.a\\.pxi\\.pub/",
+      "\\.(?:px-cloud|px-cdn|px-client)\\.net/"
+    ],
     "website": "https://www.perimeterx.com"
   },
   "Periodic": {
@@ -2488,7 +2507,10 @@
       "payg"
     ],
     "saas": true,
-    "scriptSrc": "app\\.posthog\\.com/",
+    "scriptSrc": [
+      "app\\.posthog\\.com/",
+      "(?:us|eu)(?:-assets)?\\.i\\.posthog\\.com/"
+    ],
     "website": "https://posthog.com"
   },
   "PostNL": {
@@ -3772,13 +3794,12 @@
   },
   "petite-vue": {
     "cats": [
-      19
+      12
     ],
     "description": "petite-vue is an alternative distribution of Vue optimised for progressive enhancement.",
     "icon": "vue.svg",
     "oss": true,
-    "scriptSrc": "/petite-vue",
-    "scripts": "/petite-vue@([\\d\\.]+)/\\;version:\\1",
+    "scriptSrc": "/petite-vue(?:@([\\d.]+))?\\;version:\\1",
     "website": "https://github.com/vuejs/petite-vue"
   },
   "phpAlbum": {

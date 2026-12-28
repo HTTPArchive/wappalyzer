@@ -145,6 +145,38 @@
     "icon": "HTTP3.svg",
     "website": "https://httpwg.org/"
   },
+  "Hackle": {
+    "cats": [
+      74,
+      85,
+      10,
+      32,
+      53
+    ],
+    "description": "Hackle is an experimentation and growth platform providing A/B testing, feature flags, product analytics, and behavioral messaging.",
+    "html": [
+      "<script[^>]*>[^<]*HACKLE_SDK_KEY"
+    ],
+    "icon": "Hackle.png",
+    "js": {
+      "HACKLE_PRELOAD_CLIENT": "",
+      "Hackle": "",
+      "HacklePlugin": "",
+      "_hackle": "",
+      "_hackleCafe24App": "",
+      "hackleClient": ""
+    },
+    "saas": true,
+    "scriptSrc": [
+      "@hackler/javascript-sdk@([\\d.]+)(?:/|[?#]|$)\\;version:\\1",
+      "@hackler/javascript-sdk",
+      "\\.hackle\\.io/"
+    ],
+    "website": "https://hackle.io",
+    "xhr": [
+      "(?:sdk-api|client-sdk|event-api|event|monitoring|static|cdn\\d*)\\.hackle\\.io"
+    ]
+  },
   "Haddock": {
     "cats": [
       4
@@ -421,6 +453,9 @@
     ],
     "description": "Headless UI is an unstyled component library for either React.js or Vue.js from the same people that created Tailwind CSS.",
     "dom": {
+      "[data-headlessui-state]": {
+        "exists": ""
+      },
       "button": {
         "attributes": {
           "id": "headlessui-"
@@ -1324,10 +1359,14 @@
     "dom": "script[data-src*='/dist/htmx.min.js']",
     "icon": "Htmx.svg",
     "js": {
-      "htmx": ""
+      "htmx": "",
+      "htmx.version": "^([\\d\\.]+)$\\;version:\\1"
     },
     "oss": true,
-    "scriptSrc": "/htmx\\.org@([\\d\\.]+)\\;version:\\1",
+    "scriptSrc": [
+      "/htmx\\.org@([\\d\\.]+)\\;version:\\1",
+      "/htmx(?:\\.min)?\\.js(?:\\?|$)"
+    ],
     "website": "https://htmx.org"
   },
   "HubSpot": {
@@ -1689,7 +1728,8 @@
   },
   "Hydrogen": {
     "cats": [
-      12
+      12,
+      108
     ],
     "description": "Hydrogen is a front-end web development framework used for building Shopify custom storefronts.",
     "headers": {

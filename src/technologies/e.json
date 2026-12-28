@@ -914,7 +914,7 @@
       "elqSiteID": "",
       "elq_global": ""
     },
-    "scriptSrc": "elqCfg\\.js",
+    "scriptSrc": "elqCfg(?:\\.min)?\\.js",
     "website": "https://eloqua.com"
   },
   "EmailJS": {
@@ -1045,6 +1045,7 @@
       12
     ],
     "cpe": "cpe:2.3:a:emberjs:ember.js:*:*:*:*:*:*:*:*",
+    "dom": "meta[name$='/config/environment'][content^='%7B'], body.ember-application",
     "icon": "Ember.js.png",
     "js": {
       "Ember": "",
@@ -1054,13 +1055,36 @@
     "scripts": "@overview\\s+Ember -[\\s\\S]+@version\\s+(.+)\\;version:\\1",
     "website": "https://emberjs.com"
   },
+  "Embla Carousel": {
+    "cats": [
+      59
+    ],
+    "description": "Embla Carousel is a lightweight, dependency-free JavaScript carousel library.",
+    "dom": ".embla__container",
+    "icon": "Embla Carousel.png",
+    "oss": true,
+    "website": "https://www.embla-carousel.com"
+  },
   "Emergent": {
     "cats": [
-      1
+      18,
+      112
     ],
+    "cookies": {
+      "__emg_sid": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
     "description": "Emergent is an AI-powered, no-code platform that lets users build functional web apps from natural language prompts instead of writing code.",
+    "dom": "a#emergent-badge, link[href*='customer-assets.emergentagent.com/'], link[href*='.preview.emergentagent.com/']",
     "icon": "Emergent.png",
-    "scriptSrc": "assets\\.emergent\\.sh",
+    "meta": {
+      "og:image": "(?:customer-assets|\\.preview)\\.emergentagent\\.com/",
+      "og:url": "\\.preview\\.emergentagent\\.com(?:/|$)"
+    },
+    "scriptSrc": [
+      "assets\\.emergent\\.sh",
+      "\\.emergentagent\\.com/"
+    ],
+    "url": "^https?://[^/]+\\.emergent\\.host(?:/|$)",
     "website": "https://app.emergent.sh/"
   },
   "Emotion": {
@@ -2346,6 +2370,26 @@
     "icon": "eucookie.png",
     "scriptSrc": "eucookie\\.eu/public/gdpr-cookie-consent\\.js",
     "website": "https://www.eucookie.eu/"
+  },
+  "evoSeller": {
+    "cats": [
+      32,
+      53
+    ],
+    "description": "evoSeller is a CRM for e-commerce and service businesses with WhatsApp messaging, marketing automation, campaigns and AI agents.",
+    "icon": "evoSeller.svg",
+    "js": {
+      "evoSeller.version": "^([\\d.]+)$\\;version:\\1"
+    },
+    "pricing": [
+      "mid",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "//(?:api|app)\\.evoseller\\.com/(?:tracker|popups|loja)\\.js"
+    ],
+    "website": "https://evoseller.com"
   },
   "experiencedCMS": {
     "cats": [

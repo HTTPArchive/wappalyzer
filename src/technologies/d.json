@@ -361,7 +361,10 @@
       "high",
       "recurring"
     ],
-    "scriptSrc": "^https://ct\\.datadome\\.co/[a-z]\\.js$",
+    "scriptSrc": [
+      "^https://ct\\.datadome\\.co/[a-z]\\.js$",
+      "js\\.datadome\\.co/"
+    ],
     "website": "https://datadome.co"
   },
   "DataLife Engine": {
@@ -419,11 +422,14 @@
       78,
       10
     ],
+    "cookies": {
+      "_dd_s": "(?:^|&)(?:rum|logs)=[012](?:&|$)"
+    },
     "description": "Datadog is a SaaS-based monitoring and analytics platform for large-scale applications and infrastructure.",
     "icon": "Datadog.svg",
     "js": {
-      "DD_LOGS": "\\;confidence:1",
-      "DD_RUM": "\\;confidence:99"
+      "DD_LOGS": "",
+      "DD_RUM": ""
     },
     "pricing": [
       "low",
@@ -432,7 +438,11 @@
       "freemium"
     ],
     "saas": true,
-    "scriptSrc": "www\\.datadoghq-browser-agent\\.com",
+    "scriptSrc": [
+      "datadoghq-browser-agent\\.com/(?:[a-z0-9]+/)?v(\\d+)/datadog-(?:rum|logs)\\;version:\\1",
+      "datadoghq-browser-agent\\.com/datadog-(?:rum|logs)-v(\\d+)\\;version:\\1",
+      "datadoghq-browser-agent\\.com/"
+    ],
     "website": "https://www.datadoghq.com"
   },
   "Datatrics": {
@@ -509,6 +519,24 @@
     },
     "icon": "Debian.png",
     "website": "https://debian.org"
+  },
+  "DebugBear RUM": {
+    "cats": [
+      78,
+      92
+    ],
+    "description": "DebugBear RUM is a real user monitoring service that tracks Core Web Vitals and front-end performance from real page visits.",
+    "icon": "DebugBear.png",
+    "pricing": [
+      "mid",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.debugbear\\.com/rum-([\\d.]+)\\.js\\;version:\\1",
+      "cdn\\.debugbear\\.com/"
+    ],
+    "website": "https://www.debugbear.com/real-user-monitoring"
   },
   "Decibel": {
     "cats": [
@@ -1904,6 +1932,24 @@
     "scriptSrc": "dd-cdn\\.multiscreensite\\.com/",
     "website": "https://www.duda.co"
   },
+  "Duda Vibe": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Duda Vibe is an AI-powered platform that lets users build and host websites and web apps from natural language prompts.",
+    "icon": "Duda.svg",
+    "implies": "Duda",
+    "js": {
+      "dv_runtime": ""
+    },
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "website": "https://www.duda.co"
+  },
   "Duel": {
     "cats": [
       71
@@ -1962,6 +2008,25 @@
     "saas": true,
     "scriptSrc": "\\.beracode\\.com/",
     "website": "https://duopana.com"
+  },
+  "Durable": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Durable is an AI website builder and business platform for small businesses.",
+    "dom": "img[src*='cdn.durable.co/'], link[href*='cdn.durable.co/']",
+    "headers": {
+      "content-security-policy": "cdn\\.durable\\.co"
+    },
+    "icon": "Durable.png",
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "cdn\\.durable\\.co/",
+    "website": "https://durable.co"
   },
   "Dynamic Yield": {
     "cats": [
@@ -2025,15 +2090,24 @@
     "cats": [
       78
     ],
-    "description": "Dynatrace RUM is a AI powered, full stack, automated real user monutoring platform built by Dynatrace.",
+    "description": "Dynatrace RUM is a AI-powered, full stack, automated real user monitoring platform built by Dynatrace.",
+    "headers": {
+      "server-timing": "\\bdt(?:SInfo|Rpid|TrId)\\b"
+    },
     "icon": "Dynatrace.svg",
     "implies": "Dynatrace",
+    "js": {
+      "dtrum": ""
+    },
     "pricing": [
       "recurring",
       "low"
     ],
     "saas": true,
-    "scriptSrc": "/ruxitagentjs_(?:.+)_(?:.+)\\.js",
+    "scriptSrc": [
+      "/ruxitagent(?:js)?_[^/]+\\.js",
+      "js-cdn\\.dynatrace\\.com/jstag/"
+    ],
     "website": "https://www.dynatrace.com/platform/real-user-monitoring"
   },
   "Dyte": {

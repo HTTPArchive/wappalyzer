@@ -337,7 +337,7 @@
     ],
     "description": "AWS WAF Captcha helps block unwanted bot traffic by requiring users to successfully complete challenges before their web request are allowed to reach AWS WAF protected resources.",
     "headers": {
-      "x-amzn-waf-action": "^captcha$"
+      "x-amzn-waf-action": "^(?:captcha|challenge)$"
     },
     "icon": "AWS WAF Captcha.svg",
     "implies": "Amazon Web Services",
@@ -346,7 +346,10 @@
       "payg"
     ],
     "saas": true,
-    "scriptSrc": "captcha\\.awswaf\\.com/",
+    "scriptSrc": [
+      "captcha\\.awswaf\\.com/",
+      "(?:token|edge\\.sdk)\\.awswaf\\.com/"
+    ],
     "website": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha.html"
   },
   "AWStats": {
@@ -1442,12 +1445,19 @@
       "aam_uuid": ""
     },
     "description": "Adobe Audience Manager is a versatile audience data management platform.",
+    "dom": "iframe[src*='.demdex.net/dest']",
     "icon": "Adobe.svg",
+    "js": {
+      "DIL.create": "",
+      "DIL.dexGetQSVars": "",
+      "DIL.version": "^([\\d.]+)$\\;version:\\1"
+    },
     "pricing": [
       "high",
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "Adobe-Marketing-Cloud/dil@([\\d.]+)/[^/]+/dil(?:\\.min)?\\.js\\;version:\\1",
     "website": "https://business.adobe.com/products/audience-manager/adobe-audience-manager.html"
   },
   "Adobe Client Data Layer": {
@@ -1571,7 +1581,28 @@
     "js": {
       "_satellite.buildInfo": ""
     },
+    "scriptSrc": "assets\\.adobedtm\\.com/.+/launch-",
     "website": "https://docs.adobelaunch.com/getting-started"
+  },
+  "Adobe Experience Platform Web SDK": {
+    "cats": [
+      10,
+      97
+    ],
+    "description": "Adobe Experience Platform Web SDK (Alloy) is a JavaScript library that sends web analytics, personalisation, and audience data to the Adobe Experience Platform Edge Network.",
+    "icon": "Adobe Experience Platform.svg",
+    "js": {
+      "__alloyNS": ""
+    },
+    "pricing": [
+      "poa"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn1\\.adoberesources\\.net/alloy/(\\d+\\.\\d+(?:\\.\\d+)?)/\\;version:\\1",
+      "cdn1\\.adoberesources\\.net/alloy/"
+    ],
+    "website": "https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/home"
   },
   "Adobe Flash": {
     "cats": [
@@ -1734,6 +1765,10 @@
     "js": {
       "adyen.encrypt.version": "^(.+)$\\;version:\\1"
     },
+    "scriptSrc": [
+      "checkoutshopper-[a-z0-9-]+\\.(?:cdn\\.)?adyen\\.com/checkoutshopper/sdk/([\\d.]+)/adyen\\.js\\;version:\\1",
+      "checkoutshopper-[a-z0-9-]+\\.(?:cdn\\.)?adyen\\.com/checkoutshopper/"
+    ],
     "website": "https://www.adyen.com"
   },
   "Aegea": {
@@ -2729,16 +2764,18 @@
     ],
     "description": "Amazon CloudWatch RUM is a real-user monitoring capability that helps you identify and debug issues in the client-side on web applications and enhance end user's digital experience.",
     "icon": "Amazon CloudWatch.svg",
+    "implies": "Amazon Web Services",
     "js": {
       "AwsRum": "",
       "AwsRumClient": "",
-      "AwsRumClient.v": "([\\d\\.]+)\\;version:\\1",
+      "AwsRumClient.v": "",
       "AwsRumConfig": ""
     },
     "pricing": [
       "payg"
     ],
     "saas": true,
+    "scriptSrc": "client\\.rum\\.[a-z0-9-]+\\.amazonaws\\.com/(\\d+(?:\\.\\d+)*)(?:\\.x)?/cwr\\.js\\;version:\\1",
     "website": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html"
   },
   "Amazon Cognito": {
@@ -2889,18 +2926,6 @@
     "icon": "Amazon Web Services.svg",
     "saas": true,
     "website": "https://aws.amazon.com/"
-  },
-  "Amazon Webstore": {
-    "cats": [
-      6
-    ],
-    "description": "Amazon Webstore is an all-in-one hosted ecommerce website solution.",
-    "icon": "Amazon Webstore.svg",
-    "js": {
-      "amzn": ""
-    },
-    "saas": true,
-    "website": "https://aws.amazon.com/marketplace/pp/Amazon-Web-Services-Amazon-Webstore/B007NLVI2S"
   },
   "Ambassador": {
     "cats": [
@@ -3056,7 +3081,7 @@
       "recurring"
     ],
     "saas": true,
-    "scriptSrc": "cdn\\.analyzee\\.io/sdk/(.*)\\.js",
+    "scriptSrc": "cdn\\.analyzee\\.io/sdk/.*\\.js",
     "website": "https://analyzee.io"
   },
   "AndersNoren Baskerville": {
@@ -3155,10 +3180,16 @@
     "cpe": "cpe:2.3:a:angularjs:angular:*:*:*:*:*:*:*:*",
     "description": "Angular is a TypeScript-based open-source web application framework led by the Angular Team at Google.",
     "dom": {
+      "[ng-server-context]": {
+        "exists": ""
+      },
       "[ng-version]": {
         "attributes": {
           "ng-version": "^([\\d\\.]+)\\;version:\\1"
         }
+      },
+      "script#ng-state": {
+        "exists": ""
       }
     },
     "excludes": [
@@ -3178,10 +3209,10 @@
     "cats": [
       66
     ],
-    "description": "Angular Material is a UI component library for Angular JS developers. Angular Material components assist in constructing attractive, consistent, and functional web pages and web applications.",
+    "description": "Angular Material is a UI component library for Angular and AngularJS applications implementing Material Design.",
+    "dom": "[class*='mat-mdc-']",
     "excludes": "Material Design Lite",
     "icon": "AngularJS.svg",
-    "implies": "AngularJS",
     "js": {
       "ngMaterial": ""
     },
@@ -4307,6 +4338,9 @@
           "class": "astro-[\\d\\w]{8,}"
         }
       },
+      "astro-island": {
+        "exists": ""
+      },
       "astro-root": {
         "attributes": {
           "uid": ""
@@ -4326,6 +4360,7 @@
       "generator": "^Astro\\sv([\\d\\.]+)$\\;version:\\1"
     },
     "oss": true,
+    "scriptSrc": "/_astro/[^/]+\\.js",
     "website": "https://astro.build"
   },
   "Astute Solutions": {
@@ -4757,6 +4792,23 @@
     "requires": "WordPress",
     "scriptSrc": "/wp-content/plugins/autoptimize/.+\\.js(?:\\?ao_version=(\\d+(?:\\.\\d+)+))?\\;version:\\1",
     "website": "https://autoptimize.com"
+  },
+  "Avacy": {
+    "cats": [
+      67
+    ],
+    "description": "Avacy is a consent management platform (CMP) that helps websites collect and manage visitor consent for cookies and trackers under GDPR and the IAB TCF.",
+    "icon": "Avacy.svg",
+    "js": {
+      "AVACY": "",
+      "Avacy.version": "^(.+)$\\;version:\\1"
+    },
+    "saas": true,
+    "scriptSrc": [
+      "\\.avacy-cdn\\.com/(?:current/dist/oil|v3/)",
+      "\\.avacy-cdn\\.com/v3/web/(\\d+\\.\\d+\\.\\d+)/\\;version:\\1"
+    ],
+    "website": "https://avacysolution.com"
   },
   "Avada AVASHIP": {
     "cats": [

@@ -1,4 +1,4 @@
-// A script to upload technologies and their categories to BigQuery.
+// A script to upload technologies, categories, and groups to BigQuery.
 
 const fs = require('fs');
 const path = require('path');
@@ -91,14 +91,23 @@ const schemas = {
         ]
       },
       { name: 'scriptSrc', type: 'STRING', mode: 'REPEATED' },
-      { name: 'script', type: 'STRING', mode: 'REPEATED' },
+      { name: 'scripts', type: 'STRING', mode: 'REPEATED' },
       { name: 'html', type: 'STRING', mode: 'REPEATED' }
     ]
   },
   categories: {
     fields: [
+      { name: 'id', type: 'INT64' },
       { name: 'name', type: 'STRING' },
-      { name: 'description', type: 'STRING' }
+      { name: 'description', type: 'STRING' },
+      { name: 'priority', type: 'INT64' },
+      { name: 'groups', type: 'STRING', mode: 'REPEATED' }
+    ]
+  },
+  groups: {
+    fields: [
+      { name: 'id', type: 'INT64' },
+      { name: 'name', type: 'STRING' }
     ]
   }
 };
@@ -113,27 +122,35 @@ const readJsonFiles = (directory) => {
 };
 
 const getArray = (value) =>
-  typeof value === 'string'
-    ? [value]
+  typeof value === 'string' || typeof value === 'number'
+    ? [String(value)]
     : Array.isArray(value)
-      ? value.sort()
+      ? value.map((item) => String(item)).sort()
       : [];
 
 const getRuleObject = (value) => {
+  if (value === null || value === undefined) {
+    return [];
+  }
   if (typeof value === 'string') {
     return [{ name: value, value: null }];
   }
   if (Array.isArray(value)) {
-    return value.map((key) => ({ name: key, value: null }));
+    return value.map((key) => ({ name: String(key), value: null }));
   }
   if (typeof value === 'object') {
-    return Object.keys(value).map((key) => ({
-      name: key,
-      value:
-        typeof value[key] === 'object'
-          ? JSON.stringify(value[key])
-          : value[key].toString()
-    }));
+    return Object.keys(value).map((key) => {
+      const entry = value[key];
+      return {
+        name: key,
+        value:
+          entry === null || entry === undefined
+            ? null
+            : typeof entry === 'object'
+              ? JSON.stringify(entry)
+              : String(entry)
+      };
+    });
   }
   return [];
 };
@@ -171,6 +188,7 @@ const main = async () => {
   const categories = JSON.parse(
     fs.readFileSync('./src/categories.json', 'utf8')
   );
+  const groups = JSON.parse(fs.readFileSync('./src/groups.json', 'utf8'));
 
   const transformedTechnologies = Object.keys(technologies).map((key) => {
     const app = {
@@ -185,13 +203,14 @@ const main = async () => {
       'requires',
       'requiresCategory',
       'excludes',
+      'pricing',
       'text',
       'css',
       'robots',
       'url',
       'xhr',
       'scriptSrc',
-      'script',
+      'scripts',
       'html'
     ].forEach((field) => {
       app[field] = getArray(technologies[key][field]);
@@ -201,11 +220,9 @@ const main = async () => {
         app[field] = getRuleObject(technologies[key][field]);
       }
     );
-    ['website', 'description', 'cpe', 'saas', 'oss', 'pricing'].forEach(
-      (field) => {
-        app[field] = technologies[key][field];
-      }
-    );
+    ['website', 'description', 'cpe', 'saas', 'oss'].forEach((field) => {
+      app[field] = technologies[key][field];
+    });
 
     // Handle icon field separately to ensure .png extension
     app.icon = technologies[key].icon
@@ -223,11 +240,18 @@ const main = async () => {
   await loadToBigQuery(technologiesFilePath, 'technologies');
   fs.unlinkSync(technologiesFilePath);
 
-  const transformedCategoriesJsonL = Object.values(categories)
-    .map((value) =>
+  const transformedCategoriesJsonL = Object.entries(categories)
+    .map(([id, value]) =>
       JSON.stringify({
+        id: Number(id),
         name: value.name,
-        description: value.description
+        description: value.description,
+        priority: value.priority ?? null,
+        groups: Array.isArray(value.groups)
+          ? value.groups
+              .map((groupId) => groups[String(groupId)]?.name)
+              .filter(Boolean)
+          : []
       })
     )
     .join('\n');
@@ -235,9 +259,30 @@ const main = async () => {
   fs.writeFileSync(categoriesFilePath, transformedCategoriesJsonL);
   await loadToBigQuery(categoriesFilePath, 'categories');
   fs.unlinkSync(categoriesFilePath);
+
+  const transformedGroupsJsonL = Object.entries(groups)
+    .map(([id, value]) =>
+      JSON.stringify({
+        id: Number(id),
+        name: value.name
+      })
+    )
+    .join('\n');
+  const groupsFilePath = './transformedGroups.jsonl';
+  fs.writeFileSync(groupsFilePath, transformedGroupsJsonL);
+  await loadToBigQuery(groupsFilePath, 'groups');
+  fs.unlinkSync(groupsFilePath);
 };
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  getArray,
+  getRuleObject,
+  schemas
+};

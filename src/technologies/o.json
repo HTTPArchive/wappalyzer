@@ -312,22 +312,30 @@
     ],
     "cpe": "cpe:2.3:a:odoo:odoo:*:*:*:*:*:*:*:*",
     "description": "Odoo is business management software which includes CRM, ecommerce, billing, accounting, manufacturing, warehouse, project management, and inventory management.",
-    "html": "<link[^>]* href=[^>]+/web/css/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25",
     "icon": "Odoo.svg",
     "implies": [
       "Python",
-      "PostgreSQL",
-      "Less"
+      "PostgreSQL"
     ],
     "js": {
-      "odoo.session_info": ""
+      "odoo.csrf_token": ""
     },
     "meta": {
       "generator": "Odoo"
     },
     "oss": true,
-    "scriptSrc": "/web/js/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25",
     "website": "https://odoo.com"
+  },
+  "Odoo eCommerce": {
+    "cats": [
+      6
+    ],
+    "description": "Odoo eCommerce is the online store app of Odoo, fully integrated with its inventory, sales and accounting apps.",
+    "dom": ".o_wsale_my_cart",
+    "icon": "Odoo.svg",
+    "oss": true,
+    "requires": "Odoo",
+    "website": "https://www.odoo.com/app/ecommerce"
   },
   "Oh Dear": {
     "cats": [
@@ -932,6 +940,17 @@
     "saas": true,
     "website": "https://www.open-xchange.com/"
   },
+  "OpenAI Measurement Pixel": {
+    "cats": [
+      10,
+      36
+    ],
+    "description": "OpenAI Measurement Pixel is an advertising conversion and audience measurement tag provided by OpenAI.",
+    "icon": "OpenAI.svg",
+    "saas": true,
+    "scriptSrc": "(?:bzrcdn|ads)\\.openai\\.com/(?:sdk|static)/oaiq(?:\\.min)?\\.js",
+    "website": "https://openai.com"
+  },
   "OpenBSD httpd": {
     "cats": [
       22
@@ -1082,6 +1101,25 @@
     "icon": "openpay.png",
     "scriptSrc": "openpay\\.com.\\au",
     "website": "https://www.openpay.com.au/"
+  },
+  "OpenReplay": {
+    "cats": [
+      10,
+      78
+    ],
+    "description": "OpenReplay is an open-source session replay and front-end observability platform.",
+    "icon": "OpenReplay.svg",
+    "oss": true,
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "static\\.openreplay\\.com/([\\d.]+)/\\;version:\\1",
+      "static\\.openreplay\\.com/"
+    ],
+    "website": "https://openreplay.com"
   },
   "OpenResty": {
     "cats": [

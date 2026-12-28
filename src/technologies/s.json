@@ -4164,9 +4164,14 @@
     "cats": [
       59
     ],
+    "dom": "link[href*='slick-theme.css'], link[href*='slick.css']",
     "html": "<link [^>]+(?:/([\\d.]+)/)?slick-theme\\.css\\;version:\\1",
     "icon": "Slick.svg",
     "implies": "jQuery",
+    "js": {
+      "$.fn.slick": "",
+      "jQuery.fn.slick": ""
+    },
     "scriptSrc": "(?:/([\\d.]+))?/slick(?:\\.min)?\\.js\\;version:\\1",
     "website": "https://kenwheeler.github.io/slick"
   },
@@ -4702,14 +4707,15 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "sp\\.js\\;confidence:50",
+      "(?:^|/)sp\\.js\\;confidence:50",
       "d1fc8wv8zag5ca\\.cloudfront\\.net/.+/sp\\.js",
       "cdn\\.jsdelivr\\.net/gh/snowplow/sp-js-assets@(?:.+)/sp\\.js",
       "cdnjs\\.cloudflare\\.com/ajax/libs/snowplow/(?:.+)/sp.*\\.js",
       "unpkg.com/@snowplow/javascript-tracker@(?:.+)/dist/sp.*\\.js",
       "cdn\\.jsdelivr\\.net/npm/@snowplow/javascript-tracker@(?:.+)/dist/sp\\.js"
     ],
-    "website": "https://snowplowanalytics.com"
+    "website": "https://snowplowanalytics.com",
+    "xhr": "/com\\.snowplowanalytics\\.snowplow/tp2"
   },
   "SobiPro": {
     "cats": [
@@ -4845,7 +4851,9 @@
     "description": "SolidJS is a purely reactive library. It was designed from the ground up with a reactive core. It's influenced by reactive principles developed by previous libraries.",
     "icon": "SolidJS.svg",
     "js": {
-      "Solid$$": ""
+      "Solid$$": "",
+      "_$HY.completed": "",
+      "_$HY.events": ""
     },
     "oss": true,
     "website": "https://www.solidjs.com/"
@@ -4990,6 +4998,18 @@
     },
     "scriptSrc": "^/js/bundles/sonar\\.js?v=([\\d.]+)$\\;version:\\1",
     "website": "https://www.sonarqube.org/"
+  },
+  "Sonner": {
+    "cats": [
+      59,
+      66
+    ],
+    "description": "Sonner is an opinionated toast notification component library for React.",
+    "dom": "[data-sonner-toaster]",
+    "icon": "Sonner.png",
+    "implies": "React",
+    "oss": true,
+    "website": "https://sonner.emilkowal.ski"
   },
   "Sonobi": {
     "cats": [
@@ -5249,6 +5269,9 @@
       92
     ],
     "description": "Speed Kit develops a performance add-on that uses caching algorithms to minimize loading times of ecommerce websites.",
+    "headers": {
+      "baqend-tags": ""
+    },
     "icon": "Speed Kit.svg",
     "js": {
       "speedKit": ""
@@ -5391,6 +5414,7 @@
       59
     ],
     "description": "Splide.js is a lightweight, responsive, and customizable slider and carousel library for JavaScript.",
+    "dom": ".splide__track",
     "icon": "Splide.svg",
     "js": {
       "Splide.STATES": "",
@@ -6906,6 +6930,10 @@
       47
     ],
     "description": "Supabase is an open-source platform that offers a Postgres database, Authentication, APIs, Edge Functions, Realtime subscriptions, Storage, and Vector embeddings for project development.",
+    "dom": "img[src*='.supabase.co/storage/'], link[href*='.supabase.co/'], source[srcset*='.supabase.co/storage/']",
+    "headers": {
+      "content-security-policy": "\\.supabase\\.co"
+    },
     "icon": "Supabase.svg",
     "implies": "PostgreSQL",
     "js": {
@@ -6919,6 +6947,7 @@
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "\\.supabase\\.co/",
     "website": "https://supabase.com"
   },
   "Super Builder": {
@@ -7093,7 +7122,8 @@
   },
   "SvelteKit": {
     "cats": [
-      66
+      12,
+      18
     ],
     "description": "SvelteKit is the official Svelte framework for building web applications with a flexible filesystem-based routing.",
     "dom": {
@@ -7107,6 +7137,9 @@
         }
       }
     },
+    "headers": {
+      "x-sveltekit-page": ""
+    },
     "icon": "Svelte.svg",
     "implies": [
       "Svelte",
@@ -7117,6 +7150,7 @@
       "generator": "SvelteKit"
     },
     "oss": true,
+    "scriptSrc": "/_app/immutable/",
     "website": "https://kit.svelte.dev"
   },
   "Swagger UI": {
@@ -7256,6 +7290,20 @@
     "oss": true,
     "scriptSrc": "swiper(?:\\.min)?\\.js",
     "website": "https://swiperjs.com"
+  },
+  "Swup": {
+    "cats": [
+      59
+    ],
+    "description": "Swup is a lightweight page transition library for server-rendered websites.",
+    "dom": "html.swup-enabled",
+    "icon": "Swup.png",
+    "oss": true,
+    "scriptSrc": [
+      "/swup@([\\d.]+)/\\;version:\\1",
+      "/swup(?:\\.umd)?(?:\\.min)?\\.js(?:\\?|$)"
+    ],
+    "website": "https://swup.js.org"
   },
   "Swym Wishlist Plus": {
     "cats": [
@@ -7473,9 +7521,12 @@
       66
     ],
     "css": [
-      "--destructive-foreground"
+      "--destructive-foreground",
+      "--sidebar-foreground:[^}]+--sidebar-primary-foreground:[^}]+--sidebar-accent-foreground:",
+      "--card-foreground:[^}]+--popover-foreground:[^}]+--muted-foreground:[^}]+--accent-foreground:"
     ],
     "description": "shadcn/ui is a component system built with Radix UI and Tailwind CSS.",
+    "dom": "[data-slot='card-header'][class*='@container/card-header'], [data-slot='sidebar-wrapper'][style*='--sidebar-width'], [data-slot='dialog-trigger'][aria-controls^='radix-'], [data-slot='popover-trigger'][aria-controls^='radix-'], [data-slot='dropdown-menu-trigger'][aria-controls^='radix-']",
     "icon": "shadcn-ui.svg",
     "implies": [
       "Radix UI",

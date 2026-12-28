@@ -657,13 +657,14 @@
     "icon": "Next.js.svg",
     "implies": [
       "React",
-      "Webpack",
       "Node.js"
     ],
     "js": {
       "__NEXT_DATA__": "",
+      "__next_f": "",
       "next.version": "^(.+)$\\;version:\\1"
     },
+    "scriptSrc": "/_next/static/",
     "website": "https://nextjs.org"
   },
   "Next.js App Router": {
@@ -677,10 +678,27 @@
       "Next.js"
     ],
     "js": {
+      "__next_f": "",
       "next.appDir": "true"
     },
     "requires": "Next.js",
     "website": "https://nextjs.org/docs/app"
+  },
+  "Next.js App Router SSG": {
+    "cats": [
+      57
+    ],
+    "description": "Static site generation and pre-rendered routes built with the Next.js App Router.",
+    "headers": {
+      "x-nextjs-prerender": "^1$"
+    },
+    "icon": "Next.js.svg",
+    "implies": [
+      "Next.js",
+      "Next.js App Router"
+    ],
+    "requires": "Next.js",
+    "website": "https://nextjs.org/docs/app/building-your-application/rendering/server-components#static-rendering-default"
   },
   "Next.js Page Router SSG": {
     "cats": [
@@ -1232,6 +1250,7 @@
       57
     ],
     "description": "Nuxt is a Vue framework for developing modern web applications.",
+    "dom": "script#__NUXT_DATA__",
     "html": [
       "<div [^>]*id=\"__nuxt\"",
       "<script [^>]*>window\\.__NUXT__"

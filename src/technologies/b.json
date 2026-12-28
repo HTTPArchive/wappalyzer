@@ -285,11 +285,13 @@
       59
     ],
     "description": "Barba.js is a small and easy-to-use javascript library that helps you creating fluid and smooth transitions between your website's pages.",
+    "dom": "[data-barba]",
     "icon": "Barba.js.png",
     "js": {
       "barba.version": "^([\\d\\.]+)$\\;version:\\1"
     },
     "oss": true,
+    "scriptSrc": "/barba(?:\\.umd)?(?:\\.min)?\\.js(?:\\?|$)",
     "website": "https://barba.js.org"
   },
   "Barilliance": {
@@ -1736,6 +1738,22 @@
     "website": "https://www.bolt.com/",
     "xhr": "connect\\.bolt\\.com"
   },
+  "Bolt.new": {
+    "cats": [
+      18,
+      112
+    ],
+    "description": "Bolt.new is an AI-powered full-stack web development platform by StackBlitz for building and deploying websites in the browser.",
+    "icon": "Bolt.new.png",
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "(?:^|//)bolt\\.new/badge\\.js",
+    "url": "^https?://[^/]+\\.bolt\\.host(?:[:/?#]|$)",
+    "website": "https://bolt.new"
+  },
   "Bonfire": {
     "cats": [
       18
@@ -1996,7 +2014,11 @@
       66
     ],
     "cpe": "cpe:2.3:a:getbootstrap:bootstrap:*:*:*:*:*:*:*:*",
-    "css": "--bs-(?:gutter-x|body-font-family|btn-padding-x|primary-rgb)",
+    "css": [
+      "--bs-body-font-family:[^}]+--bs-body-font-size:",
+      "--bs-blue:[^}]+--bs-indigo:[^}]+--bs-purple:",
+      "--bs-gutter-x:[^}]+--bs-gutter-y:"
+    ],
     "description": "Bootstrap is a free and open-source CSS framework directed at responsive, mobile-first front-end web development. It contains CSS and JavaScript-based design templates for typography, forms, buttons, navigation, and other interface components.",
     "html": [
       "<style>\\s+/\\*!\\s+\\* Bootstrap v(\\d\\.\\d\\.\\d)\\;version:\\1",

@@ -1784,7 +1784,7 @@
     ],
     "description": "Cloud CDN uses Google's global edge network to serve content closer to users.",
     "headers": {
-      "Via": "^1\\.1 google$"
+      "Via": "(?:^|,\\s*)1\\.1 google(?:,|$)"
     },
     "icon": "google-cloud-cdn.svg",
     "implies": "Google Cloud",
@@ -2162,6 +2162,23 @@
     "scriptSrc": "grafana\\..+\\.com/public/build/",
     "scripts": ".+latestVersion\":\"[\\d\\.\\w\\-]+\"\\,\"version\":\"([\\d\\.]+)\\;version:\\1\\;confidence:75",
     "website": "https://grafana.com"
+  },
+  "Grafana Faro": {
+    "cats": [
+      78
+    ],
+    "description": "Grafana Faro is an open-source web SDK for real user monitoring that captures front-end performance metrics, logs, errors, and traces.",
+    "icon": "Grafana.svg",
+    "js": {
+      "GrafanaFaroWebSdk": ""
+    },
+    "oss": true,
+    "scriptSrc": [
+      "faro-web-sdk@([\\d.]+)/\\;version:\\1",
+      "grafana-faro/([\\d.]+)/faro-web-sdk\\;version:\\1",
+      "faro-web-sdk\\.iife(?:\\.([\\d.]+))?\\.js\\;version:\\1"
+    ],
+    "website": "https://grafana.com/oss/faro/"
   },
   "Graffiti CMS": {
     "cats": [

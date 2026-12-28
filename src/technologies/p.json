@@ -1178,7 +1178,10 @@
       "poa"
     ],
     "saas": true,
-    "scriptSrc": "client\\.a\\.pxi\\.pub/",
+    "scriptSrc": [
+      "client\\.a\\.pxi\\.pub/",
+      "\\.(?:px-cloud|px-cdn|px-client)\\.net/"
+    ],
     "website": "https://www.perimeterx.com"
   },
   "Periodic": {

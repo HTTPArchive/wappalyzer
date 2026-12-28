@@ -1,9 +1,5 @@
 
-[![Test](https://github.com/HTTPArchive/wappalyzer/actions/workflows/test.yml/badge.svg)](https://github.com/HTTPArchive/wappalyzer/actions/workflows/test.yml)
-
 [![Lint](https://github.com/HTTPArchive/wappalyzer/actions/workflows/lint.yml/badge.svg)](https://github.com/HTTPArchive/wappalyzer/actions/workflows/lint.yml)
-
-[![Github Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&link=https://github.com/sponsors/AliasIO)](https://github.com/sponsors/AliasIO)
 
 <a href="https://www.wappalyzer.com/?utm_source=readme&utm_medium=github&utm_campaign=wappalyzer"><img src="https://www.wappalyzer.com/images/logo/icon_192.png" height="72" alt="Wappalyzer" align="left" /></a>
 
@@ -14,12 +10,12 @@
 [Wappalyzer](https://www.wappalyzer.com) identifies technologies on websites, such as CMS, web frameworks, ecommerce platforms, JavaScript libraries, analytics tools and [more](https://www.wappalyzer.com/technologies).
 
 > [!IMPORTANT]
-> Wappalyzer is now closed source. This is a fork from the last open-source version and is used for the monthly HTTP Archive crawl. This repo is **not** used for the Wappalyzer website, nor the Wappalyzer browser extension, which is now also closed source.
+> Wappalyzer is now closed source. This fork is maintained **solely for the monthly [HTTP Archive](https://httparchive.org/) crawl** (public root and secondary pages via `wptagent`). It is **not** a general-purpose Wappalyzer database or browser extension—for general detection updates, consider community forks such as [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer) or [s0md3v/wappalyzer-next](https://github.com/s0md3v/wappalyzer-next). See [CONTRIBUTING.md](CONTRIBUTING.md#scope) before opening a PR.
 
 ## Prerequisites
 
 - [Git](https://git-scm.com)
-- [Node.js](https://nodejs.org) version 14 or higher
+- [Node.js](https://nodejs.org) version 24 or higher
 
 ## Quick start
 
@@ -303,7 +299,11 @@ Plus any of:
           noopener
           >query selector</a
         >
-        to inspect element properties, attributes and text content.
+        to inspect element properties, attributes and text content. Property
+        keys in <code>properties</code> may end with a single trailing
+        <code>*</code> (with a prefix of at least 3 characters) to
+        prefix-match enumerable own properties (zero or more trailing
+        characters).
       </td>
       <td>
         <code
@@ -327,7 +327,10 @@ Plus any of:
       <td>Object</td>
       <td>
         JavaScript properties (case sensitive). Avoid short property
-        names to prevent matching minified code.
+        names to prevent matching minified code. The final segment may end
+        with a single trailing <code>*</code> (with a prefix of at least 3
+        characters) to prefix-match enumerable own properties (zero or more
+        trailing characters).
       </td>
       <td><code>{ "jQuery.fn.jquery": "" }</code></td>
     </tr>
@@ -378,9 +381,11 @@ Plus any of:
       <td><code>"^https?//.+\\.wordpress\\.com"</code></td>
     </tr>
     <tr>
-      <td><code>xhr</code><br>(not used in HTTP Archive)</td>
+      <td><code>xhr</code></td>
       <td>String | Array</td>
-      <td>Hostnames of XHR requests.</td>
+      <td>
+        XHR, fetch, and ping (<code>sendBeacon</code>) request hostnames and paths across all frames (scheme, query string, and fragment are stripped). Patterns without <code>/</code> match the hostname only; patterns starting with <code>/</code> or <code>^/</code> match the pathname only; other patterns containing <code>/</code> match <code>hostname + pathname</code> (use unescaped <code>/</code>).
+      </td>
       <td><code>"cdn\\.netlify\\.com"</code></td>
     </tr>
     <tr>

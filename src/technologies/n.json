@@ -558,6 +558,7 @@
       "recurring"
     ],
     "saas": true,
+    "scriptSrc": "js-agent\\.newrelic\\.com/",
     "website": "https://newrelic.com"
   },
   "NewStore": {
@@ -656,13 +657,14 @@
     "icon": "Next.js.svg",
     "implies": [
       "React",
-      "Webpack",
       "Node.js"
     ],
     "js": {
       "__NEXT_DATA__": "",
+      "__next_f": "",
       "next.version": "^(.+)$\\;version:\\1"
     },
+    "scriptSrc": "/_next/static/",
     "website": "https://nextjs.org"
   },
   "Next.js App Router": {
@@ -676,10 +678,27 @@
       "Next.js"
     ],
     "js": {
+      "__next_f": "",
       "next.appDir": "true"
     },
     "requires": "Next.js",
     "website": "https://nextjs.org/docs/app"
+  },
+  "Next.js App Router SSG": {
+    "cats": [
+      57
+    ],
+    "description": "Static site generation and pre-rendered routes built with the Next.js App Router.",
+    "headers": {
+      "x-nextjs-prerender": "^1$"
+    },
+    "icon": "Next.js.svg",
+    "implies": [
+      "Next.js",
+      "Next.js App Router"
+    ],
+    "requires": "Next.js",
+    "website": "https://nextjs.org/docs/app/building-your-application/rendering/server-components#static-rendering-default"
   },
   "Next.js Page Router SSG": {
     "cats": [
@@ -691,9 +710,9 @@
       "Next.js"
     ],
     "js": {
-      ".__NEXT_DATA__.autoExport": "true",
-      ".__NEXT_DATA__.gsp": "true",
-      ".__NEXT_DATA__.nextExport": "true"
+      "__NEXT_DATA__.autoExport": "true",
+      "__NEXT_DATA__.gsp": "true",
+      "__NEXT_DATA__.nextExport": "true"
     },
     "requires": "Next.js",
     "website": "https://nextjs.org/docs/pages/building-your-application/rendering/static-site-generation"
@@ -708,8 +727,8 @@
       "Next.js"
     ],
     "js": {
-      ".__NEXT_DATA__.gip": "true",
-      ".__NEXT_DATA__.gssp": "true"
+      "__NEXT_DATA__.gip": "true",
+      "__NEXT_DATA__.gssp": "true"
     },
     "requires": "Next.js",
     "website": "https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering"
@@ -1054,12 +1073,14 @@
     "description": "Noibu helps ecommerce websites detect revenue-impacting errors on their websites and provides them with the information needed to resolve them.",
     "icon": "noibu.svg",
     "js": {
+      "NOIBUJS": "",
       "NOIBUJS_CONFIG": ""
     },
     "pricing": [
       "poa"
     ],
     "saas": true,
+    "scriptSrc": "cdn\\.noibu\\.com/(?:core-)?collect(?:-[a-z]+)?\\.js",
     "website": "https://noibu.com"
   },
   "Norton Shopping Guarantee": {
@@ -1229,6 +1250,7 @@
       57
     ],
     "description": "Nuxt is a Vue framework for developing modern web applications.",
+    "dom": "script#__NUXT_DATA__",
     "html": [
       "<div [^>]*id=\"__nuxt\"",
       "<script [^>]*>window\\.__NUXT__"
@@ -1246,6 +1268,22 @@
       "/_nuxt/"
     ],
     "website": "https://nuxt.com"
+  },
+  "next-intl": {
+    "cats": [
+      89,
+      59
+    ],
+    "description": "next-intl is an internationalization library for Next.js.",
+    "dom": {
+      "script:not([src])": {
+        "text": "(?:\\\\\"formats\\\\\":[^,]{0,40},\\\\\"locale\\\\\":\\\\\"[\\w-]{2,20}\\\\\",\\\\\"messages\\\\\":|\\\\\"now\\\\\":\\\\\"\\$(?:undefined|D\\d{4}-\\d\\d-\\d\\dT[\\d:.]{8,16}Z)\\\\\",\\\\\"timeZone\\\\\":|\\\\\"locale\\\\\":\\\\\"[\\w$-]{2,20}\\\\\",\\\\\"localeCookie\\\\\":)"
+      }
+    },
+    "icon": "next-intl.svg",
+    "oss": true,
+    "requires": "Next.js",
+    "website": "https://next-intl.dev"
   },
   "nghttpx - HTTP/2 proxy": {
     "cats": [

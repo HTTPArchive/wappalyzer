@@ -320,17 +320,20 @@ const Wappalyzer = {
       scripts: oo,
       text: oo,
       url: oo,
-      xhr: oo
+      xhr: Wappalyzer.analyzeXhr
     };
 
     try {
+      const parsedXhr = items.xhr ? Wappalyzer.normalizeXhr(items.xhr) : null;
+      const xhr = parsedXhr && parsedXhr.hostPaths.length ? parsedXhr : null;
       const detections = technologies
         .map((technology) =>
           Object.keys(relations)
-            .map(
-              (type) =>
-                items[type] && relations[type](technology, type, items[type])
-            )
+            .map((type) => {
+              const value = type === 'xhr' ? xhr : items[type];
+
+              return value && relations[type](technology, type, value);
+            })
             .flat()
         )
         .flat()
@@ -605,6 +608,155 @@ const Wappalyzer = {
       benchmark(Date.now() - startTime, pattern, value, technology);
 
       return technologies;
+    }, []);
+  },
+
+  /**
+   * Normalize XHR, fetch, and ping targets into deduplicated hostname,
+   * pathname, and hostname + pathname lists without scheme, query, or fragment.
+   * Bare hostnames without a slash keep an empty pathname for backwards
+   * compatibility with hostname-only callers.
+   * @param {String|Array<String>} items
+   */
+  normalizeXhr(items = []) {
+    const hostnames = [];
+    const pathnames = [];
+    const hostPaths = [];
+    const seenHostnames = new Set();
+    const seenPathnames = new Set();
+    const seenHostPaths = new Set();
+
+    for (const item of toArray(items)) {
+      if (typeof item !== 'string' || !item) {
+        continue;
+      }
+
+      const clean = item.split(/[?#]/, 1)[0];
+
+      if (!clean) {
+        continue;
+      }
+
+      let hostname = '';
+      let pathname = '';
+
+      if (/^[a-z][a-z0-9+.-]*:\/\//i.test(clean)) {
+        let parsed;
+
+        try {
+          parsed = new URL(clean);
+        } catch (error) {
+          continue;
+        }
+
+        if (
+          (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') ||
+          !parsed.hostname
+        ) {
+          continue;
+        }
+
+        hostname = parsed.hostname.toLowerCase();
+        pathname = parsed.pathname || '/';
+      } else {
+        const slashIndex = clean.indexOf('/');
+        const rawHost = slashIndex === -1 ? clean : clean.slice(0, slashIndex);
+
+        if (/^[a-z][a-z0-9+.-]*:(?!\d+$)/i.test(rawHost)) {
+          continue;
+        }
+
+        hostname = rawHost.replace(/:\d+$/, '').toLowerCase();
+        pathname = slashIndex === -1 ? '' : clean.slice(slashIndex);
+      }
+
+      if (hostname && !seenHostnames.has(hostname)) {
+        seenHostnames.add(hostname);
+        hostnames.push(hostname);
+      }
+
+      if (pathname && !seenPathnames.has(pathname)) {
+        seenPathnames.add(pathname);
+        pathnames.push(pathname);
+      }
+
+      const hostPath = `${hostname}${pathname}`;
+
+      if (hostPath && !seenHostPaths.has(hostPath)) {
+        seenHostPaths.add(hostPath);
+        hostPaths.push(hostPath);
+      }
+    }
+
+    return { hostnames, pathnames, hostPaths };
+  },
+
+  /**
+   * Match XHR patterns against hostname (no '/'), pathname (starts with '/' or
+   * '^/'), or hostname + pathname (contains '/' elsewhere).
+   * @param {Object} technology
+   * @param {String} type
+   * @param {String|Array<String>|Object} items
+   */
+  analyzeXhr(technology, type, items = []) {
+    const patterns = technology[type] || [];
+
+    if (!patterns.length) {
+      return [];
+    }
+
+    const { hostnames, pathnames, hostPaths } =
+      typeof items === 'string' || Array.isArray(items)
+        ? Wappalyzer.normalizeXhr(items)
+        : items;
+
+    return patterns.reduce((detections, pattern) => {
+      const raw = typeof pattern.value === 'string' ? pattern.value : '';
+      let candidates;
+
+      if (!raw.includes('/')) {
+        candidates = hostnames;
+      } else if (raw.startsWith('/') || raw.startsWith('^/')) {
+        candidates = pathnames;
+      } else {
+        candidates = hostPaths;
+      }
+
+      let best = null;
+
+      for (const value of candidates) {
+        const startTime = Date.now();
+        const matches = pattern.regex.exec(value);
+
+        benchmark(Date.now() - startTime, pattern, value, technology);
+
+        if (matches) {
+          const version = Wappalyzer.resolveVersion(pattern, value);
+
+          if (!best || (version || '').length > (best.version || '').length) {
+            best = {
+              technology,
+              pattern: {
+                ...pattern,
+                type,
+                value,
+                match: matches[0]
+              },
+              version
+            };
+          }
+
+          if (!pattern.version) {
+            break;
+          }
+        }
+      }
+
+      if (best) {
+        detections.push(best);
+      }
+
+      return detections;
     }, []);
   },
 

@@ -1,0 +1,109 @@
+---
+name: Sync to GCP (BigQuery & Icons)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/technologies/*.json'
+      - 'src/categories.json'
+      - 'src/groups.json'
+      - 'src/images/icons/**'
+      - 'scripts/tech_upload.js'
+      - 'scripts/sync_icons.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/sync-gcp.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-gcp-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  sync:
+    name: Validate & Sync to GCP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Validate
+        run: npm run validate
+
+      - name: Detect changed files
+        id: changes
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tech=true" >> "$GITHUB_OUTPUT"
+            echo "icons=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+            echo "Parent commit (HEAD^) not found. Syncing both technologies and icons."
+            echo "tech=true" >> "$GITHUB_OUTPUT"
+            echo "icons=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          TECH_CHANGED=$(git diff --name-only HEAD^ HEAD -- \
+            'src/technologies/*.json' \
+            'src/categories.json' \
+            'src/groups.json' \
+            'scripts/tech_upload.js' | wc -l | tr -d ' ')
+          ICONS_CHANGED=$(git diff --name-only HEAD^ HEAD -- \
+            'src/images/icons/' \
+            'scripts/sync_icons.js' | wc -l | tr -d ' ')
+
+          if [ "$TECH_CHANGED" -gt 0 ]; then
+            echo "tech=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tech=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ "$ICONS_CHANGED" -gt 0 ]; then
+            echo "icons=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "icons=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Google Cloud Auth (Direct WIF)
+        if: steps.changes.outputs.tech == 'true' || steps.changes.outputs.icons == 'true'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: 'httparchive'
+          workload_identity_provider: 'projects/390347019852/locations/global/workloadIdentityPools/httparchive/providers/github-actions'
+
+      - name: Upload technology rules to BigQuery
+        if: steps.changes.outputs.tech == 'true'
+        run: npm run tech_upload
+
+      - name: Sync icons to Cloud Storage
+        if: steps.changes.outputs.icons == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends librsvg2-bin
+          npm run sync_icons

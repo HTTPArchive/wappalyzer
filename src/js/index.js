@@ -360,14 +360,20 @@ const Driver = {
 
                   const parts = chain.split('.');
                   let value = window;
-                  for (const part of parts) {
-                    if (value && typeof value === 'object' && part in value) {
-                      value = value[part];
-                    } else {
-                      value = undefined;
-                      break;
+
+                  try {
+                    for (const part of parts) {
+                      if (isObjectLike(value) && part in value) {
+                        value = value[part];
+                      } else {
+                        value = undefined;
+                        break;
+                      }
                     }
+                  } catch (error) {
+                    value = undefined;
                   }
+
                   if (value !== undefined) {
                     accumulated.push({
                       name,

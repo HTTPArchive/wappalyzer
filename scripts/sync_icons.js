@@ -17,7 +17,7 @@ const { Storage } = require('@google-cloud/storage');
 
 const ICONS_DIR = './src/images/icons';
 const GCS_BUCKET = 'httparchive';
-const GCS_PREFIX = 'icons_temp';
+const GCS_PREFIX = 'icons';
 const CACHE_CONTROL = 'public, max-age=31536000, immutable';
 const FORCE_ALL = process.argv.includes('--all');
 

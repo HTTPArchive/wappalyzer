@@ -59,6 +59,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "tech=true" >> "$GITHUB_OUTPUT"
             echo "icons=true" >> "$GITHUB_OUTPUT"
+            echo "icons_all=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -66,6 +67,7 @@ jobs:
             echo "Parent commit (HEAD^) not found. Syncing both technologies and icons."
             echo "tech=true" >> "$GITHUB_OUTPUT"
             echo "icons=true" >> "$GITHUB_OUTPUT"
+            echo "icons_all=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -76,6 +78,8 @@ jobs:
             'scripts/tech_upload.js' | wc -l | tr -d ' ')
           ICONS_CHANGED=$(git diff --name-only HEAD^ HEAD -- \
             'src/images/icons/' \
+            'scripts/sync_icons.js' | wc -l | tr -d ' ')
+          SYNC_SCRIPT_CHANGED=$(git diff --name-only HEAD^ HEAD -- \
             'scripts/sync_icons.js' | wc -l | tr -d ' ')
 
           if [ "$TECH_CHANGED" -gt 0 ]; then
@@ -88,6 +92,12 @@ jobs:
             echo "icons=true" >> "$GITHUB_OUTPUT"
           else
             echo "icons=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ "$SYNC_SCRIPT_CHANGED" -gt 0 ]; then
+            echo "icons_all=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "icons_all=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Google Cloud Auth (Direct WIF)
@@ -106,4 +116,9 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends librsvg2-bin
-          npm run sync_icons
+          if [ "${{ steps.changes.outputs.icons_all }}" = "true" ]; then
+            npm run sync_icons
+          else
+            git diff --diff-filter=ACMR --name-only -z HEAD^ HEAD -- 'src/images/icons/' \
+              | xargs -0 -r node ./scripts/sync_icons.js
+          fi

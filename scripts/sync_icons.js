@@ -6,20 +6,27 @@
 // before uploading; source PNGs are uploaded as-is.
 //
 // Usage:
-//   npm run sync_icons          — incremental (skip unchanged files)
-//   npm run sync_icons -- --all — force re-convert and re-upload everything
+//   npm run sync_icons                 — incremental (skip unchanged files)
+//   npm run sync_icons -- --all        — force re-convert and re-upload all
+//   node scripts/sync_icons.js f1 f2   — process only the given file paths
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
-const { execFileSync } = require('child_process');
+const util = require('util');
+const { execFile: execFileCallback } = require('child_process');
 const { Storage } = require('@google-cloud/storage');
+
+const execFile = util.promisify(execFileCallback);
 
 const ICONS_DIR = './src/images/icons';
 const GCS_BUCKET = 'httparchive';
 const GCS_PREFIX = 'icons';
 const CACHE_CONTROL = 'public, max-age=31536000, immutable';
+const CONCURRENCY = 24;
 const FORCE_ALL = process.argv.includes('--all');
+const FILE_ARGS = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 
 const storage = new Storage();
 const bucket = storage.bucket(GCS_BUCKET);
@@ -53,19 +60,25 @@ async function getGcsHash(gcsPath) {
 
 /**
  * Convert an SVG file to a 128×128 PNG using rsvg-convert.
- * Writes the PNG to a temporary path and returns it.
+ * Writes the PNG to a unique temporary path in os.tmpdir() and returns it.
  * @param {string} svgPath
- * @returns {string} path to the generated PNG
+ * @param {number} index
+ * @returns {Promise<string>} path to the generated PNG
  */
-function convertSvgToPng(svgPath) {
-  const tmpPng = svgPath.replace(/\.svg$/i, `._tmp_${process.pid}.png`);
-  execFileSync(
-    'rsvg-convert',
-    [svgPath, '-o', tmpPng, '-w', '128', '-h', '128'],
-    {
-      stdio: 'inherit'
-    }
+async function convertSvgToPng(svgPath, index) {
+  const tmpPng = path.join(
+    os.tmpdir(),
+    `wappalyzer-icon-${process.pid}-${index}.png`
   );
+  await execFile('rsvg-convert', [
+    svgPath,
+    '-o',
+    tmpPng,
+    '-w',
+    '128',
+    '-h',
+    '128'
+  ]);
   return tmpPng;
 }
 
@@ -87,36 +100,49 @@ async function uploadToGcs(localPath, gcsPath, sourceHash) {
   });
 }
 
+function isSupportedIcon(filePath) {
+  const name = path.basename(filePath);
+  const ext = path.extname(name).toLowerCase();
+  return (ext === '.svg' || ext === '.png') && !name.startsWith('.');
+}
+
+function resolveIconPaths() {
+  if (FILE_ARGS.length > 0) {
+    return FILE_ARGS.filter(
+      (filePath) => isSupportedIcon(filePath) && fs.existsSync(filePath)
+    );
+  }
+  return fs
+    .readdirSync(ICONS_DIR)
+    .filter((f) => isSupportedIcon(f))
+    .map((f) => path.join(ICONS_DIR, f));
+}
+
 async function main() {
-  const allFiles = fs.readdirSync(ICONS_DIR);
-  const iconFiles = allFiles.filter((f) => {
-    const ext = path.extname(f).toLowerCase();
-    return (ext === '.svg' || ext === '.png') && !f.startsWith('.');
-  });
+  const iconPaths = resolveIconPaths();
 
   console.log(
-    `Found ${iconFiles.length} icon files (--all=${FORCE_ALL}). Processing...`
+    `Found ${iconPaths.length} icon files (--all=${FORCE_ALL}, concurrency=${CONCURRENCY}). Processing...`
   );
 
+  if (iconPaths.length === 0) {
+    console.log('\nDone. Uploaded: 0, Skipped: 0, Failed: 0');
+    return;
+  }
+
+  let nextIndex = 0;
   let uploaded = 0;
   let skipped = 0;
   let failed = 0;
   let consecutiveFailures = 0;
   let processed = 0;
+  let aborted = false;
 
-  for (const file of iconFiles) {
-    processed++;
-    if (processed % 100 === 0) {
-      console.log(
-        `[Progress] Processed ${processed}/${iconFiles.length} files (uploaded: ${uploaded}, skipped: ${skipped}, failed: ${failed})`
-      );
-    }
-
-    const filePath = path.join(ICONS_DIR, file);
-    const basename = path.basename(file, path.extname(file));
+  async function processIcon(filePath, index) {
+    const name = path.basename(filePath);
+    const ext = path.extname(name).toLowerCase();
+    const basename = path.basename(name, path.extname(name));
     const gcsPath = `${GCS_PREFIX}/${basename}.png`;
-    const ext = path.extname(file).toLowerCase();
-
     let tmpPng = null;
 
     try {
@@ -127,38 +153,55 @@ async function main() {
         if (gcsHash === localHash) {
           skipped++;
           consecutiveFailures = 0;
-          continue;
+          return;
         }
       }
 
       let pngPath;
       if (ext === '.svg') {
-        tmpPng = convertSvgToPng(filePath);
+        tmpPng = await convertSvgToPng(filePath, index);
         pngPath = tmpPng;
       } else {
         pngPath = filePath;
       }
 
       await uploadToGcs(pngPath, gcsPath, localHash);
-      console.log(`  ✓ ${file} → gs://${GCS_BUCKET}/${gcsPath}`);
+      console.log(`  ✓ ${name} → gs://${GCS_BUCKET}/${gcsPath}`);
       uploaded++;
       consecutiveFailures = 0;
     } catch (e) {
-      console.error(`  ✗ ${file}: ${e.message}`);
+      console.error(`  ✗ ${name}: ${e.message}`);
       failed++;
       consecutiveFailures++;
-      if (consecutiveFailures >= 10) {
+      if (consecutiveFailures >= 10 && !aborted) {
+        aborted = true;
         console.error(
           `\n[Abort] Encountered ${consecutiveFailures} consecutive failures. Aborting sync to prevent endless retries.`
         );
-        break;
       }
     } finally {
       if (tmpPng && fs.existsSync(tmpPng)) {
         fs.unlinkSync(tmpPng);
       }
+      processed++;
+      if (processed % 200 === 0 || processed === iconPaths.length) {
+        console.log(
+          `[Progress] Processed ${processed}/${iconPaths.length} files (uploaded: ${uploaded}, skipped: ${skipped}, failed: ${failed})`
+        );
+      }
     }
   }
+
+  async function worker() {
+    while (!aborted) {
+      const index = nextIndex++;
+      if (index >= iconPaths.length) return;
+      await processIcon(iconPaths[index], index);
+    }
+  }
+
+  const workerCount = Math.min(CONCURRENCY, iconPaths.length);
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
 
   console.log(
     `\nDone. Uploaded: ${uploaded}, Skipped: ${skipped}, Failed: ${failed}`

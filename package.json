@@ -4,7 +4,7 @@
     "wappalyzer": "./cli.js"
   },
   "dependencies": {
-    "puppeteer": "~26.2.0"
+    "puppeteer": "~26.3.0"
   },
   "devDependencies": {
     "@google-cloud/bigquery": "9.7.2",
@@ -13,7 +13,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-jsonc": "3.4.2",
     "eslint-plugin-prettier": "5.5.7",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jest": "30.5.2",
     "prettier": "3.10.3"
   },

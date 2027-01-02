@@ -1198,6 +1198,26 @@
     ],
     "website": "https://www.hostinger.com"
   },
+  "Hostinger AI Builder": {
+    "cats": [
+      51
+    ],
+    "description": "Hostinger AI Builder (formerly Hostinger Website Builder) is an AI-powered platform for creating and hosting websites and web apps, from a text prompt or in a visual editor.",
+    "headers": {
+      "X-Powered-By": "^(?:Hostinger AI Builder|Hostinger Horizons|HostingerWebsiteBuilder)$"
+    },
+    "icon": "Hostinger.svg",
+    "meta": {
+      "generator": "^Hostinger (?:AI Builder|Horizons|Website Builder)$"
+    },
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": "userapp\\.zyrosite\\.com/",
+    "website": "https://www.hostinger.com/ai-builder"
+  },
   "Hostinger CDN": {
     "cats": [
       31
@@ -1211,24 +1231,6 @@
       "low",
       "recurring"
     ],
-    "website": "https://www.hostinger.com"
-  },
-  "Hostinger Website Builder": {
-    "cats": [
-      51
-    ],
-    "description": "Hostinger Website Builder is a web-based platform that allows users to create and design websites without needing to write code or have extensive technical knowledge.",
-    "icon": "Hostinger.svg",
-    "implies": "Vue.js",
-    "meta": {
-      "generator": "Hostinger Website Builder"
-    },
-    "pricing": [
-      "low",
-      "recurring"
-    ],
-    "saas": true,
-    "scriptSrc": "userapp\\.zyrosite\\.com/",
     "website": "https://www.hostinger.com"
   },
   "Hostiq": {

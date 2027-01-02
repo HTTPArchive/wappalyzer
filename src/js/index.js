@@ -19,8 +19,6 @@ const hostnameIgnoreList =
 
 const xhrDebounce = [];
 
-let xhrAnalyzed = {};
-
 let initDone;
 
 const initPromise = new Promise((resolve) => {
@@ -100,6 +98,83 @@ function getRequiredTechnologies(name, categoryId) {
     return req ? req.technologies : undefined;
   }
   return undefined;
+}
+
+function getOrCreateUrlCache(pageUrl) {
+  if (!Driver.cache.urls[pageUrl]) {
+    Driver.cache.urls[pageUrl] = {
+      detections: [],
+      hits: 0,
+      https: pageUrl.startsWith('https://'),
+      analyzedScripts: [],
+      analyzedScriptSrc: [],
+      analyzedXhr: [],
+      dateTime: Date.now()
+    };
+  }
+
+  return Driver.cache.urls[pageUrl];
+}
+
+async function resolveTabUrl(request, { topFrameOnly = false } = {}) {
+  if (!(request.tabId >= 0)) {
+    return null;
+  }
+
+  if (request.documentLifecycle && request.documentLifecycle !== 'active') {
+    return null;
+  }
+
+  if (
+    request.frameType &&
+    request.frameType !== 'outermost_frame' &&
+    request.frameType !== 'sub_frame'
+  ) {
+    return null;
+  }
+
+  const isTopFrame = request.frameType
+    ? request.frameType === 'outermost_frame'
+    : request.frameId === 0;
+
+  if (topFrameOnly && !isTopFrame) {
+    return null;
+  }
+
+  try {
+    const tab = await promisify(chrome.tabs, 'get', request.tabId);
+
+    if (!tab || !tab.url) {
+      return null;
+    }
+
+    const { protocol, origin } = new URL(tab.url);
+
+    if (protocol !== 'http:' && protocol !== 'https:') {
+      return null;
+    }
+
+    if (isTopFrame) {
+      const sourceUrl =
+        request.originUrl || request.documentUrl || request.initiator;
+
+      if (sourceUrl && sourceUrl !== 'null') {
+        try {
+          const sourceParsed = new URL(sourceUrl);
+
+          if (sourceParsed.origin !== origin) {
+            return null;
+          }
+        } catch (error) {
+          // Ignore non-URL initiators
+        }
+      }
+    }
+
+    return tab.url.split('#')[0];
+  } catch (error) {
+    return null;
+  }
 }
 
 const Driver = {
@@ -616,38 +691,62 @@ const Driver = {
    * @param {Object} request
    */
   async onScriptRequestComplete(request) {
-    const initiatorUrl =
-      request.initiator || request.documentUrl || request.url;
+    const [pageUrl] = await Promise.all([
+      resolveTabUrl(request, { topFrameOnly: true }),
+      initPromise
+    ]);
 
     if (
-      !initiatorUrl ||
-      (await Driver.isDisabledDomain(initiatorUrl)) ||
+      !pageUrl ||
+      (await Driver.isDisabledDomain(pageUrl)) ||
       (await Driver.isDisabledDomain(request.url))
     ) {
       return;
     }
 
-    const pageUrl = initiatorUrl.split('#')[0];
+    const cache = getOrCreateUrlCache(pageUrl);
 
-    if (!Driver.cache.urls[pageUrl]) {
-      Driver.cache.urls[pageUrl] = {};
+    if (!cache.analyzedScriptSrc) {
+      cache.analyzedScriptSrc = [];
     }
 
-    if (!Driver.cache.urls[pageUrl].analyzedScripts) {
-      Driver.cache.urls[pageUrl].analyzedScripts = [];
+    if (!cache.analyzedScripts) {
+      cache.analyzedScripts = [];
     }
 
-    if (Driver.cache.urls[pageUrl].analyzedScripts.length >= 25) {
+    if (
+      !cache.analyzedScriptSrc.includes(request.url) &&
+      cache.analyzedScriptSrc.length < 1000
+    ) {
+      cache.analyzedScriptSrc.push(request.url);
+
+      Driver.onDetect(pageUrl, analyze({ scriptSrc: [request.url] })).catch(
+        Driver.error
+      );
+    }
+
+    if (
+      cache.analyzedScripts.length >= 25 ||
+      cache.analyzedScripts.includes(request.url)
+    ) {
       return;
     }
 
-    Driver.cache.urls[pageUrl].analyzedScripts.push(request.url);
+    cache.analyzedScripts.push(request.url);
 
-    const response = await fetch(request.url);
+    try {
+      const response = await fetch(request.url);
 
-    const scripts = (await response.text()).slice(0, 500000);
+      if (!response.ok) {
+        return;
+      }
 
-    Driver.onDetect(initiatorUrl, analyze({ scripts })).catch(Driver.error);
+      const scripts = (await response.text()).slice(0, 500000);
+
+      Driver.onDetect(pageUrl, analyze({ scripts })).catch(Driver.error);
+    } catch (error) {
+      // Ignore failed or blocked script fetches
+    }
   },
 
   /**
@@ -660,7 +759,6 @@ const Driver = {
     }
 
     let target;
-    let originHostname;
 
     try {
       const parsed = new URL(request.url);
@@ -673,33 +771,43 @@ const Driver = {
       }
 
       target = `${parsed.hostname.toLowerCase()}${parsed.pathname || '/'}`;
-      ({ hostname: originHostname } = new URL(request.originUrl));
     } catch (error) {
       return;
     }
 
-    if (!xhrDebounce.includes(target)) {
-      xhrDebounce.push(target);
+    const [pageUrl] = await Promise.all([resolveTabUrl(request), initPromise]);
+
+    if (!pageUrl || (await Driver.isDisabledDomain(pageUrl))) {
+      return;
+    }
+
+    const debounceKey = `${pageUrl}\0${target}`;
+
+    if (!xhrDebounce.includes(debounceKey)) {
+      xhrDebounce.push(debounceKey);
 
       setTimeout(() => {
-        xhrDebounce.splice(xhrDebounce.indexOf(target), 1);
+        const index = xhrDebounce.indexOf(debounceKey);
 
-        xhrAnalyzed[originHostname] = xhrAnalyzed[originHostname] || [];
+        if (index !== -1) {
+          xhrDebounce.splice(index, 1);
+        }
+
+        const cache = getOrCreateUrlCache(pageUrl);
+
+        if (!cache.analyzedXhr) {
+          cache.analyzedXhr = [];
+        }
 
         if (
-          !xhrAnalyzed[originHostname].includes(target) &&
-          xhrAnalyzed[originHostname].length < 1000
+          !cache.analyzedXhr.includes(target) &&
+          cache.analyzedXhr.length < 1000
         ) {
-          xhrAnalyzed[originHostname].push(target);
+          cache.analyzedXhr.push(target);
 
-          if (Object.keys(xhrAnalyzed).length > 500) {
-            xhrAnalyzed = {};
-          }
-
-          Driver.onDetect(
-            request.originUrl || request.initiator,
-            analyze({ xhr: target })
-          ).catch(Driver.error);
+          Driver.onDetect(pageUrl, analyze({ xhr: target })).catch(
+            Driver.error
+          );
         }
       }, 1000);
     }
@@ -1102,8 +1210,6 @@ const Driver = {
    */
   async clearCache() {
     Driver.cache.urls = {};
-
-    xhrAnalyzed = {};
   }
 };
 

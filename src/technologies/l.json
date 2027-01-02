@@ -1094,6 +1094,19 @@
     ],
     "website": "https://www.listrak.com"
   },
+  "Lit": {
+    "cats": [
+      59
+    ],
+    "description": "Lit is a lightweight library for building fast, standards-based web components.",
+    "icon": "Lit.svg",
+    "js": {
+      "litElementVersions": "",
+      "litHtmlVersions": ""
+    },
+    "oss": true,
+    "website": "https://lit.dev"
+  },
   "LiteSpeed": {
     "cats": [
       22
